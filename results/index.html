@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="results">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results · I Am Robot</title>
+<meta name="description" content="How well do robot policies trained on I Am Robot VR demonstrations perform? Four-seed ACT results on every LIBERO-90 task.">
+<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
+<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
+<meta property="og:image" content="../assets/game/skill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap page-head">
+  <p class="eyebrow">Results · LIBERO-90 · ACT · 4 seeds</p>
+  <h1>Results</h1>
+  <p class="lede">We train the same ACT policy from scratch on different mixes of game-collected VR demonstrations and LIBERO's standard simulation teleoperation data, then test every checkpoint on every LIBERO-90 task.</p>
+</section>
+
+<section class="wrap" style="padding-top:28px">
+  <div class="card" id="board"></div>
+  <div class="findings">
+    <div class="finding"><div class="big">69.6%</div><p>VR-only success on the 66 tasks with VR data (held-out states) — 91% of the 76.6% reached with all 40 standard demos per task.</p></div>
+    <div class="finding"><div class="big">87–94%</div><p>of full-standard success when VR is added to 25% of the standard demos — with 75% fewer standard demonstrations.</p></div>
+    <div class="finding"><div class="big">≈0%</div><p>VR-only success on the 24 LIBERO-90 tasks players never played. The gain comes from task coverage, not transfer.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Success by task</p>
+        <h2>Every task, every training recipe</h2>
+        <p class="lede">Mean success over four seeds. Click a column to sort, or a task to see its VR demonstration and the per-seed outcomes.</p>
+      </div>
+    </div>
+    <div class="controls" style="margin-bottom:14px">
+      <span class="seg-label">Tasks</span>
+      <div class="seg" id="h-scope"><button data-v="covered" aria-pressed="true">66 with VR data</button><button data-v="uncovered" aria-pressed="false">24 without</button><button data-v="all" aria-pressed="false">All 90</button></div>
+      <span class="seg-label">Test</span>
+      <div class="seg" id="h-ev"><button data-v="heldout" aria-pressed="true">Held-out</button><button data-v="official" aria-pressed="false">Official</button></div>
+      <span class="heat-scale" style="margin-left:auto"><span>0%</span><span class="ramp"></span><span>100%</span></span>
+    </div>
+    <div class="card heat-wrap" style="padding:10px"><table class="heat" id="heat"></table></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow prose">
+    <h2 style="margin-top:0">Protocol</h2>
+    <ul>
+      <li><b>Data.</b> Standard: LIBERO-90 official HDF5 demonstrations (40 training per task; the remaining 10 are held out as the test set). VR: 1,310 game-collected demonstrations from 21 pre-release players covering 66 LIBERO-90 tasks (~20 per task), converted to LIBERO's 20 Hz OSC action format.</li>
+      <li><b>Policy.</b> LeRobot ACT with a task-ID input, two 128×128 cameras, 9-D state, 100-step action chunks; randomly initialised, 10 epochs, final checkpoint evaluated without selection.</li>
+      <li><b>Seeds.</b> 20261012, 20261011, 20261010, 20261009 for every recipe.</li>
+      <li><b>Tests.</b> Held-out: start from the 10 held-out demonstrations' initial states per task. Official: 5 LIBERO initial states per task. 900-step horizon; numerical exceptions count as failures.</li>
+    </ul>
+    <details class="limits">
+      <summary>Scope and limitations</summary>
+      <ul>
+        <li>Simulation only, one policy architecture, four seeds. No physical-robot transfer is claimed.</li>
+        <li>VR has about twice as many episodes per task as the 25% arm, and conversion slows the arm and pauses it during gripper motion, so execution timing also differs.</li>
+        <li>VR episodes lack full simulator states; exact overlap between VR layouts and held-out initial states cannot be ruled out.</li>
+        <li>The public datasets on the Data page are a later, separately curated release; these results use the 1,310-episode training set described in the paper.</li>
+      </ul>
+    </details>
+    <p class="note">Full details: <a href="../research/robojackvr/">RoboJackVR paper summary</a>.</p>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/results.js"></script>
+</body>
+</html>

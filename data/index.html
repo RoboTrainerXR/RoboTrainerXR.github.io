@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="data">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data · I Am Robot</title>
+<meta name="description" content="I Am Robot VR demonstration datasets on Hugging Face: 2,795 episodes in LeRobot v3 format.">
+<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
+<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
+<meta property="og:image" content="../assets/game/skill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap page-head">
+  <p class="eyebrow">Open data · LeRobot v3 · CC BY-NC 4.0</p>
+  <h1>Data</h1>
+  <p class="lede">Two datasets of VR demonstrations recorded in I Am Robot, published on Hugging Face in LeRobotDataset v3.0 format. Each independent capture contributes one selected successful episode.</p>
+</section>
+<section class="wrap" style="padding-top:28px">
+  <div class="data-cards">
+    <article class="card data-card">
+      <div class="head"><span class="name">RoboTrainerXR/iamrobot-libero-vr</span><span class="tag">v3.0</span></div>
+      <dl><div><dt>Episodes</dt><dd>1,852</dd></div><div><dt>Tasks</dt><dd>106</dd></div><div><dt>Frames</dt><dd>282,547</dd></div><div><dt>Rate</dt><dd>20 Hz</dd></div></dl>
+      <p>Franka Panda on LIBERO-10, -90, -Spatial, -Object and -Goal tasks.</p>
+      <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener">Hugging Face ↗</a><a class="btn btn-ghost" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr/viewer" target="_blank" rel="noopener">Dataset viewer ↗</a></div>
+    </article>
+    <article class="card data-card">
+      <div class="head"><span class="name">RoboTrainerXR/iamrobot-roboeval-vr</span><span class="tag">v3.0</span></div>
+      <dl><div><dt>Episodes</dt><dd>943</dd></div><div><dt>Tasks</dt><dd>7</dd></div><div><dt>Frames</dt><dd>54,223</dd></div><div><dt>Rate</dt><dd>20 Hz</dd></div></dl>
+      <p>Dual-arm RoboEval tasks: pot and tray lifting, box packing, book picking.</p>
+      <div class="links" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-primary" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr" target="_blank" rel="noopener">Hugging Face ↗</a><a class="btn btn-ghost" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr/viewer" target="_blank" rel="noopener">Dataset viewer ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap-narrow">
+    <h2>Quickstart</h2>
+    <p class="lede" style="margin-bottom:18px">Load with the LeRobot library (tested with 0.4.4). Actions are already causally aligned with observations — do not shift them again.</p>
+    <div class="code"><button class="copy" type="button" data-target="qs">Copy</button>
+<pre id="qs"><span class="k">from</span> lerobot.datasets.lerobot_dataset <span class="k">import</span> LeRobotDataset
+
+ds = LeRobotDataset(
+    <span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>,
+    episodes=[<span class="s">0</span>],                                     <span class="c"># omit to load everything</span>
+    delta_timestamps={<span class="s">"action"</span>: [i / <span class="s">20</span> <span class="k">for</span> i <span class="k">in</span> range(<span class="s">16</span>)]},
+)
+x = ds[<span class="s">0</span>]
+print(x[<span class="s">"task_id"</span>], x[<span class="s">"observation.state"</span>].shape, x[<span class="s">"action"</span>].shape)
+<span class="c"># images: x["observation.images.agentview"], x["observation.images.wrist"]  (float32 CHW in [0, 1])</span></pre></div>
+
+    <h2 style="margin-top:56px">Features</h2>
+    <div class="card" style="overflow-x:auto;margin-top:16px">
+      <table class="spec">
+        <thead><tr><th>Field</th><th>LIBERO</th><th>RoboEval</th></tr></thead>
+        <tbody>
+          <tr><td>observation.state</td><td>9 float32: 7 joint angles + 2 finger positions</td><td>38 float32 (dual-arm state)</td></tr>
+          <tr><td>action</td><td>7 float32, source OSC-controller order and scale</td><td>14 float32 (two arms)</td></tr>
+          <tr><td>observation.images.*</td><td>agentview, wrist · 128×128 RGB</td><td>external, front, head, left wrist, right wrist · 256×256 RGB</td></tr>
+          <tr><td>task_id, id</td><td colspan="2">Canonical task identifier; demonstration id (identifies a recording, not a person)</td></tr>
+          <tr><td>episode_index, frame_index, index, task_index, timestamp</td><td colspan="2">LeRobot indexing; images embedded as PNG in Parquet, no external video files</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:56px">Good to know</h2>
+    <ul class="prose" style="padding-left:20px">
+      <li><p>The two datasets use different robots and action spaces. Load them separately unless your model explicitly adapts dimensions and controller semantics.</p></li>
+      <li><p>The release is a curated subset of successful demonstrations. It is not a measurement of how often players succeed.</p></li>
+      <li><p>The paper's policy-learning study used a separately prepared training set (1,310 LIBERO-90 episodes); see <a href="../results/">Results</a>.</p></li>
+      <li><p>License: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Please cite the RoboJackVR paper and the original LIBERO / RoboEval benchmarks when you use the data.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/common.js"></script>
+</body>
+</html>

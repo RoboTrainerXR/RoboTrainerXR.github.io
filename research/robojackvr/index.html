@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="research">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboJackVR · I Am Robot</title>
+<meta name="description" content="RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection. Ben Ma, Jixuan Cai.">
+<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
+<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
+<meta property="og:image" content="../../assets/game/skill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap-narrow page-head">
+  <p class="eyebrow">Research · Preprint 2026</p>
+  <h1 style="font-size:clamp(32px,4.6vw,50px)">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h1>
+  <p class="lede" style="margin-top:18px"><b style="color:var(--ink)">Ben Ma, Jixuan Cai</b> · CosmicFlow Technology</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:22px">
+    <span class="btn btn-ghost" aria-disabled="true">arXiv (coming soon)</span>
+    <a class="btn btn-ghost" href="../data/">Datasets</a>
+    <a class="btn btn-ghost" href="../results/">Results</a>
+    <a class="btn btn-ghost" href="#bibtex">BibTeX</a>
+  </div>
+</section>
+<section class="wrap" style="padding-top:32px">
+  <figure style="margin:0"><img class="card" src="../../assets/figures/figure1.webp" width="2000" height="1000" alt="Overview: robot task libraries such as LIBERO and SO101-Nexus enter a shared VR game through task contracts; players learn controls, choose a task skill, operate the robot, and battle; each attempt both changes the game and records a demonstration used for policy learning and evaluation." style="background:#fff;width:100%"></figure>
+</section>
+<section class="wrap-narrow prose">
+  <h2>Abstract</h2>
+  <p>Scaling robot demonstration datasets requires collection systems that accommodate more participants and diverse tasks, yet teleoperation barriers and task-adaptation effort limit this expansion. We present RoboJackVR, a standalone virtual reality (VR) game in which players manipulate simulated robots to execute combat skills and contribute demonstrations. MuJoCo simulation and demonstration recording run locally on the headset, removing the need for an external PC or simulation server during collection. Tutorials, skill selection, combat consequences, and character progression organize repeated task attempts within a continuing game.</p>
+  <p>Task contracts declare assets, controls, resets, success criteria, and recording semantics; separate game configurations specify guidance, attempt groups, skill effects, and course placement. Shared bindings connect these declarations to task execution, outcome handling, and recording, allowing tasks to reuse the game flow while retaining their control and success semantics. Batch tools package supported resources and generate configurations, with manual adaptation and review for new interfaces and unsupported predicates.</p>
+  <p>We instantiate the approach with SO101-Nexus-derived and LIBERO tasks. On the 66 LIBERO-90 tasks covered by the collected data, ACT policies trained solely on VR demonstrations retain approximately 91% of the full-standard simulation-demonstration baseline's success rate on held-out initial states, averaged over four training seeds.</p>
+
+  <h2>Contributions</h2>
+  <ul>
+    <li>A reusable task-to-game interface that preserves declared task controls and success conditions while connecting robot-task execution to shared guidance, combat feedback, progression, and demonstration recording.</li>
+    <li>A standalone VR game that runs MuJoCo simulation and demonstration recording on consumer Quest headsets, with default combat configurations for 130 LIBERO and four SO101 tasks.</li>
+    <li>A pipeline that converts VR records into the standard LIBERO demonstration format, and a LIBERO-90 ACT study comparing standard-data budgets, VR-only training, and joint VR and standard-data training.</li>
+  </ul>
+
+  <h2>Onboarding and guidance</h2>
+  <figure><img src="../../assets/figures/figure2.webp" width="2000" height="1300" loading="lazy" alt="Introductory pages, task instructions, preparation screen, controller–robot light cues, object highlights and outcome feedback."><figcaption>(a) Introductory pages explain robot tasks as game skills. (b) Task instructions give a goal, illustration, control steps and start prompt. (c) A preparation screen previews the selected skill. During operation, (d) controller–robot light cues expose input states, (e) object highlights and spatial cues guide manipulation, and (f) visual effects give outcome feedback.</figcaption></figure>
+
+  <h2>Game loops</h2>
+  <figure><img src="../../assets/figures/figure3.webp" width="2000" height="1323" loading="lazy" alt="World and course selection, skill selection, robot operation, enemy turn, collection rewards and skill unlocks."><figcaption>(a–b) Worlds and courses organize tasks and encounters. (c–e) Players select a skill, execute its robot-task attempts with progress and outcome feedback, and respond to the enemy turn. (f–g) Collection rewards and skill unlocks connect contributions to later play. Every task execution also produces a demonstration record.</figcaption></figure>
+
+  <h2>Policy learning</h2>
+  <p>21 pre-release players collected 1,310 VR demonstrations covering 66 LIBERO-90 tasks. Converted to LIBERO's OSC format, they train ACT from scratch alongside or instead of LIBERO's standard simulation demonstrations. The interactive leaderboard and per-task breakdown are on the <a href="../../results/">Results</a> page.</p>
+
+  <h2 id="bibtex">BibTeX</h2>
+  <div class="code"><button class="copy" type="button" data-target="bib">Copy</button>
+<pre id="bib">@misc{ma2026robojackvr,
+  title  = {RoboJackVR: Turning Robot Tasks into VR Games
+            for Scalable Demonstration Collection},
+  author = {Ma, Ben and Cai, Jixuan},
+  year   = {2026},
+  note   = {Preprint}
+}</pre></div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/js/common.js"></script>
+</body>
+</html>
