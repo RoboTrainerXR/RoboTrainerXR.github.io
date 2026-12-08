@@ -13,7 +13,7 @@
     function val(row, key) { return I.mean(row[key][state.ev]) / per(); }
     function cellStyle(v) {
       var p = Math.round(4 + v * 96);
-      return 'background:color-mix(in oklab, var(--accent) ' + p + '%, var(--surface));color:' + (v > 0.55 ? '#fff' : 'var(--ink)');
+      return 'background:color-mix(in oklab, var(--heat) ' + p + '%, var(--surface));color:' + (v > 0.55 ? '#fff' : 'var(--ink)');
     }
     function render() {
       var rows = res.tasks.filter(function (t) {

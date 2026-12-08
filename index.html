@@ -12,26 +12,28 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <header id="site-header"></header>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">VR game · Robot demonstrations · Open data</p>
-      <h1>I Am<br><span class="accent">Robot</span></h1>
-      <p class="lede">A standalone VR game where you operate simulated robots to cast skills in battle. Open a drawer, stack a bowl, lift a pot — and every attempt is recorded as a robot demonstration.</p>
+<section class="hero gridpaper">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="hero-kicker">Robot learning runs on human demonstrations.<br><span>What if collecting them were a game people want to play?</span></p>
+      <h1>I Am<br>Robot</h1>
+      <p class="lede">A standalone VR game where you operate simulated robots to cast skills in battle. Open a drawer, stack a bowl, lift a pot — every attempt is recorded as a robot demonstration.</p>
+      <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="p">&gt;&gt;&gt;</span> LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="tasks/">Browse 113 tasks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="results/">See results</a>
+        <a class="btn btn-primary" href="results/">See the results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="tasks/">Browse 113 tasks</a>
         <a class="btn btn-ghost" href="data/">Get the data</a>
+        <a class="btn btn-ghost" href="research/robojackvr/">Paper</a>
       </div>
-      <p class="hero-note">MuJoCo simulation and recording run on the headset — no external PC. Research: <a href="research/robojackvr/">RoboJackVR: Turning Robot Tasks into VR Games</a>.</p>
+      <p class="hero-note">MuJoCo simulation and recording run on the headset — no external PC.</p>
     </div>
-    <div class="mosaic" id="mosaic" aria-label="VR demonstrations from the public datasets"></div>
   </div>
 </section>
 

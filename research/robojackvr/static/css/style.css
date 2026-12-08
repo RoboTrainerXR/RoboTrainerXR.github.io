@@ -17,26 +17,6 @@
   --shadow: 0 1px 2px rgba(15, 23, 41, .05), 0 8px 24px rgba(15, 23, 41, .06);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c1120;
-    --surface: #141b2e;
-    --ink: #e8ecf5;
-    --ink-2: #b3bbcf;
-    --ink-3: #8a93a9;
-    --line: #26304a;
-    --accent: #6f9ef5;
-    --accent-ink: #9dbcf8;
-    --accent-soft: #1a2747;
-    --hero-a: #070c19;
-    --hero-b: #102552;
-    --bar-std: #6b7489;
-    --bar-vr: #6f9ef5;
-    --track: #1d2539;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --bg: #0c1120; --surface: #141b2e; --ink: #e8ecf5; --ink-2: #b3bbcf; --ink-3: #8a93a9;
   --line: #26304a; --accent: #6f9ef5; --accent-ink: #9dbcf8; --accent-soft: #1a2747;
@@ -181,3 +161,35 @@ footer p { margin: 0; }
 .back { display: inline-block; margin: 0 0 18px; font-size: 13px; color: #c9d8f7; text-decoration: none; border-bottom: 1px solid rgba(201,216,247,.35); }
 .back:hover { color: #fff; border-bottom-color: #fff; }
 footer a { color: inherit; }
+
+/* ---------- Light theme matching the I Am Robot site (2026-12-08) ---------- */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #0f141a; --ink-2: #444e5b; --ink-3: #6b7480; --line: #e3e7ed;
+  --accent: #0f141a; --accent-ink: #0f141a; --accent-soft: #e9edf2; --bar-std: #a7afba; --bar-vr: #0f141a; --track: #eef1f5;
+  --shadow: 0 1px 2px rgba(15, 20, 26, .04), 0 8px 28px rgba(15, 20, 26, .06);
+}
+h1, h2, h3, .stat .num { font-family: "Bricolage Grotesque", Inter, system-ui, sans-serif; }
+h2 { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -.03em; }
+a { color: var(--ink); text-underline-offset: 3px; }
+.hero {
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(15, 20, 26, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 20, 26, .045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  text-align: left;
+  padding: 56px 0 120px;
+}
+.hero .wrap { max-width: 1040px; }
+.eyebrow { color: var(--ink-3); font: 500 12px/1.2 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; }
+.hero h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
+.brand { background: none; color: var(--ink); -webkit-background-clip: border-box; background-clip: border-box; font-weight: 800; font-size: 1.5em; letter-spacing: -.045em; }
+.authors { margin-top: 26px; font-size: 17px; }
+.affil { color: var(--ink-3); }
+.links { justify-content: flex-start; }
+.btn { background: var(--surface); border: 1px solid #d2d8e0; color: var(--ink); }
+.btn:hover { background: var(--surface); border-color: var(--ink-3); }
+.btn-disabled:hover { background: var(--surface); border-color: #d2d8e0; }
+.back { color: var(--ink-2); border-bottom-color: rgba(15, 20, 26, .25); }
+.back:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.stat .num { color: var(--ink); }
+.pillars article { border-top-color: var(--ink); }

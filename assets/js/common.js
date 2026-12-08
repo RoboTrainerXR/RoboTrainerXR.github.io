@@ -31,7 +31,7 @@
     var el = document.getElementById('site-header');
     if (!el) return;
     var links = [['tasks', 'Tasks'], ['results', 'Results'], ['data', 'Data'], ['research', 'Research']];
-    el.className = 'site-header' + (PAGE === 'home' ? ' on-dark' : '');
+    el.className = 'site-header';
     el.innerHTML =
       '<div class="wrap nav">' +
       '<a class="logo" href="' + ROOT + './"><span class="logo-mark">' + ICON.mark + '</span>I&nbsp;AM&nbsp;ROBOT</a>' +

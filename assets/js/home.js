@@ -8,20 +8,17 @@
 
     /* hero mosaic: 4 columns, each duplicated for a seamless vertical loop */
     var pick = tasks.filter(function (t, i) { return i % 3 === 0 || t.suite === 'roboeval'; });
-    var cols = [[], [], [], []];
-    pick.forEach(function (t, i) { cols[i % 4].push(t); });
+    var n = window.innerWidth > 560 ? 5 : 4;
+    var cols = []; for (var c = 0; c < n; c++) cols.push([]);
+    pick.forEach(function (t, i) { cols[i % n].push(t); });
     var mosaic = document.getElementById('mosaic');
     mosaic.innerHTML = cols.map(function (c) {
       var tiles = c.slice(0, 7).map(function (t) {
-        return '<div class="tile">' + I.videoTag(t) + '<span class="tile-label"><b>' + I.esc(t.suite_label) + '</b>' + I.esc(t.instruction) + '</span></div>';
+        return '<div class="tile">' + I.videoTag(t) + '</div>';
       }).join('');
       return '<div class="mosaic-col">' + tiles + tiles + '</div>';
     }).join('');
     mosaic.querySelectorAll('video').forEach(I.lazyVideo);
-    if (window.innerWidth > 1000) {
-      var last = mosaic.querySelector('.mosaic-col:nth-child(4)');
-      if (last) last.remove();
-    }
 
     /* leaderboard */
     I.leaderboard(document.getElementById('board'), res);
