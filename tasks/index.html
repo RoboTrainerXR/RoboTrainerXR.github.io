@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="tasks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks · I Am Robot</title>
+<meta name="description" content="Browse the 113 robot tasks with public VR demonstrations in I Am Robot.">
+<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
+<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
+<meta property="og:image" content="../assets/game/skill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+<section class="wrap page-head">
+  <p class="eyebrow">Task library</p>
+  <h1>Tasks</h1>
+  <p class="lede">Every robot task in the public I Am Robot datasets, each shown with one successful VR demonstration recorded in the game. Click a task for its numbers and, for LIBERO-90, how policies trained on different data perform on it.</p>
+</section>
+<section class="wrap" style="padding-top:28px">
+  <div class="filters" id="chips"></div>
+  <div class="controls" style="margin-top:14px">
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search tasks, objects, scenes" aria-label="Search tasks"></div>
+    <span class="seg-label">Sort</span>
+    <div class="seg" id="sort"><button data-v="suite" aria-pressed="true">Suite</button><button data-v="demos" aria-pressed="false">Most demos</button><button data-v="vr" aria-pressed="false">VR-only success</button></div>
+    <span class="muted" id="count" style="font-size:14px;margin-left:auto"></span>
+  </div>
+  <div class="task-grid" id="grid"></div>
+  <p class="note">Clips are agent-view camera recordings from the public datasets, sampled to at most 90 frames and played faster than real time. The four SO101 tasks in the game have no released data yet and are not listed.</p>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/tasks.js"></script>
+</body>
+</html>

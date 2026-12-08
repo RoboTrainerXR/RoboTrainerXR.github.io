@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-root="" data-page="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Am Robot</title>
+<meta name="description" content="I Am Robot is a standalone VR game in which players operate simulated robots to cast skills in battle. Every attempt is recorded as a robot demonstration. Browse 113 tasks, open datasets and policy-learning results.">
+<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
+<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
+<meta property="og:image" content="assets/game/skill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header id="site-header"></header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">VR game · Robot demonstrations · Open data</p>
+      <h1>I Am<br><span class="accent">Robot</span></h1>
+      <p class="lede">A standalone VR game where you operate simulated robots to cast skills in battle. Open a drawer, stack a bowl, lift a pot — and every attempt is recorded as a robot demonstration.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="tasks/">Browse 113 tasks <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="results/">See results</a>
+        <a class="btn btn-ghost" href="data/">Get the data</a>
+      </div>
+      <p class="hero-note">MuJoCo simulation and recording run on the headset — no external PC. Research: <a href="research/robojackvr/">RoboJackVR: Turning Robot Tasks into VR Games</a>.</p>
+    </div>
+    <div class="mosaic" id="mosaic" aria-label="VR demonstrations from the public datasets"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats" aria-label="Key numbers">
+    <div class="stat"><div class="num">134</div><div class="lbl">playable robot tasks<br><span class="muted">130 LIBERO + 4 SO101</span></div></div>
+    <div class="stat"><div class="num">113</div><div class="lbl">tasks with released VR data</div></div>
+    <div class="stat"><div class="num">2,795</div><div class="lbl">public demonstrations</div></div>
+    <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
+    <div class="stat"><div class="num">~91%</div><div class="lbl">of full-standard success, VR data only</div></div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How it plays</p>
+        <h2>Every robot task is a skill. Every attempt is data.</h2>
+        <p class="lede">Robot-task libraries are imported as game content through task contracts that keep each task's controls, resets and success test. The game wraps them in tutorials, combat and progression.</p>
+      </div>
+    </div>
+    <div class="loop">
+      <article class="loop-card"><img src="assets/game/skill.webp" alt="Skill selection wheel showing the 'Bowl on Stove' skill with attack, targets and recharge" loading="lazy"><div class="body"><h3>Choose a skill</h3><p>Each robot task is a skill with damage, targets and a cooldown. Pick one based on the battle.</p></div></article>
+      <article class="loop-card"><img src="assets/game/operate.webp" alt="Player operating a Franka arm in VR with an instruction card and attempt counter" loading="lazy"><div class="body"><h3>Operate the robot</h3><p>Hold Grip to drive the arm, Trigger to close the gripper. Successful attempts land the attack.</p></div></article>
+      <article class="loop-card"><img src="assets/game/enemy.webp" alt="Enemy robots attacking behind a hexagonal shield" loading="lazy"><div class="body"><h3>Survive the enemy turn</h3><p>Defend, then choose again. Attempt groups alternate with enemy turns until the battle ends.</p></div></article>
+      <article class="loop-card"><img src="assets/game/unlock.webp" alt="New skill unlocked screen for Pick &amp; Lift" loading="lazy"><div class="body"><h3>Progress</h3><p>Rewards, levels and new skills lead to later worlds and boss fights — and more tasks to play.</p></div></article>
+    </div>
+    <div class="gallery" aria-label="More screens from the game">
+      <figure><img src="assets/game/world.webp" alt="" loading="lazy"><figcaption><b>Worlds.</b> Robot and task sets with varied encounters.</figcaption></figure>
+      <figure><img src="assets/game/course.webp" alt="" loading="lazy"><figcaption><b>Courses.</b> Staged challenges toward a boss.</figcaption></figure>
+      <figure><img src="assets/game/intro.webp" alt="" loading="lazy"><figcaption><b>Tutorials.</b> Robot tasks explained as game skills.</figcaption></figure>
+      <figure><img src="assets/game/instructions.webp" alt="" loading="lazy"><figcaption><b>Instructions.</b> Goal, three control steps, start prompt.</figcaption></figure>
+      <figure><img src="assets/game/lights.webp" alt="" loading="lazy"><figcaption><b>Light cues.</b> Controller and gripper lights mirror your inputs.</figcaption></figure>
+      <figure><img src="assets/game/guidance.webp" alt="" loading="lazy"><figcaption><b>Guidance.</b> Highlights, targets and progress bars.</figcaption></figure>
+      <figure><img src="assets/game/outcome.webp" alt="" loading="lazy"><figcaption><b>Feedback.</b> Visual, audio and haptic outcomes.</figcaption></figure>
+      <figure><img src="assets/game/rewards.webp" alt="" loading="lazy"><figcaption><b>Collection rewards.</b> Successful attempts earn diamonds.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Results</p>
+        <h2>Can play data train a robot policy?</h2>
+        <p class="lede">On LIBERO-90, an ACT policy trained only on VR demonstrations from the game gets close to one trained on the full standard teleoperation set.</p>
+      </div>
+      <a class="more" href="results/">Per-task results →</a>
+    </div>
+    <div class="card" id="board"></div>
+    <div class="findings">
+      <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone — about 20 VR episodes per task versus 40 standard demos (held-out states).</p></div>
+      <div class="finding"><div class="big">+8.4 pts</div><p>from adding VR to 25% of the standard data (58.2% → 66.6% held-out; 54.8% → 69.2% official).</p></div>
+      <div class="finding"><div class="big">Not just steps</div><p>Training the 25% arm for the same 210k updates gives 54.8% / 55.8%, below both VR arms.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Task library</p>
+        <h2>113 tasks with public VR demonstrations</h2>
+        <p class="lede">Five LIBERO suites on a Franka arm and seven bimanual RoboEval tasks. Every tile is a real recorded demonstration.</p>
+      </div>
+      <a class="more" href="tasks/">All tasks →</a>
+    </div>
+    <div class="filters" id="suite-chips"></div>
+    <div class="task-grid" id="task-preview"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Open data</p>
+        <h2>Download the demonstrations</h2>
+        <p class="lede">LeRobot v3 datasets on Hugging Face, CC BY-NC 4.0. Images, states and actions in Parquet; no extra video files.</p>
+      </div>
+      <a class="more" href="data/">Format &amp; quickstart →</a>
+    </div>
+    <div class="data-cards">
+      <a class="card data-card" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="head"><span class="name">iamrobot-libero-vr</span><span class="tag">Franka · 7-D OSC</span></div>
+        <dl><div><dt>Episodes</dt><dd>1,852</dd></div><div><dt>Tasks</dt><dd>106</dd></div><div><dt>Frames</dt><dd>282,547</dd></div><div><dt>Cameras</dt><dd>2</dd></div></dl>
+        <p>LIBERO-10, -90, -Spatial, -Object and -Goal tasks. Agent-view and wrist cameras at 128×128.</p>
+      </a>
+      <a class="card data-card" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+        <div class="head"><span class="name">iamrobot-roboeval-vr</span><span class="tag">Dual-arm · 14-D</span></div>
+        <dl><div><dt>Episodes</dt><dd>943</dd></div><div><dt>Tasks</dt><dd>7</dd></div><div><dt>Frames</dt><dd>54,223</dd></div><div><dt>Cameras</dt><dd>5</dd></div></dl>
+        <p>Bimanual lifting, packing and book-picking tasks from RoboEval. Five cameras at 256×256.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Research</p><h2>Papers</h2></div></div>
+    <article class="card paper-card">
+      <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
+      <div class="body">
+        <span class="tag" style="align-self:flex-start">Preprint · 2026</span>
+        <h3 style="font-size:22px">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h3>
+        <p class="authors">Ben Ma, Jixuan Cai · CosmicFlow Technology</p>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">The system behind I Am Robot: task contracts, shared game bindings, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data.</p>
+        <div class="links"><a class="btn btn-primary" href="research/robojackvr/">Read the paper page</a><span class="btn btn-ghost" aria-disabled="true">arXiv (coming soon)</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">Team</p><h2>Who builds it</h2></div></div>
+    <div class="team">
+      <div class="card person"><span class="avatar">BM</span><div><b>Ben Ma</b><span>CosmicFlow Technology</span></div></div>
+      <div class="card person"><span class="avatar">JC</span><div><b>Jixuan Cai</b><span>CosmicFlow Technology</span></div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
