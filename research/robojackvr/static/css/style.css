@@ -176,3 +176,8 @@ footer p { margin: 0; }
   .stat .num { font-size: 26px; }
   .card figcaption { padding: 12px 14px 14px; }
 }
+
+/* Link back to the I Am Robot project site */
+.back { display: inline-block; margin: 0 0 18px; font-size: 13px; color: #c9d8f7; text-decoration: none; border-bottom: 1px solid rgba(201,216,247,.35); }
+.back:hover { color: #fff; border-bottom-color: #fff; }
+footer a { color: inherit; }
