@@ -27,3 +27,12 @@ Preview: `python3 -m http.server 8000` in this folder, then open http://127.0.0.
 To refresh: run `fetch_clips.py <meta_dir> <frames_dir>` (meta_dir holds the two datasets' `meta/episodes` parquet files as `{libero,roboeval}_episodes.parquet`), then `build_assets.py --meta <meta_dir> --frames <frames_dir>/frames --results <results.json>`.
 
 When the arXiv ID is available, replace the disabled "arXiv (coming soon)" button in `index.html` and the disabled "Paper" button and BibTeX in `research/robojackvr/index.html`.
+
+## English / 中文
+
+Pages are written in English. `assets/js/i18n.js` adds the EN/中 switch (header; top-right on the paper page), remembers the choice, defaults to Chinese for Chinese-language browsers, and accepts `?lang=zh` or `?lang=en`. Chinese text lives in `assets/js/i18n-zh.js`:
+- `strings`: exact English text (or inner HTML) → Chinese.
+- `templates`: numbers in the English become `{n}`; `{1}`, `{2}`… insert them in order.
+- `patterns`: task names inside “Task details: …” and similar.
+
+When you add or change English text, add its Chinese there. To list text that still has no translation, open a page with `?lang=zh&i18n-collect` and run `I18N.missing()` in the console. Elements marked `data-i18n-skip` are left alone.
