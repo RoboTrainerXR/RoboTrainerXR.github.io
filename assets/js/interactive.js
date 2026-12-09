@@ -1,5 +1,5 @@
 /* RoboTrainerXR — interactive homepage modules (original code):
-   1. hero "passthrough lens": the gameplay loop drawn as halftone dots, a lens reveals the camera view
+   1. hero split: the headset view next to the same kind of task as stored in the dataset, with its real recorded actions
    2. mission wheel: a ring of task thumbnails; point at one to play its VR demonstration
    3. demo field: one square per released demonstration, filterable by suite */
 (function () {
@@ -22,115 +22,109 @@
     new IntersectionObserver(function (en) { en.forEach(function (e) { cb(e.isIntersecting); }); }, opts || { threshold: 0.05 }).observe(el);
   }
 
-  /* ---------------- 1. hero passthrough lens ---------------- */
-  (function heroLens() {
+  /* ---------------- 1. hero "play → data" split ---------------- */
+  (function heroSplit() {
     var card = document.getElementById('trailer');
-    var v = card && card.querySelector('video');
-    if (!v || REDUCED || !window.requestAnimationFrame) return;
-    var cv = document.createElement('canvas'); cv.className = 'halftone'; cv.setAttribute('aria-hidden', 'true');
-    v.insertAdjacentElement('afterend', cv);
-    var ctx = cv.getContext('2d');
-    var sm = document.createElement('canvas'), sctx = sm.getContext('2d', { willReadFrequently: true });
-    var poster = new Image(); poster.src = v.getAttribute('poster');
-    var W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cell = 8;
-    var lens = { x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0, user: 0 };
-    var visible = true, mode = 'robot', last = 0, raf = 0;
+    if (!card || !card.querySelector('video')) return;
+    var R = I.ROOT;
+    var layer = document.createElement('div'); layer.className = 'split-data';
+    layer.innerHTML =
+      '<video class="media-fill" muted loop playsinline preload="auto" poster="' + R + 'assets/product/hero-robot.webp" src="' + R + 'assets/product/hero-robot.mp4" aria-hidden="true"></video>' +
+      '<div class="hud">' +
+        '<div class="hud-head"><span class="rec">In the dataset</span><span class="hud-meta">episode 590 · frame <b class="hud-f">1</b>/79 · 20 Hz</span></div>' +
+        '<figure class="hud-wrist"><video muted loop playsinline preload="auto" src="' + R + 'assets/product/hero-wrist.mp4" aria-hidden="true"></video><figcaption>wrist cam</figcaption></figure>' +
+        '<div class="hud-plot"><div class="hud-plot-head"><span>Recorded actions</span><span class="grip">gripper <b>open</b></span></div><canvas></canvas>' +
+        '<div class="hud-keys"><i style="--c:#ff7a45">Δx</i><i style="--c:#5aa9ff">Δy</i><i style="--c:#6be3b0">Δz</i></div></div>' +
+      '</div>';
+    var tagL = document.createElement('span'); tagL.className = 'split-tag'; tagL.textContent = 'In your headset';
+    var handle = document.createElement('div'); handle.className = 'split-handle'; handle.tabIndex = 0;
+    handle.setAttribute('role', 'slider'); handle.setAttribute('aria-label', 'Compare the headset view with the recorded robot data');
+    handle.setAttribute('aria-valuemin', '0'); handle.setAttribute('aria-valuemax', '100');
+    handle.innerHTML = '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>';
+    var first = card.querySelector('video');
+    first.insertAdjacentElement('afterend', layer);
+    layer.insertAdjacentElement('afterend', handle);
+    card.appendChild(tagL);
+    card.classList.add('split');
 
-    var tog = document.createElement('div'); tog.className = 'view-toggle'; tog.setAttribute('role', 'group'); tog.setAttribute('aria-label', 'Hero view');
-    tog.innerHTML = '<button type="button" aria-pressed="true" data-mode="robot">Robot view</button><button type="button" aria-pressed="false" data-mode="camera">Camera view</button>';
-    card.appendChild(tog);
-    var hint = document.createElement('span'); hint.className = 'lens-hint'; hint.textContent = 'Move to look through the headset'; card.appendChild(hint);
-    tog.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      mode = b.dataset.mode;
-      tog.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      card.classList.toggle('camera', mode === 'camera');
-      kick();
-    });
+    var rv = layer.querySelector('.media-fill'), wv = layer.querySelector('.hud-wrist video');
+    var fEl = layer.querySelector('.hud-f'), gripEl = layer.querySelector('.grip b');
+    var cv = layer.querySelector('canvas'), ctx = cv.getContext('2d'), ep = null;
+    var pos = 50, target = 50, user = false, raf = 0;
 
-    function size() {
-      var r = card.getBoundingClientRect();
-      if (!r.width) return;
-      dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
-      cell = W < 420 ? 6.5 : 8;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cols = Math.ceil(W / cell); rows = Math.ceil(H / cell); sm.width = cols; sm.height = rows;
-      lens.tr = Math.min(W, H) * 0.24;
-      if (!lens.r) { lens.r = lens.tr; lens.x = lens.tx = W * 0.62; lens.y = lens.ty = H * 0.45; }
-      kick();
+    function setPos(p) {
+      pos = Math.max(0, Math.min(100, p));
+      card.style.setProperty('--split', pos.toFixed(2) + '%');
+      handle.setAttribute('aria-valuenow', Math.round(pos));
+      handle.setAttribute('aria-valuetext', Math.round(100 - pos) + '% recorded data shown');
     }
-    if ('ResizeObserver' in window) new ResizeObserver(size).observe(card); else window.addEventListener('resize', size);
-    size();
-
-    function local(e) { var r = card.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-    card.addEventListener('pointermove', function (e) {
-      var p = local(e); lens.tx = p[0]; lens.ty = p[1]; lens.user = performance.now(); card.classList.add('lens-used'); kick();
-    });
-    card.addEventListener('pointerleave', function () { lens.user = performance.now() - 1500; });
-
-    function draw(t) {
-      if (!cv.isConnected) return;
-      var src = v.readyState >= 2 ? v : (poster.complete && poster.naturalWidth ? poster : null);
-      if (!src || !cols) return;
-      /* lens target: pointer while recently used, otherwise a slow figure-eight */
-      if (t - lens.user > 2500) {
-        lens.tx = W * (0.55 + 0.25 * Math.sin(t * 0.00042));
-        lens.ty = H * (0.48 + 0.2 * Math.sin(t * 0.00084 + 0.6));
-      }
-      var k = Math.min(1, (t - last) / 90 || 0.2);
-      lens.x += (lens.tx - lens.x) * k; lens.y += (lens.ty - lens.y) * k; lens.r += (lens.tr - lens.r) * k;
-      last = t;
-      var sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;
-      var s = Math.max(cols / sw, rows / sh), dw = sw * s, dh = sh * s;
-      sctx.drawImage(src, (cols - dw) / 2, (rows - dh) / 2, dw, dh);
-      var d = sctx.getImageData(0, 0, cols, rows).data;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#f4f1ec'; ctx.fillRect(0, 0, W, H);
-      var R = lens.r, R2 = R * 2, lx = lens.x, ly = lens.y, max = cell * 0.58;
-      var layers = ['#2a3340', '#d4441a'];
-      for (var L = 0; L < layers.length; L++) {
-        ctx.beginPath();
-        for (var y = 0; y < rows; y++) {
-          for (var x = 0; x < cols; x++) {
-            var o = (y * cols + x) * 4;
-            var r = d[o], g = d[o + 1], b = d[o + 2];
-            var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-            var warm = (r - b) / 255;           /* warm pixels (hands, UI) get the brand colour */
-            if ((L === 1) !== (warm >= 0.2)) continue;
-            var rad = Math.pow(1 - lum, 1.25) * max + 0.3;
-            if (rad < 0.9) continue;
-            var px = (x + 0.5) * cell, py = (y + 0.5) * cell;
-            var dx = px - lx, dy = py - ly, dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < R2) {                    /* dots bulge away from the lens rim */
-              var push = 1 - dist / R2; push = push * push * R * 0.42;
-              px += dx / (dist || 1) * push; py += dy / (dist || 1) * push;
-              rad *= 1 - 0.45 * (1 - dist / R2);
-            }
-            ctx.moveTo(px + rad, py); ctx.arc(px, py, rad, 0, 6.2832);
-          }
-        }
-        ctx.fillStyle = layers[L]; ctx.fill();
-      }
-      /* cut the lens so the camera view underneath shows through */
-      ctx.globalCompositeOperation = 'destination-out';
-      var gr = ctx.createRadialGradient(lx, ly, R * 0.86, lx, ly, R);
-      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(lx, ly, R * 0.93, 0, 6.2832); ctx.stroke();
-    }
-    function frame(t) {
+    function ease() {
       raf = 0;
-      if (!visible || mode !== 'robot' || !cv.isConnected) return;
-      if (t - (frame.prev || 0) > 33) { frame.prev = t; draw(t); }
-      raf = requestAnimationFrame(frame);
+      var d = target - pos;
+      if (Math.abs(d) < 0.1) { setPos(target); return; }
+      setPos(pos + d * 0.18); raf = requestAnimationFrame(ease);
     }
-    function kick() { if (!raf && visible && mode === 'robot') raf = requestAnimationFrame(frame); }
-    onVisible(card, function (on) { visible = on; kick(); });
-    document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
-    v.addEventListener('loadeddata', kick);
+    function go(p, instant) { target = Math.max(0, Math.min(100, p)); if (instant || REDUCED) setPos(target); else if (!raf) raf = requestAnimationFrame(ease); }
+    setPos(REDUCED ? 50 : 92);
+    function pct(e) { var r = card.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; }
+    /* mouse: the divider follows the pointer; touch/pen: drag */
+    card.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse' && !e.target.closest('button')) { user = true; go(pct(e)); }
+    });
+    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') go(50); });
+    var dragging = false;
+    handle.addEventListener('pointerdown', function (e) { dragging = true; user = true; handle.setPointerCapture(e.pointerId); e.preventDefault(); });
+    handle.addEventListener('pointermove', function (e) { if (dragging) go(pct(e), true); });
+    handle.addEventListener('pointerup', function () { dragging = false; });
+    handle.addEventListener('keydown', function (e) {
+      var k = e.key, s = e.shiftKey ? 20 : 5;
+      if (k === 'ArrowLeft' || k === 'ArrowDown') go(pos - s); else if (k === 'ArrowRight' || k === 'ArrowUp') go(pos + s);
+      else if (k === 'Home') go(0); else if (k === 'End') go(100); else return;
+      e.preventDefault(); user = true;
+    });
+
+    /* intro sweep reveals the data side once the card is on screen */
+    var intro = false;
+    function startIntro() { if (intro || REDUCED) return; intro = true; setTimeout(function () { if (!user) go(50); }, 900); }
+
+    /* playback: the robot camera, wrist camera and action plot share one clock */
+    function playAll(on) {
+      [rv, wv].forEach(function (v) { if (on && !REDUCED) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    }
+    var loopBtn = card.querySelector('.loop-toggle');
+    if (loopBtn) loopBtn.addEventListener('click', function () { setTimeout(function () { playAll(!first.paused); }, 0); });
+    function sizePlot() {
+      var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    var lastF = -1;
+    function plot() {
+      if (!ep || !card.contains(cv)) return;
+      var n = ep.action.length, f = Math.min(n - 1, Math.floor((rv.currentTime || 0) * ep.hz));
+      if (wv.readyState >= 2 && Math.abs(wv.currentTime - rv.currentTime) > 0.12) wv.currentTime = rv.currentTime;
+      if (f !== lastF) {
+        lastF = f; fEl.textContent = f + 1;
+        var closed = ep.gripper_width[f] < 0.05; gripEl.textContent = closed ? 'closed' : 'open'; gripEl.parentNode.classList.toggle('on', closed);
+        var w = cv.clientWidth, h = cv.clientHeight; ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
+        ['#ff7a45', '#5aa9ff', '#6be3b0'].forEach(function (c, k) {
+          ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.beginPath();
+          for (var i = 0; i <= f; i++) { var x = i / (n - 1) * w, y = h / 2 - ep.action[i][k] * (h / 2 - 3); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+          ctx.stroke();
+          var xe = f / (n - 1) * w, ye = h / 2 - ep.action[f][k] * (h / 2 - 3);
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(xe, ye, 2.6, 0, 6.2832); ctx.fill();
+        });
+      }
+    }
+    function tick() { plot(); if (card.contains(cv)) requestAnimationFrame(tick); }
+    fetch(R + 'assets/data/hero-episode.json').then(function (r) { return r.json(); }).then(function (d) {
+      ep = d; sizePlot(); lastF = -1; plot();
+      if ('ResizeObserver' in window) new ResizeObserver(function () { sizePlot(); lastF = -1; plot(); }).observe(cv);
+      requestAnimationFrame(tick);
+    }).catch(function () { layer.querySelector('.hud-plot').hidden = true; });
+    onVisible(card, function (on) { if (on) { startIntro(); playAll(!first.paused); } else playAll(false); });
+    /* the trailer replaces the card's contents; stop our videos with it */
+    new MutationObserver(function () { if (!card.contains(layer)) { playAll(false); card.classList.remove('split'); } }).observe(card, { childList: true });
   })();
 
   /* ---------------- data-driven modules ---------------- */
