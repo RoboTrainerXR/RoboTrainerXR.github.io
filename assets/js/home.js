@@ -1,53 +1,71 @@
 (function () {
   'use strict';
   var I = window.IAR;
-  var SUITES = ['all', 'libero_10', 'libero_90', 'libero_spatial', 'libero_object', 'libero_goal', 'roboeval'];
+
+  /* click-to-play YouTube (privacy-enhanced; nothing loads from YouTube until clicked) */
+  document.querySelectorAll('.media-card[data-yt]').forEach(function (card) {
+    var btn = card.querySelector('.play');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + card.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = card.dataset.title || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'media-fill';
+      card.innerHTML = '';
+      card.appendChild(f);
+      card.classList.add('playing');
+    });
+  });
+
+  /* feature tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#ftabs [role="tab"]'));
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, n = null;
+      if (k === 'ArrowDown' || k === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      else if (k === 'ArrowUp' || k === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (k === 'Home') n = tabs[0];
+      else if (k === 'End') n = tabs[tabs.length - 1];
+      if (n) { e.preventDefault(); select(n, true); }
+    });
+  });
+
+  /* respect reduced motion for the hero loop */
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var hv = document.querySelector('#trailer video');
+    if (hv) { hv.removeAttribute('autoplay'); hv.pause(); }
+  }
 
   Promise.all([I.load('tasks'), I.load('results')]).then(function (d) {
     var tasks = d[0].tasks, res = d[1];
 
-    /* hero mosaic: 4 columns, each duplicated for a seamless vertical loop */
+    /* video wall in the "for teams" card: columns duplicated for a seamless vertical loop */
     var pick = tasks.filter(function (t, i) { return i % 3 === 0 || t.suite === 'roboeval'; });
-    var n = window.innerWidth > 560 ? 5 : 4;
+    var n = 4;
     var cols = []; for (var c = 0; c < n; c++) cols.push([]);
     pick.forEach(function (t, i) { cols[i % n].push(t); });
     var mosaic = document.getElementById('mosaic');
     mosaic.innerHTML = cols.map(function (c) {
-      var tiles = c.slice(0, 7).map(function (t) {
+      var tiles = c.slice(0, 6).map(function (t) {
         return '<div class="tile">' + I.videoTag(t) + '</div>';
       }).join('');
       return '<div class="mosaic-col">' + tiles + tiles + '</div>';
     }).join('');
     mosaic.querySelectorAll('video').forEach(I.lazyVideo);
 
-    /* leaderboard */
     I.leaderboard(document.getElementById('board'), res);
-
-    /* task preview with suite chips */
-    var chips = document.getElementById('suite-chips');
-    var grid = document.getElementById('task-preview');
-    var labels = { all: 'All' };
-    tasks.forEach(function (t) { labels[t.suite] = t.suite_label; });
-    var cur = 'all';
-    chips.innerHTML = SUITES.map(function (s) {
-      var n = s === 'all' ? tasks.length : tasks.filter(function (t) { return t.suite === s; }).length;
-      return '<button class="chip" data-s="' + s + '" aria-pressed="' + (s === cur) + '">' + labels[s] + ' <span class="n">' + n + '</span></button>';
-    }).join('');
-    function render() {
-      var list = tasks.filter(function (t) { return cur === 'all' || t.suite === cur; });
-      if (cur === 'all') {
-        var seen = {}; list = list.filter(function (t) { if (seen[t.suite] >= 2) return false; seen[t.suite] = (seen[t.suite] || 0) + 1; return true; });
-      }
-      grid.innerHTML = '';
-      list.slice(0, 12).forEach(function (t) { grid.appendChild(I.taskCard(t, res)); });
-    }
-    chips.addEventListener('click', function (e) {
-      var b = e.target.closest('.chip'); if (!b) return;
-      cur = b.dataset.s;
-      chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); });
-      render();
-    });
-    render();
   }).catch(function (e) {
     console.error(e);
     document.getElementById('board').innerHTML = '<p class="empty">Results could not be loaded. Serve the site over HTTP (e.g. <code>python3 -m http.server</code>).</p>';

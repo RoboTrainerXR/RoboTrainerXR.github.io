@@ -1,4 +1,4 @@
-/* I Am Robot — shared page chrome, data helpers and components. */
+/* RoboTrainerXR — shared page chrome, data helpers and components. */
 (function () {
   'use strict';
   var ROOT = document.documentElement.getAttribute('data-root') || '';
@@ -27,27 +27,35 @@
   function mean(a) { return a.length ? sum(a) / a.length : 0; }
 
   /* ---------- header & footer ---------- */
+  var STORE = 'https://www.meta.com/s/296noXm9v6';
+  var YT = 'https://www.youtube.com/@BenMaMR';
   function header() {
     var el = document.getElementById('site-header');
     if (!el) return;
-    var links = [['tasks', 'Tasks'], ['results', 'Results'], ['data', 'Data'], ['research', 'Research']];
+    var home = ROOT + './';
+    var links = [
+      ['game', 'Game', home + '#game'], ['how', 'How it works', home + '#how'], ['labs', 'For teams', home + '#labs'],
+      ['tasks', 'Tasks', ROOT + 'tasks/'], ['results', 'Results', ROOT + 'results/'], ['data', 'Data', ROOT + 'data/']
+    ];
     el.className = 'site-header';
     el.innerHTML =
       '<div class="wrap nav">' +
-      '<a class="logo" href="' + ROOT + './"><span class="logo-mark">' + ICON.mark + '</span>I&nbsp;AM&nbsp;ROBOT</a>' +
+      '<a class="logo" href="' + home + '"><span class="logo-mark">' + ICON.mark + '</span>RoboTrainerXR</a>' +
       '<nav class="nav-links" aria-label="Main">' + links.map(function (l) {
-        var href = l[0] === 'research' ? ROOT + 'research/robojackvr/' : ROOT + l[0] + '/';
-        return '<a href="' + href + '"' + (PAGE === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+        return '<a href="' + l[2] + '"' + (PAGE === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
       }).join('') + '</nav>' +
       '<div class="nav-right">' +
       '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Hugging Face" aria-label="Hugging Face">' + ICON.hf + '</a>' +
-      '<a class="icon-link hide-sm" href="' + ROOT + 'research/robojackvr/" title="RoboJackVR paper" aria-label="Paper">' + ICON.paper + '</a>' +
+      '<a class="btn btn-primary btn-sm" href="' + STORE + '" target="_blank" rel="noopener">Get on Quest</a>' +
       '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">' + ICON.menu + '</button>' +
       '</div></div>';
     var t = el.querySelector('.nav-toggle');
     t.addEventListener('click', function () {
       var open = el.classList.toggle('nav-open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    el.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { el.classList.remove('nav-open'); t.setAttribute('aria-expanded', 'false'); });
     });
   }
   function footer() {
@@ -56,13 +64,13 @@
     el.className = 'site-footer';
     el.innerHTML =
       '<div class="wrap footer-grid">' +
-      '<div><a class="logo" href="' + ROOT + './" style="color:var(--ink)"><span class="logo-mark">' + ICON.mark + '</span>I&nbsp;AM&nbsp;ROBOT</a>' +
-      '<p>A standalone VR game in which every robot-task attempt is also a demonstration. Built by Ben Ma and Jixuan Cai, CosmicFlow Technology.</p></div>' +
-      '<div><h4>Explore</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'results/">Results</a><a href="' + ROOT + 'data/">Data</a></div>' +
+      '<div><a class="logo" href="' + ROOT + './" style="color:var(--ink)"><span class="logo-mark">' + ICON.mark + '</span>RoboTrainerXR</a>' +
+      '<p>A mixed-reality game for Meta Quest that turns your actions into robot demonstration data. Built by Ben Ma and Jixuan Cai, CosmicFlow Technology.</p></div>' +
+      '<div><h4>Product</h4><a href="' + STORE + '" target="_blank" rel="noopener">Get it on Meta Quest</a><a href="' + ROOT + './#how">How it works</a><a href="' + ROOT + './#faq">FAQ</a><a href="' + YT + '" target="_blank" rel="noopener">YouTube</a><a href="https://devpost.com/software/robotrainerxr" target="_blank" rel="noopener">Devpost</a></div>' +
+      '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'results/">Results</a><a href="' + ROOT + 'data/">Data</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
       '<div><h4>Research</h4><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="' + ROOT + 'research/robojackvr/#bibtex">Citation</a></div>' +
-      '<div><h4>Data</h4><a href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener">iamrobot-libero-vr</a><a href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr" target="_blank" rel="noopener">iamrobot-roboeval-vr</a><a href="' + HF + '" target="_blank" rel="noopener">RoboTrainerXR on Hugging Face</a></div>' +
       '</div>' +
-      '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. © 2026 Ben Ma and Jixuan Cai.</div>';
+      '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc. © 2026 Ben Ma and Jixuan Cai.</div>';
   }
 
   /* ---------- data ---------- */

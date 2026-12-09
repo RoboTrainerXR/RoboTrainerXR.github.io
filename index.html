@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I Am Robot</title>
-<meta name="description" content="I Am Robot is a standalone VR game in which players operate simulated robots to cast skills in battle. Every attempt is recorded as a robot demonstration. Browse 113 tasks, open datasets and policy-learning results.">
-<meta property="og:title" content="I Am Robot — play robots in VR, make robot data">
-<meta property="og:description" content="A standalone VR game where every robot-task attempt is also a demonstration. 2,795 public VR demonstrations across 113 tasks.">
-<meta property="og:image" content="assets/game/skill.webp">
+<title>RoboTrainerXR</title>
+<meta name="description" content="RoboTrainerXR is a mixed-reality game for Meta Quest. Take on missions, guide simulated robots with your hands, and turn every attempt into demonstration data for training robot AI.">
+<meta property="og:title" content="RoboTrainerXR — teach robots with your hands">
+<meta property="og:description" content="A mixed-reality game on Meta Quest that turns your actions into robot demonstration data. 2,795 VR demonstrations already released on Hugging Face.">
+<meta property="og:image" content="assets/product/keyart.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,73 +16,207 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<!-- Announcement -->
+<div class="announce"><div class="wrap"><span class="announce-tag">New</span> 2,795 VR robot demonstrations are now open on Hugging Face. <a href="data/">Get the data →</a></div></div>
+
 <header id="site-header"></header>
 
-<section class="hero gridpaper">
-  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
-  <div class="wrap hero-inner">
+<!-- Hero -->
+<section class="hero hero-product gridpaper">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker">Robot learning runs on human demonstrations.<br><span>What if collecting them were a game people want to play?</span></p>
-      <h1>I Am<br>Robot</h1>
-      <p class="lede">A standalone VR game where you operate simulated robots to cast skills in battle. Open a drawer, stack a bowl, lift a pot — every attempt is recorded as a robot demonstration.</p>
-      <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="p">&gt;&gt;&gt;</span> LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
+      <p class="pill"><span class="dot"></span>Now on Meta Quest</p>
+      <h1>Teach robots with your hands.</h1>
+      <p class="lede">RoboTrainerXR is a mixed-reality game for Meta Quest. Take on missions, guide simulated robots with your hands, and every attempt becomes demonstration data for training robot AI.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="results/">See the results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-ghost" href="tasks/">Browse 113 tasks</a>
-        <a class="btn btn-ghost" href="data/">Get the data</a>
-        <a class="btn btn-ghost" href="research/robojackvr/">Paper</a>
+        <a class="btn btn-primary btn-lg" href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Get it on Meta Quest <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#labs">For robot teams</a>
       </div>
-      <p class="hero-note">MuJoCo simulation and recording run on the headset — no external PC.</p>
+      <p class="hero-note">Runs on a standalone Quest. Robot physics (MuJoCo) and recording happen on the headset, so you need no PC and no physical robot.</p>
+    </div>
+    <div class="hero-media">
+      <div class="media-card" id="trailer" data-yt="I6XUdWWr7qo" data-title="RoboTrainerXR trailer">
+        <video class="media-fill" autoplay muted loop playsinline poster="assets/product/gameplay-poster.webp" src="assets/product/gameplay-loop.mp4" aria-label="Gameplay: guiding a robot arm with your hands in mixed reality"></video>
+        <button type="button" class="play" aria-label="Play the RoboTrainerXR trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
+      </div>
     </div>
   </div>
 </section>
 
+<!-- Note -->
 <div class="wrap">
-  <div class="stats" aria-label="Key numbers">
-    <div class="stat"><div class="num">134</div><div class="lbl">playable robot tasks<br><span class="muted">130 LIBERO + 4 SO101</span></div></div>
-    <div class="stat"><div class="num">113</div><div class="lbl">tasks with released VR data</div></div>
-    <div class="stat"><div class="num">2,795</div><div class="lbl">public demonstrations</div></div>
-    <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
-    <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
-    <div class="stat"><div class="num">~91%</div><div class="lbl">of full-standard success, VR data only</div></div>
+  <div class="note-bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+    <p><b>Why it matters:</b> robots learn practical skills from human demonstrations, and they still need far more than anyone has collected. RoboTrainerXR lets anyone with a Quest provide them.</p>
   </div>
 </div>
 
-<section class="section">
+<!-- Audiences -->
+<section class="section" id="platform">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">How it plays</p>
-        <h2>Every robot task is a skill. Every attempt is data.</h2>
-        <p class="lede">Robot-task libraries are imported as game content through task contracts that keep each task's controls, resets and success test. The game wraps them in tutorials, combat and progression.</p>
-      </div>
+    <div class="head-center">
+      <p class="tagline">One platform, two sides</p>
+      <h2>Players supply the skills. Robot teams supply the tasks.</h2>
+      <p class="lede">RoboTrainerXR connects people who own a headset with the companies and labs that need robot demonstrations.</p>
     </div>
-    <div class="loop">
-      <article class="loop-card"><img src="assets/game/skill.webp" alt="Skill selection wheel showing the 'Bowl on Stove' skill with attack, targets and recharge" loading="lazy"><div class="body"><h3>Choose a skill</h3><p>Each robot task is a skill with damage, targets and a cooldown. Pick one based on the battle.</p></div></article>
-      <article class="loop-card"><img src="assets/game/operate.webp" alt="Player operating a Franka arm in VR with an instruction card and attempt counter" loading="lazy"><div class="body"><h3>Operate the robot</h3><p>Hold Grip to drive the arm, Trigger to close the gripper. Successful attempts land the attack.</p></div></article>
-      <article class="loop-card"><img src="assets/game/enemy.webp" alt="Enemy robots attacking behind a hexagonal shield" loading="lazy"><div class="body"><h3>Survive the enemy turn</h3><p>Defend, then choose again. Attempt groups alternate with enemy turns until the battle ends.</p></div></article>
-      <article class="loop-card"><img src="assets/game/unlock.webp" alt="New skill unlocked screen for Pick &amp; Lift" loading="lazy"><div class="body"><h3>Progress</h3><p>Rewards, levels and new skills lead to later worlds and boss fights — and more tasks to play.</p></div></article>
-    </div>
-    <div class="gallery" aria-label="More screens from the game">
-      <figure><img src="assets/game/world.webp" alt="" loading="lazy"><figcaption><b>Worlds.</b> Robot and task sets with varied encounters.</figcaption></figure>
-      <figure><img src="assets/game/course.webp" alt="" loading="lazy"><figcaption><b>Courses.</b> Staged challenges toward a boss.</figcaption></figure>
-      <figure><img src="assets/game/intro.webp" alt="" loading="lazy"><figcaption><b>Tutorials.</b> Robot tasks explained as game skills.</figcaption></figure>
-      <figure><img src="assets/game/instructions.webp" alt="" loading="lazy"><figcaption><b>Instructions.</b> Goal, three control steps, start prompt.</figcaption></figure>
-      <figure><img src="assets/game/lights.webp" alt="" loading="lazy"><figcaption><b>Light cues.</b> Controller and gripper lights mirror your inputs.</figcaption></figure>
-      <figure><img src="assets/game/guidance.webp" alt="" loading="lazy"><figcaption><b>Guidance.</b> Highlights, targets and progress bars.</figcaption></figure>
-      <figure><img src="assets/game/outcome.webp" alt="" loading="lazy"><figcaption><b>Feedback.</b> Visual, audio and haptic outcomes.</figcaption></figure>
-      <figure><img src="assets/game/rewards.webp" alt="" loading="lazy"><figcaption><b>Collection rewards.</b> Successful attempts earn diamonds.</figcaption></figure>
+    <div class="aud-grid">
+      <article class="aud-card">
+        <span class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-3l-2-2h-2l-2 2H6a3 3 0 0 1-3-3z"/></svg></span>
+        <h3>For players</h3>
+        <p>Play short robot missions in your own room or in a game world. Learn to control robots, collect rewards and rise through the RoboTrainer ranks.</p>
+        <a href="#game">See the game →</a>
+      </article>
+      <article class="aud-card">
+        <span class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 20v-5l4-3 3 3 3-6"/><circle cx="17" cy="6" r="2"/></svg></span>
+        <h3>For robot companies &amp; labs</h3>
+        <p>Get demonstrations for your tasks without running teleoperation rigs yourself. Data comes in LeRobot format, ready for imitation learning.</p>
+        <a href="#labs">How teams use it →</a>
+      </article>
+      <article class="aud-card">
+        <span class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <h3>For investors &amp; partners</h3>
+        <p>Consumer XR headsets as a scalable source of robot training data, with a live app, open datasets and measured training results.</p>
+        <a href="#progress">See our progress →</a>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- How it works: flowchart + steps -->
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">How it works</p>
+      <h2>From a robot task to training data</h2>
+      <p class="lede">Today the missions come from established robot benchmarks. Next, companies and labs will post their own data needs, and players will be paid for the demonstrations they contribute.</p>
+    </div>
+
+    <figure class="flow card" aria-labelledby="flow-cap">
+      <svg class="flow-svg" viewBox="0 -4 1235 418" role="img" aria-labelledby="flow-title flow-desc">
+        <title id="flow-title">RoboTrainerXR platform flow</title>
+        <desc id="flow-desc">Robot companies and labs post a data need; the platform turns it into a VR mission; players play it on Meta Quest and their attempts are recorded; the platform checks and packages the demonstrations; players earn rewards and companies receive data to train robot policies. More demand creates more missions.</desc>
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fc-arrowhead"/></marker></defs>
+        <g class="fc-lanes"><rect x="0" y="16" width="1235" height="120" rx="14"/><rect x="0" y="148" width="1235" height="120" rx="14" class="fc-lane-mid"/><rect x="0" y="280" width="1235" height="120" rx="14"/></g>
+        <g class="fc-lane-label"><text x="20" y="70">Robot companies</text><text x="20" y="90">&amp; labs</text><text x="20" y="202">RoboTrainerXR</text><text x="20" y="222">platform</text><text x="20" y="334">Players on</text><text x="20" y="354">Meta Quest</text></g>
+        <path class="fc-loop" d="M1132 32 V6 H260 V30" marker-end="url(#arr)"/>
+        <rect x="596" y="-3" width="200" height="18" rx="9" class="fc-loop-bg"/><text x="696" y="10" class="fc-loop-text" text-anchor="middle">more demand → more missions</text>
+        <g class="fc-arrows"><path d="M355 76 H369 V208 H382" marker-end="url(#arr)"/><path d="M573 208 H587 V340 H600" marker-end="url(#arr)"/><path d="M791 340 H805 V208 H818" marker-end="url(#arr)"/><path d="M1009 208 H1023 V76 H1036" marker-end="url(#arr)"/><path d="M914 252 V295" marker-end="url(#arr)"/></g>
+        <g class="fc-node"><rect x="165" y="32" width="190" height="88" rx="12"/><circle cx="185" cy="54" r="11" class="fc-num"/><text x="185" y="58" class="fc-num-t" text-anchor="middle">1</text><text x="203" y="59" class="fc-title">Post a data need</text><text x="179" y="84" class="fc-sub">Task, robot, and how many</text><text x="179" y="101" class="fc-sub">demonstrations it needs</text><rect x="299" y="23" width="50" height="18" rx="9" class="fc-tag-next"/><text x="324" y="36" class="fc-tag-t fc-tag-next-t" text-anchor="middle">NEXT</text></g>
+        <g class="fc-node fc-node-dark"><rect x="383" y="164" width="190" height="88" rx="12"/><circle cx="403" cy="186" r="11" class="fc-num"/><text x="403" y="190" class="fc-num-t" text-anchor="middle">2</text><text x="421" y="191" class="fc-title">Build the mission</text><text x="397" y="216" class="fc-sub">The task runs in MuJoCo</text><text x="397" y="233" class="fc-sub">physics on the headset</text><rect x="517" y="155" width="50" height="18" rx="9" class="fc-tag-live"/><text x="542" y="168" class="fc-tag-t fc-tag-live-t" text-anchor="middle">LIVE</text></g>
+        <g class="fc-node"><rect x="601" y="296" width="190" height="88" rx="12"/><circle cx="621" cy="318" r="11" class="fc-num"/><text x="621" y="322" class="fc-num-t" text-anchor="middle">3</text><text x="639" y="323" class="fc-title">Play &amp; demonstrate</text><text x="615" y="348" class="fc-sub">Guide the robot by hand;</text><text x="615" y="365" class="fc-sub">each attempt is recorded</text><rect x="735" y="287" width="50" height="18" rx="9" class="fc-tag-live"/><text x="760" y="300" class="fc-tag-t fc-tag-live-t" text-anchor="middle">LIVE</text></g>
+        <g class="fc-node fc-node-dark"><rect x="819" y="164" width="190" height="88" rx="12"/><circle cx="839" cy="186" r="11" class="fc-num"/><text x="839" y="190" class="fc-num-t" text-anchor="middle">4</text><text x="857" y="191" class="fc-title">Check &amp; package</text><text x="833" y="216" class="fc-sub">Replay and success test;</text><text x="833" y="233" class="fc-sub">export as LeRobot data</text></g>
+        <g class="fc-node"><rect x="819" y="296" width="190" height="88" rx="12"/><circle cx="839" cy="318" r="11" class="fc-num"/><text x="839" y="322" class="fc-num-t" text-anchor="middle">5</text><text x="857" y="323" class="fc-title">Earn &amp; rank up</text><text x="833" y="348" class="fc-sub">In-game rewards today;</text><text x="833" y="365" class="fc-sub">paid tasks are next</text></g>
+        <g class="fc-node"><rect x="1037" y="32" width="190" height="88" rx="12"/><circle cx="1057" cy="54" r="11" class="fc-num"/><text x="1057" y="58" class="fc-num-t" text-anchor="middle">6</text><text x="1075" y="59" class="fc-title">Train robots</text><text x="1051" y="84" class="fc-sub">Policies such as ACT and</text><text x="1051" y="101" class="fc-sub">π0.5 learn from the data</text></g>
+      </svg>
+      <ol class="flow-list">
+        <li><b>Post a data need</b><span class="who">Robot companies &amp; labs</span><span class="st st-next">Next</span><p>Task, robot, and how many demonstrations it needs.</p></li>
+        <li><b>Build the mission</b><span class="who">Platform</span><span class="st st-live">Live</span><p>The task runs in MuJoCo physics on the headset.</p></li>
+        <li><b>Play &amp; demonstrate</b><span class="who">Players</span><span class="st st-live">Live</span><p>Guide the robot by hand; each attempt is recorded.</p></li>
+        <li><b>Check &amp; package</b><span class="who">Platform</span><p>Replay and success test; export as LeRobot data.</p></li>
+        <li><b>Earn &amp; rank up</b><span class="who">Players</span><p>In-game rewards today; paid tasks are next.</p></li>
+        <li><b>Train robots</b><span class="who">Robot companies &amp; labs</span><p>Policies such as ACT and π0.5 learn from the data.</p></li>
+      </ol>
+      <figcaption id="flow-cap"><span class="st st-live">Live</span> in the app today · <span class="st st-next">Next</span> in development. Until task posting opens, missions use LIBERO and RoboEval benchmark tasks.</figcaption>
+    </figure>
+
+    <div class="steps-split">
+      <div>
+        <h3 class="steps-title">What a player does</h3>
+        <ol class="steps">
+          <li><span class="step-n">1</span><div><b>Pick a mission</b><p>Choose a task from the mission board. MicroDuck, your guide, explains the goal.</p></div></li>
+          <li><span class="step-n">2</span><div><b>Take control</b><p>Your tracked hands drive the robot arm and gripper. No controllers needed.</p></div></li>
+          <li><span class="step-n">3</span><div><b>Show it how</b><p>Complete the task. The attempt is recorded on the headset as a robot demonstration.</p></div></li>
+          <li><span class="step-n">4</span><div><b>Submit and earn</b><p>Submit your demonstration, collect rewards and climb the RoboTrainer ranks.</p></div></li>
+        </ol>
+      </div>
+      <div class="media-card media-wide" id="explainer" data-yt="FjeyN6d79TE" data-title="How robots learn from you in VR">
+        <img class="media-fill" src="assets/product/explainer-poster.webp" alt="Animated explainer: a player in a headset teaching a robot arm" loading="lazy">
+        <button type="button" class="play" aria-label="Play the 34-second explainer"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>How robots learn from you <span class="muted-on-dark">0:34</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Game features (tabs) -->
+<section class="section" id="game">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">The game</p>
+      <h2>Robot training that feels like play</h2>
+      <p class="lede">Built with Unity, Meta Quest hand tracking and MuJoCo physics, running entirely on the headset.</p>
+    </div>
+    <div class="ftabs" id="ftabs">
+      <div class="ftab-list" role="tablist" aria-label="Game features">
+        <button role="tab" id="tab-mr" aria-controls="pane-mr" aria-selected="true"><b>Mixed reality</b><span>Robots appear on your own table. Start a session right in your room.</span></button>
+        <button role="tab" id="tab-hands" aria-controls="pane-hands" aria-selected="false" tabindex="-1"><b>Your hands are the controller</b><span>Guides show where to move. The robot follows your hand and grip.</span></button>
+        <button role="tab" id="tab-missions" aria-controls="pane-missions" aria-selected="false" tabindex="-1"><b>Real robot tasks</b><span>Place a bowl, store a bottle, pack a basket — tasks taken from robot benchmarks.</span></button>
+        <button role="tab" id="tab-duck" aria-controls="pane-duck" aria-selected="false" tabindex="-1"><b>MicroDuck, your guide</b><span>Help MicroDuck recover its lost skills as you train.</span></button>
+        <button role="tab" id="tab-rewards" aria-controls="pane-rewards" aria-selected="false" tabindex="-1"><b>Rewards and ranks</b><span>Levels, progress bars and rewards for every submitted demonstration.</span></button>
+      </div>
+      <div class="ftab-panes">
+        <div role="tabpanel" id="pane-mr" aria-labelledby="tab-mr"><img src="assets/product/welcome.webp" alt="Mixed-reality welcome screen in a living room: 'Welcome Trainer!'" loading="lazy"></div>
+        <div role="tabpanel" id="pane-hands" aria-labelledby="tab-hands" hidden><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm, with blue arrows showing the motion" loading="lazy"></div>
+        <div role="tabpanel" id="pane-missions" aria-labelledby="tab-missions" hidden><img src="assets/product/task-drawer.webp" alt="Robot arm placing a bowl into a drawer on a virtual table" loading="lazy"></div>
+        <div role="tabpanel" id="pane-duck" aria-labelledby="tab-duck" hidden><img src="assets/product/duck-forest.webp" alt="MicroDuck, a small robot character, in a forest world" loading="lazy"></div>
+        <div role="tabpanel" id="pane-rewards" aria-labelledby="tab-rewards" hidden><img src="assets/product/task-basket.webp" alt="Packing a basket with a level and progress bar shown under the hand" loading="lazy"></div>
+      </div>
+    </div>
+
+    <div class="pgallery" aria-label="Screens from the game">
+      <figure><img src="assets/product/connected.webp" alt="" loading="lazy"><figcaption>Connect to a robot</figcaption></figure>
+      <figure><img src="assets/product/task-bowl.webp" alt="" loading="lazy"><figcaption>Place the bowl</figcaption></figure>
+      <figure><img src="assets/product/world.webp" alt="" loading="lazy"><figcaption>Missions in a game world</figcaption></figure>
+      <figure><img src="assets/product/duck-repair.webp" alt="" loading="lazy"><figcaption>Repair MicroDuck</figcaption></figure>
+      <figure><img src="assets/product/duck-mr.webp" alt="" loading="lazy"><figcaption>MicroDuck in your room</figcaption></figure>
+      <figure><img src="assets/product/rewards.webp" alt="" loading="lazy"><figcaption>Rewards</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- For robot teams -->
+<section class="section" id="labs">
+  <div class="wrap">
+    <div class="labs card">
+      <div class="labs-copy">
+        <p class="tagline">For robot companies &amp; labs</p>
+        <h2>Demonstrations you can train on</h2>
+        <ul class="checks">
+          <li><b>No robot rig per session.</b> Demonstrations are collected on consumer headsets, in simulation.</li>
+          <li><b>Benchmark tasks today.</b> 106 LIBERO tasks on a Franka arm and 7 bimanual RoboEval tasks have public data.</li>
+          <li><b>Standard format.</b> LeRobot v3 datasets with images, states and actions.</li>
+          <li><b>Checked for training value.</b> We trained ACT and π0.5 policies on the collected data and compared them with policies trained on the benchmarks' own demonstrations.</li>
+        </ul>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tasks/">Browse 113 tasks</a>
+          <a class="btn btn-ghost" href="data/">Get the data</a>
+          <a class="btn btn-ghost" href="results/">See results</a>
+        </div>
+        <p class="hero-note">Want your own tasks in the game? Task posting is in development. Contact details are coming soon.</p>
+      </div>
+      <div class="labs-media">
+        <div class="mosaic mosaic-card" id="mosaic" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Key numbers">
+      <div class="stat"><div class="num">113</div><div class="lbl">robot tasks with public VR data</div></div>
+      <div class="stat"><div class="num">2,795</div><div class="lbl">public demonstrations</div></div>
+      <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
+      <div class="stat"><div class="num">~91%</div><div class="lbl">of full-standard success, VR data only (ACT, LIBERO-90)</div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">PCs or physical robots needed to record</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section" id="results">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Results</p>
-        <h2>Can play data train a robot policy?</h2>
-        <p class="lede">On LIBERO-90, an ACT policy trained only on VR demonstrations from the game gets close to one trained on the full standard teleoperation set.</p>
+        <p class="tagline">Results</p>
+        <h2>Does game data train a robot policy?</h2>
+        <p class="lede">On LIBERO-90, an ACT policy trained only on VR demonstrations gets close to one trained on the full standard teleoperation set.</p>
       </div>
       <a class="more" href="results/">Per-task results →</a>
     </div>
@@ -95,28 +229,14 @@
   </div>
 </section>
 
+<!-- Open data -->
 <section class="section">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <p class="eyebrow">Task library</p>
-        <h2>113 tasks with public VR demonstrations</h2>
-        <p class="lede">Five LIBERO suites on a Franka arm and seven bimanual RoboEval tasks. Every tile is a real recorded demonstration.</p>
-      </div>
-      <a class="more" href="tasks/">All tasks →</a>
-    </div>
-    <div class="filters" id="suite-chips"></div>
-    <div class="task-grid" id="task-preview"></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Open data</p>
+        <p class="tagline">Open data</p>
         <h2>Download the demonstrations</h2>
-        <p class="lede">LeRobot v3 datasets on Hugging Face, CC BY-NC 4.0. Images, states and actions in Parquet; no extra video files.</p>
+        <p class="lede">LeRobot v3 datasets on Hugging Face, CC BY-NC 4.0.</p>
       </div>
       <a class="more" href="data/">Format &amp; quickstart →</a>
     </div>
@@ -132,31 +252,80 @@
         <p>Bimanual lifting, packing and book-picking tasks from RoboEval. Five cameras at 256×256.</p>
       </a>
     </div>
+    <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="p">&gt;&gt;&gt;</span> LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
   </div>
 </section>
 
+<!-- Progress / timeline -->
+<section class="section" id="progress">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">Progress</p>
+      <h2>Where we are</h2>
+    </div>
+    <ol class="timeline">
+      <li class="done"><span class="when">Nov 2026</span><div><b>Entered the Meta VR Start Developer Competition 2026</b><p>RoboTrainerXR submitted on Devpost; trailer published.</p></div></li>
+      <li class="done"><span class="when">Nov 24, 2026</span><div><b>First open datasets</b><p>2,795 VR demonstrations across 113 LIBERO and RoboEval tasks, released on Hugging Face.</p></div></li>
+      <li class="done"><span class="when">Now</span><div><b>Live on Meta Quest</b><p>Players can install the game and record demonstrations today.</p></div></li>
+      <li><span class="when">Next</span><div><b>Task posting for robot teams</b><p>Companies and labs post their own data needs as missions.</p></div></li>
+      <li><span class="when">Next</span><div><b>Paid demonstrations</b><p>Players receive compensation for demonstrations they contribute.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Research + team -->
 <section class="section">
   <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">Research</p><h2>Papers</h2></div></div>
+    <div class="section-head"><div><p class="tagline">Research</p><h2>Papers</h2></div></div>
     <article class="card paper-card">
       <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
       <div class="body">
         <span class="tag" style="align-self:flex-start">Preprint · 2026</span>
         <h3 style="font-size:22px">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h3>
         <p class="authors">Ben Ma, Jixuan Cai · CosmicFlow Technology</p>
-        <p style="margin:0;color:var(--ink-2);font-size:15px">The system behind I Am Robot: task contracts, shared game bindings, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data.</p>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">The research behind the platform: task contracts, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data.</p>
         <div class="links"><a class="btn btn-primary" href="research/robojackvr/">Read the paper page</a><span class="btn btn-ghost" aria-disabled="true">arXiv (coming soon)</span></div>
       </div>
     </article>
-  </div>
-</section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">Team</p><h2>Who builds it</h2></div></div>
+    <div class="section-head" style="margin-top:64px"><div><p class="tagline">Team</p><h2>Who builds it</h2></div></div>
     <div class="team">
       <div class="card person"><span class="avatar">BM</span><div><b>Ben Ma</b><span>CosmicFlow Technology</span></div></div>
       <div class="card person"><span class="avatar">JC</span><div><b>Jixuan Cai</b><span>CosmicFlow Technology</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div>
+      <p class="tagline">FAQ</p>
+      <h2>Questions</h2>
+      <p class="lede">Can't find your answer? Contact details are coming soon.</p>
+    </div>
+    <div class="faq">
+      <details open><summary>What do I need to play?</summary><p>A Meta Quest headset. The game runs standalone: robot simulation and recording happen on the headset, so you don't need a PC or a physical robot.</p></details>
+      <details><summary>Do I need controllers?</summary><p>No. You guide the robot with Quest hand tracking.</p></details>
+      <details><summary>What does a demonstration contain?</summary><p>Our public datasets contain the simulated robot's camera images, joint states and actions for each attempt, in LeRobot v3 format. See the <a href="data/">data page</a> for the full schema.</p></details>
+      <details><summary>Do players get paid?</summary><p>Not yet. Today you earn in-game rewards and ranks. Paid tasks are planned once robot teams can post their own data needs.</p></details>
+      <details><summary>How can my company or lab get data for our tasks?</summary><p>Task posting is in development. Until then, the open datasets cover 113 LIBERO and RoboEval tasks. Contact details for collaborations are coming soon.</p></details>
+      <details><summary>Is the data useful for training?</summary><p>On LIBERO-90, an ACT policy trained only on VR demonstrations reached about 91% of the success rate of one trained on the full standard set. See <a href="results/">results</a> for every task and seed.</p></details>
+      <details><summary>How is the data licensed?</summary><p>The released datasets are CC BY-NC 4.0 on <a href="https://huggingface.co/RoboTrainerXR" target="_blank" rel="noopener">Hugging Face</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta">
+      <h2>The future starts with you.</h2>
+      <p>Put on your Quest and become a robot trainer.</p>
+      <div class="hero-ctas" style="justify-content:center">
+        <a class="btn btn-light btn-lg" href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Get it on Meta Quest</a>
+        <a class="btn btn-outline-light btn-lg" href="https://www.youtube.com/@BenMaMR" target="_blank" rel="noopener">Watch on YouTube</a>
+      </div>
     </div>
   </div>
 </section>
