@@ -91,8 +91,11 @@
     function playAll(on) {
       [rv, wv].forEach(function (v) { if (on && !REDUCED) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
     }
-    var loopBtn = card.querySelector('.loop-toggle');
-    if (loopBtn) loopBtn.addEventListener('click', function () { setTimeout(function () { playAll(!first.paused); }, 0); });
+    /* follow the gameplay video: it autoplays, and the pause button controls it */
+    var shown = false;
+    first.addEventListener('play', function () { if (shown) playAll(true); });
+    first.addEventListener('pause', function () { playAll(false); });
+    function userPaused() { var b = card.querySelector('.loop-toggle'); return b && b.classList.contains('paused'); }
     function sizePlot() {
       var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
       cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -122,7 +125,7 @@
       if ('ResizeObserver' in window) new ResizeObserver(function () { sizePlot(); lastF = -1; plot(); }).observe(cv);
       requestAnimationFrame(tick);
     }).catch(function () { layer.querySelector('.hud-plot').hidden = true; });
-    onVisible(card, function (on) { if (on) { startIntro(); playAll(!first.paused); } else playAll(false); });
+    onVisible(card, function (on) { shown = on; if (on) { startIntro(); playAll(!userPaused()); } else playAll(false); });
     /* the trailer replaces the card's contents; stop our videos with it */
     new MutationObserver(function () { if (!card.contains(layer)) { playAll(false); card.classList.remove('split'); } }).observe(card, { childList: true });
   })();
