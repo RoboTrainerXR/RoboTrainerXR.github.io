@@ -1,0 +1,644 @@
+{
+ "libero-10-kitchen-scene3-turn-on-the-stove-and-put-the-moka-pot-on-it": {
+  "task_id": "libero_10/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it",
+  "episode_index": 16,
+  "length": 243,
+  "uuid": "e7dd4b78-7849-47cb-a3c8-6c5a74701a28"
+ },
+ "libero-10-kitchen-scene4-put-the-black-bowl-in-the-bottom-drawer-of-the-cabinet-and-close-it": {
+  "task_id": "libero_10/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "episode_index": 25,
+  "length": 485,
+  "uuid": "ee7e91c8-6525-4152-8ff6-5a6155393adf"
+ },
+ "libero-10-kitchen-scene6-put-the-yellow-and-white-mug-in-the-microwave-and-close-it": {
+  "task_id": "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+  "episode_index": 33,
+  "length": 265,
+  "uuid": "813a72fd-b5fc-466f-a784-a2a488cf6dd2"
+ },
+ "libero-10-kitchen-scene8-put-both-moka-pots-on-the-stove": {
+  "task_id": "libero_10/KITCHEN_SCENE8_put_both_moka_pots_on_the_stove",
+  "episode_index": 42,
+  "length": 260,
+  "uuid": "61d24486-1ce4-455a-8a5d-05a6639181d9"
+ },
+ "libero-10-living-room-scene1-put-both-the-alphabet-soup-and-the-cream-cheese-box-in-the-basket": {
+  "task_id": "libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+  "episode_index": 65,
+  "length": 256,
+  "uuid": "c468dcf5-2dfe-4de3-a57f-57adcf9347eb"
+ },
+ "libero-10-living-room-scene2-put-both-the-alphabet-soup-and-the-tomato-sauce-in-the-basket": {
+  "task_id": "libero_10/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket",
+  "episode_index": 82,
+  "length": 245,
+  "uuid": "adab2ac0-9cbe-4585-b5bb-07829bfb1e1d"
+ },
+ "libero-10-living-room-scene2-put-both-the-cream-cheese-box-and-the-butter-in-the-basket": {
+  "task_id": "libero_10/LIVING_ROOM_SCENE2_put_both_the_cream_cheese_box_and_the_butter_in_the_basket",
+  "episode_index": 87,
+  "length": 245,
+  "uuid": "0f34e367-856c-4ed8-baab-53ad9cd11813"
+ },
+ "libero-10-living-room-scene5-put-the-white-mug-on-the-left-plate-and-put-the-yellow-and-white-mug-on-the-right-plate": {
+  "task_id": "libero_10/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate",
+  "episode_index": 107,
+  "length": 209,
+  "uuid": "45be26f4-4cf7-4492-bac1-67f086408c59"
+ },
+ "libero-10-living-room-scene6-put-the-white-mug-on-the-plate-and-put-the-chocolate-pudding-to-the-right-of-the-plate": {
+  "task_id": "libero_10/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate",
+  "episode_index": 119,
+  "length": 199,
+  "uuid": "1383718a-bdb4-4788-a758-f08f9a347d31"
+ },
+ "libero-10-study-scene1-pick-up-the-book-and-place-it-in-the-back-compartment-of-the-caddy": {
+  "task_id": "libero_10/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+  "episode_index": 149,
+  "length": 151,
+  "uuid": "f2b322d4-785d-4b84-8459-b5cf085f4770"
+ },
+ "libero-90-kitchen-scene10-close-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet",
+  "episode_index": 160,
+  "length": 78,
+  "uuid": "7306e45c-fc96-4d85-ab0d-395d35527485"
+ },
+ "libero-90-kitchen-scene10-close-the-top-drawer-of-the-cabinet-and-put-the-black-bowl-on-top-of-it": {
+  "task_id": "libero_90/KITCHEN_SCENE10_close_the_top_drawer_of_the_cabinet_and_put_the_black_bowl_on_top_of_it",
+  "episode_index": 174,
+  "length": 246,
+  "uuid": "668c5946-f60d-46a9-a324-7663626b8c82"
+ },
+ "libero-90-kitchen-scene10-put-the-black-bowl-in-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE10_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+  "episode_index": 195,
+  "length": 112,
+  "uuid": "642e3411-b934-4ed7-b86d-6c5b7c62129f"
+ },
+ "libero-90-kitchen-scene10-put-the-butter-at-the-back-in-the-top-drawer-of-the-cabinet-and-close-it": {
+  "task_id": "libero_90/KITCHEN_SCENE10_put_the_butter_at_the_back_in_the_top_drawer_of_the_cabinet_and_close_it",
+  "episode_index": 211,
+  "length": 179,
+  "uuid": "7356b86b-b535-4eb1-9b1c-f1c8386dde2a"
+ },
+ "libero-90-kitchen-scene10-put-the-butter-at-the-front-in-the-top-drawer-of-the-cabinet-and-close-it": {
+  "task_id": "libero_90/KITCHEN_SCENE10_put_the_butter_at_the_front_in_the_top_drawer_of_the_cabinet_and_close_it",
+  "episode_index": 232,
+  "length": 195,
+  "uuid": "8a8422c3-edbc-4046-9de1-e28c0a11b4c8"
+ },
+ "libero-90-kitchen-scene10-put-the-chocolate-pudding-in-the-top-drawer-of-the-cabinet-and-close-it": {
+  "task_id": "libero_90/KITCHEN_SCENE10_put_the_chocolate_pudding_in_the_top_drawer_of_the_cabinet_and_close_it",
+  "episode_index": 255,
+  "length": 194,
+  "uuid": "fa94f2cd-608c-4496-b2f3-05956d6f1ab6"
+ },
+ "libero-90-kitchen-scene1-open-the-bottom-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+  "episode_index": 258,
+  "length": 190,
+  "uuid": "4785a4bf-ad9d-41f1-9fdb-35b9d2275b02"
+ },
+ "libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet",
+  "episode_index": 269,
+  "length": 147,
+  "uuid": "24ac98dc-9f29-4905-b2d7-7a93a0a2505a"
+ },
+ "libero-90-kitchen-scene1-open-the-top-drawer-of-the-cabinet-and-put-the-bowl-in-it": {
+  "task_id": "libero_90/KITCHEN_SCENE1_open_the_top_drawer_of_the_cabinet_and_put_the_bowl_in_it",
+  "episode_index": 296,
+  "length": 266,
+  "uuid": "9d12567f-4687-4d77-8d90-38f291695b83"
+ },
+ "libero-90-kitchen-scene1-put-the-black-bowl-on-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE1_put_the_black_bowl_on_the_plate",
+  "episode_index": 319,
+  "length": 122,
+  "uuid": "bb48f7c2-d16e-4b80-ba33-c31d7f04b6e6"
+ },
+ "libero-90-kitchen-scene1-put-the-black-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE1_put_the_black_bowl_on_top_of_the_cabinet",
+  "episode_index": 326,
+  "length": 132,
+  "uuid": "2aa6d1b9-f2ea-4bc0-b5dd-477daa3aed25"
+ },
+ "libero-90-kitchen-scene2-open-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE2_open_the_top_drawer_of_the_cabinet",
+  "episode_index": 352,
+  "length": 110,
+  "uuid": "864a319a-e4f4-4ec6-9e7e-db75dfb53e2b"
+ },
+ "libero-90-kitchen-scene2-put-the-black-bowl-at-the-back-on-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_back_on_the_plate",
+  "episode_index": 371,
+  "length": 111,
+  "uuid": "95fef382-5619-49e4-86f7-e1abcbf83af0"
+ },
+ "libero-90-kitchen-scene2-put-the-black-bowl-at-the-front-on-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE2_put_the_black_bowl_at_the_front_on_the_plate",
+  "episode_index": 386,
+  "length": 127,
+  "uuid": "616ca98b-ec11-434d-83e8-c0665db69297"
+ },
+ "libero-90-kitchen-scene2-put-the-middle-black-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE2_put_the_middle_black_bowl_on_top_of_the_cabinet",
+  "episode_index": 405,
+  "length": 132,
+  "uuid": "5cc04d98-b1c6-4be9-abb3-85de7903246f"
+ },
+ "libero-90-kitchen-scene2-stack-the-black-bowl-at-the-front-on-the-black-bowl-in-the-middle": {
+  "task_id": "libero_90/KITCHEN_SCENE2_stack_the_black_bowl_at_the_front_on_the_black_bowl_in_the_middle",
+  "episode_index": 420,
+  "length": 110,
+  "uuid": "5b9c3298-797f-4797-8bf5-e68ca1f85c9c"
+ },
+ "libero-90-kitchen-scene2-stack-the-middle-black-bowl-on-the-back-black-bowl": {
+  "task_id": "libero_90/KITCHEN_SCENE2_stack_the_middle_black_bowl_on_the_back_black_bowl",
+  "episode_index": 431,
+  "length": 118,
+  "uuid": "1429ccf4-2586-42ef-884a-e34187c42539"
+ },
+ "libero-90-kitchen-scene3-put-the-frying-pan-on-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE3_put_the_frying_pan_on_the_stove",
+  "episode_index": 466,
+  "length": 133,
+  "uuid": "f83b3ff9-eac4-49a9-ae7d-a1b1eefc8822"
+ },
+ "libero-90-kitchen-scene3-put-the-moka-pot-on-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE3_put_the_moka_pot_on_the_stove",
+  "episode_index": 470,
+  "length": 148,
+  "uuid": "20b8213a-a6da-445d-9ca8-97a939852eaa"
+ },
+ "libero-90-kitchen-scene3-turn-on-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE3_turn_on_the_stove",
+  "episode_index": 497,
+  "length": 107,
+  "uuid": "94495146-19c4-4940-a7ff-b491056ccf3a"
+ },
+ "libero-90-kitchen-scene3-turn-on-the-stove-and-put-the-frying-pan-on-it": {
+  "task_id": "libero_90/KITCHEN_SCENE3_turn_on_the_stove_and_put_the_frying_pan_on_it",
+  "episode_index": 513,
+  "length": 233,
+  "uuid": "6f3ef0fc-3dd3-4b4f-ad97-baf7b6a75162"
+ },
+ "libero-90-kitchen-scene4-close-the-bottom-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet",
+  "episode_index": 534,
+  "length": 128,
+  "uuid": "c3dcde9b-e238-4808-af8c-568aaa0e9c48"
+ },
+ "libero-90-kitchen-scene4-close-the-bottom-drawer-of-the-cabinet-and-open-the-top-drawer": {
+  "task_id": "libero_90/KITCHEN_SCENE4_close_the_bottom_drawer_of_the_cabinet_and_open_the_top_drawer",
+  "episode_index": 541,
+  "length": 396,
+  "uuid": "09359a93-3253-4e97-9ed6-460ef4397dd1"
+ },
+ "libero-90-kitchen-scene4-put-the-black-bowl-in-the-bottom-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet",
+  "episode_index": 554,
+  "length": 103,
+  "uuid": "019cf59d-60ab-4520-a0f0-7e3575a52a06"
+ },
+ "libero-90-kitchen-scene4-put-the-black-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE4_put_the_black_bowl_on_top_of_the_cabinet",
+  "episode_index": 582,
+  "length": 155,
+  "uuid": "9f55c511-46a0-4c9e-b947-b5514972e03b"
+ },
+ "libero-90-kitchen-scene4-put-the-wine-bottle-in-the-bottom-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+  "episode_index": 590,
+  "length": 79,
+  "uuid": "193351d4-0ee4-454c-b17d-6f9cc4665cf5"
+ },
+ "libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack": {
+  "task_id": "libero_90/KITCHEN_SCENE4_put_the_wine_bottle_on_the_wine_rack",
+  "episode_index": 616,
+  "length": 134,
+  "uuid": "a18e9551-6cf4-493b-9023-d52df8bb85a6"
+ },
+ "libero-90-kitchen-scene5-close-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE5_close_the_top_drawer_of_the_cabinet",
+  "episode_index": 636,
+  "length": 70,
+  "uuid": "863252cb-c110-4076-9807-3f34962040ec"
+ },
+ "libero-90-kitchen-scene5-put-the-black-bowl-in-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_in_the_top_drawer_of_the_cabinet",
+  "episode_index": 648,
+  "length": 114,
+  "uuid": "3c81b4d2-f964-4d9a-abaf-ffb3760e90e6"
+ },
+ "libero-90-kitchen-scene5-put-the-black-bowl-on-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_on_the_plate",
+  "episode_index": 674,
+  "length": 118,
+  "uuid": "6cc9b12d-f853-42b0-afcb-2a9c07eb48f2"
+ },
+ "libero-90-kitchen-scene5-put-the-black-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE5_put_the_black_bowl_on_top_of_the_cabinet",
+  "episode_index": 689,
+  "length": 143,
+  "uuid": "3a8274d1-b796-4d9c-b9cf-6ca517e26b91"
+ },
+ "libero-90-kitchen-scene5-put-the-ketchup-in-the-top-drawer-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE5_put_the_ketchup_in_the_top_drawer_of_the_cabinet",
+  "episode_index": 716,
+  "length": 158,
+  "uuid": "9e33a94f-eef5-4f49-84ed-05d76bdcdaf1"
+ },
+ "libero-90-kitchen-scene6-close-the-microwave": {
+  "task_id": "libero_90/KITCHEN_SCENE6_close_the_microwave",
+  "episode_index": 727,
+  "length": 78,
+  "uuid": "25e23f23-b8bc-48c3-9519-bcf9cfa67599"
+ },
+ "libero-90-kitchen-scene6-put-the-yellow-and-white-mug-to-the-front-of-the-white-mug": {
+  "task_id": "libero_90/KITCHEN_SCENE6_put_the_yellow_and_white_mug_to_the_front_of_the_white_mug",
+  "episode_index": 750,
+  "length": 104,
+  "uuid": "3d5e0b9e-8a73-4687-891d-f96e80c2c065"
+ },
+ "libero-90-kitchen-scene7-open-the-microwave": {
+  "task_id": "libero_90/KITCHEN_SCENE7_open_the_microwave",
+  "episode_index": 776,
+  "length": 160,
+  "uuid": "ff19e7a0-f278-4b96-a4c9-33d8c226efc5"
+ },
+ "libero-90-kitchen-scene7-put-the-white-bowl-on-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE7_put_the_white_bowl_on_the_plate",
+  "episode_index": 791,
+  "length": 135,
+  "uuid": "bca01fe8-ff31-4f98-ad68-51dc0738e6dd"
+ },
+ "libero-90-kitchen-scene7-put-the-white-bowl-to-the-right-of-the-plate": {
+  "task_id": "libero_90/KITCHEN_SCENE7_put_the_white_bowl_to_the_right_of_the_plate",
+  "episode_index": 799,
+  "length": 128,
+  "uuid": "3f6a8e06-a9e0-4624-a089-577895fd0fd2"
+ },
+ "libero-90-kitchen-scene8-put-the-right-moka-pot-on-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE8_put_the_right_moka_pot_on_the_stove",
+  "episode_index": 823,
+  "length": 152,
+  "uuid": "c10c2906-3608-423a-ab1e-686c3887f3ca"
+ },
+ "libero-90-kitchen-scene8-turn-off-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE8_turn_off_the_stove",
+  "episode_index": 832,
+  "length": 152,
+  "uuid": "6ab06804-c0d0-4bb4-afc5-80956a816e19"
+ },
+ "libero-90-kitchen-scene9-put-the-frying-pan-on-the-cabinet-shelf": {
+  "task_id": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_the_cabinet_shelf",
+  "episode_index": 848,
+  "length": 108,
+  "uuid": "454e14a2-8f2b-41a2-96f9-1798c3789f5f"
+ },
+ "libero-90-kitchen-scene9-put-the-frying-pan-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_on_top_of_the_cabinet",
+  "episode_index": 862,
+  "length": 136,
+  "uuid": "01d2332c-5f1d-42e9-ba46-642e128f0f0c"
+ },
+ "libero-90-kitchen-scene9-put-the-frying-pan-under-the-cabinet-shelf": {
+  "task_id": "libero_90/KITCHEN_SCENE9_put_the_frying_pan_under_the_cabinet_shelf",
+  "episode_index": 887,
+  "length": 100,
+  "uuid": "60dcaf78-2a07-49b4-981b-6a18c4ddb351"
+ },
+ "libero-90-kitchen-scene9-put-the-white-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_90/KITCHEN_SCENE9_put_the_white_bowl_on_top_of_the_cabinet",
+  "episode_index": 912,
+  "length": 130,
+  "uuid": "d49afded-f05f-4d3d-a2aa-039f85824479"
+ },
+ "libero-90-kitchen-scene9-turn-on-the-stove": {
+  "task_id": "libero_90/KITCHEN_SCENE9_turn_on_the_stove",
+  "episode_index": 921,
+  "length": 107,
+  "uuid": "33e30a66-b655-49e9-9673-c1d0bb66c72d"
+ },
+ "libero-90-kitchen-scene9-turn-on-the-stove-and-put-the-frying-pan-on-it": {
+  "task_id": "libero_90/KITCHEN_SCENE9_turn_on_the_stove_and_put_the_frying_pan_on_it",
+  "episode_index": 936,
+  "length": 233,
+  "uuid": "14458450-ba3a-42dc-b2c6-302438fcfa3a"
+ },
+ "libero-90-living-room-scene1-pick-up-the-alphabet-soup-and-put-it-in-the-basket": {
+  "task_id": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_alphabet_soup_and_put_it_in_the_basket",
+  "episode_index": 947,
+  "length": 144,
+  "uuid": "0609ad61-8022-4056-8c7f-0b46e0c33324"
+ },
+ "libero-90-living-room-scene1-pick-up-the-cream-cheese-box-and-put-it-in-the-basket": {
+  "task_id": "libero_90/LIVING_ROOM_SCENE1_pick_up_the_cream_cheese_box_and_put_it_in_the_basket",
+  "episode_index": 973,
+  "length": 146,
+  "uuid": "8be78bb1-c9ea-42cb-96c8-fa1f832e5b0b"
+ },
+ "libero-90-living-room-scene4-stack-the-left-bowl-on-the-right-bowl-and-place-them-in-the-tray": {
+  "task_id": "libero_90/LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+  "episode_index": 995,
+  "length": 244,
+  "uuid": "af530132-4886-4cc6-b489-0d94a109550c"
+ },
+ "libero-90-living-room-scene4-stack-the-right-bowl-on-the-left-bowl-and-place-them-in-the-tray": {
+  "task_id": "libero_90/LIVING_ROOM_SCENE4_stack_the_right_bowl_on_the_left_bowl_and_place_them_in_the_tray",
+  "episode_index": 1012,
+  "length": 234,
+  "uuid": "da29c5ee-a9ba-45d4-a44c-eea27f4f3074"
+ },
+ "libero-90-study-scene1-pick-up-the-book-and-place-it-in-the-front-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+  "episode_index": 1014,
+  "length": 191,
+  "uuid": "03cb2fbe-8eaa-4583-994b-6b5c7085ad8d"
+ },
+ "libero-90-study-scene1-pick-up-the-book-and-place-it-in-the-left-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+  "episode_index": 1042,
+  "length": 138,
+  "uuid": "e8e0593a-5cd7-49b7-92d9-862bed4cfa70"
+ },
+ "libero-90-study-scene1-pick-up-the-book-and-place-it-in-the-right-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE1_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+  "episode_index": 1054,
+  "length": 115,
+  "uuid": "90e02b90-6014-4679-a5b4-c73c1f585c13"
+ },
+ "libero-90-study-scene1-pick-up-the-yellow-and-white-mug-and-place-it-to-the-right-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE1_pick_up_the_yellow_and_white_mug_and_place_it_to_the_right_of_the_caddy",
+  "episode_index": 1062,
+  "length": 139,
+  "uuid": "28e04883-5b07-4130-a829-7f97ca3f5d2c"
+ },
+ "libero-90-study-scene2-pick-up-the-book-and-place-it-in-the-back-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_back_compartment_of_the_caddy",
+  "episode_index": 1086,
+  "length": 114,
+  "uuid": "7d887dce-4982-4d33-9fa4-1a649d456801"
+ },
+ "libero-90-study-scene2-pick-up-the-book-and-place-it-in-the-front-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+  "episode_index": 1105,
+  "length": 140,
+  "uuid": "d43859e1-3311-43f7-abae-5194d26f99df"
+ },
+ "libero-90-study-scene2-pick-up-the-book-and-place-it-in-the-left-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+  "episode_index": 1114,
+  "length": 90,
+  "uuid": "802e7d69-3694-4d65-8b9c-74df9bec6af1"
+ },
+ "libero-90-study-scene2-pick-up-the-book-and-place-it-in-the-right-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE2_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+  "episode_index": 1125,
+  "length": 102,
+  "uuid": "05732a69-50f6-44d9-9e67-0975cbb9b5cb"
+ },
+ "libero-90-study-scene3-pick-up-the-book-and-place-it-in-the-front-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+  "episode_index": 1151,
+  "length": 146,
+  "uuid": "aa3572f3-6501-4a12-97ed-1d3c5552a988"
+ },
+ "libero-90-study-scene3-pick-up-the-book-and-place-it-in-the-left-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_left_compartment_of_the_caddy",
+  "episode_index": 1165,
+  "length": 89,
+  "uuid": "8d523853-fc54-4745-b9c9-0b37c8be167b"
+ },
+ "libero-90-study-scene3-pick-up-the-book-and-place-it-in-the-right-compartment-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_right_compartment_of_the_caddy",
+  "episode_index": 1174,
+  "length": 122,
+  "uuid": "10014805-1c52-4428-a645-104f4de76f5c"
+ },
+ "libero-90-study-scene3-pick-up-the-red-mug-and-place-it-to-the-right-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE3_pick_up_the_red_mug_and_place_it_to_the_right_of_the_caddy",
+  "episode_index": 1200,
+  "length": 124,
+  "uuid": "c078ee09-78b5-4687-a29c-dfb2d709a198"
+ },
+ "libero-90-study-scene3-pick-up-the-white-mug-and-place-it-to-the-right-of-the-caddy": {
+  "task_id": "libero_90/STUDY_SCENE3_pick_up_the_white_mug_and_place_it_to_the_right_of_the_caddy",
+  "episode_index": 1210,
+  "length": 100,
+  "uuid": "44edea24-bd1e-4c24-9f83-2952fcaf5bb5"
+ },
+ "libero-90-study-scene4-pick-up-the-book-in-the-middle-and-place-it-on-the-cabinet-shelf": {
+  "task_id": "libero_90/STUDY_SCENE4_pick_up_the_book_in_the_middle_and_place_it_on_the_cabinet_shelf",
+  "episode_index": 1238,
+  "length": 124,
+  "uuid": "f1088c76-eedf-41b3-8580-e11df65fa8bd"
+ },
+ "libero-90-study-scene4-pick-up-the-book-on-the-left-and-place-it-on-top-of-the-shelf": {
+  "task_id": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_left_and_place_it_on_top_of_the_shelf",
+  "episode_index": 1244,
+  "length": 111,
+  "uuid": "5993cbce-fbd7-46d2-abd3-dba55c6c2559"
+ },
+ "libero-90-study-scene4-pick-up-the-book-on-the-right-and-place-it-on-the-cabinet-shelf": {
+  "task_id": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_on_the_cabinet_shelf",
+  "episode_index": 1270,
+  "length": 94,
+  "uuid": "ac214492-c0c4-429a-9caf-d38dad8efeea"
+ },
+ "libero-90-study-scene4-pick-up-the-book-on-the-right-and-place-it-under-the-cabinet-shelf": {
+  "task_id": "libero_90/STUDY_SCENE4_pick_up_the_book_on_the_right_and_place_it_under_the_cabinet_shelf",
+  "episode_index": 1286,
+  "length": 125,
+  "uuid": "c8ee281a-9f98-4d96-ab90-b41586fd5f76"
+ },
+ "libero-goal-open-the-middle-drawer-of-the-cabinet": {
+  "task_id": "libero_goal/open_the_middle_drawer_of_the_cabinet",
+  "episode_index": 1291,
+  "length": 178,
+  "uuid": "00aa335e-0975-4c15-96b3-79dc96ca4481"
+ },
+ "libero-goal-open-the-top-drawer-and-put-the-bowl-inside": {
+  "task_id": "libero_goal/open_the_top_drawer_and_put_the_bowl_inside",
+  "episode_index": 1316,
+  "length": 311,
+  "uuid": "7d5ff81a-6f97-4c7a-bb7f-ec74c6b40fd0"
+ },
+ "libero-goal-push-the-plate-to-the-front-of-the-stove": {
+  "task_id": "libero_goal/push_the_plate_to_the_front_of_the_stove",
+  "episode_index": 1324,
+  "length": 194,
+  "uuid": "1fdc8c9e-87c9-474b-8936-c99804a2b81f"
+ },
+ "libero-goal-put-the-bowl-on-the-plate": {
+  "task_id": "libero_goal/put_the_bowl_on_the_plate",
+  "episode_index": 1345,
+  "length": 109,
+  "uuid": "91cf2f54-ad17-41bc-bc2d-bcccda08632e"
+ },
+ "libero-goal-put-the-bowl-on-the-stove": {
+  "task_id": "libero_goal/put_the_bowl_on_the_stove",
+  "episode_index": 1360,
+  "length": 111,
+  "uuid": "4055a09c-c220-4bcd-b6b4-421911035055"
+ },
+ "libero-goal-put-the-bowl-on-top-of-the-cabinet": {
+  "task_id": "libero_goal/put_the_bowl_on_top_of_the_cabinet",
+  "episode_index": 1375,
+  "length": 118,
+  "uuid": "00a09a25-9693-42a6-83b3-f33813e7f057"
+ },
+ "libero-goal-put-the-cream-cheese-in-the-bowl": {
+  "task_id": "libero_goal/put_the_cream_cheese_in_the_bowl",
+  "episode_index": 1422,
+  "length": 120,
+  "uuid": "7790c432-2b90-435a-961f-8f0ec3dfcaeb"
+ },
+ "libero-goal-put-the-wine-bottle-on-the-rack": {
+  "task_id": "libero_goal/put_the_wine_bottle_on_the_rack",
+  "episode_index": 1433,
+  "length": 124,
+  "uuid": "13868275-ee0a-4778-834a-c84c09688d58"
+ },
+ "libero-goal-put-the-wine-bottle-on-top-of-the-cabinet": {
+  "task_id": "libero_goal/put_the_wine_bottle_on_top_of_the_cabinet",
+  "episode_index": 1466,
+  "length": 129,
+  "uuid": "dec23490-8d92-4eb3-91c1-97ac723adbf1"
+ },
+ "libero-goal-turn-on-the-stove": {
+  "task_id": "libero_goal/turn_on_the_stove",
+  "episode_index": 1480,
+  "length": 121,
+  "uuid": "9f98c7f0-845e-44c7-8ec9-01bcae17988a"
+ },
+ "libero-object-pick-up-the-alphabet-soup-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_alphabet_soup_and_place_it_in_the_basket",
+  "episode_index": 1494,
+  "length": 155,
+  "uuid": "4e3e2dec-3c09-4bba-9570-14d94a51b601"
+ },
+ "libero-object-pick-up-the-bbq-sauce-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket",
+  "episode_index": 1519,
+  "length": 120,
+  "uuid": "ad90a060-3411-4bd9-844f-10b3c99595af"
+ },
+ "libero-object-pick-up-the-butter-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_butter_and_place_it_in_the_basket",
+  "episode_index": 1531,
+  "length": 149,
+  "uuid": "3f3ff667-9ac8-44fe-8f68-675761f31d95"
+ },
+ "libero-object-pick-up-the-chocolate-pudding-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket",
+  "episode_index": 1547,
+  "length": 138,
+  "uuid": "237ef582-9eb7-417c-b428-2167d6400223"
+ },
+ "libero-object-pick-up-the-cream-cheese-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket",
+  "episode_index": 1576,
+  "length": 145,
+  "uuid": "6c937832-5a71-4393-aec8-723db4a825b1"
+ },
+ "libero-object-pick-up-the-ketchup-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_ketchup_and_place_it_in_the_basket",
+  "episode_index": 1601,
+  "length": 141,
+  "uuid": "eb56ffc8-3639-4d11-89c6-87c1877aeaf2"
+ },
+ "libero-object-pick-up-the-milk-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_milk_and_place_it_in_the_basket",
+  "episode_index": 1610,
+  "length": 135,
+  "uuid": "760dfe18-c049-41cc-adf3-079618d9dcd0"
+ },
+ "libero-object-pick-up-the-orange-juice-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_orange_juice_and_place_it_in_the_basket",
+  "episode_index": 1628,
+  "length": 126,
+  "uuid": "7d7574fb-fdce-46d7-93a3-72d80ccacee6"
+ },
+ "libero-object-pick-up-the-salad-dressing-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_salad_dressing_and_place_it_in_the_basket",
+  "episode_index": 1650,
+  "length": 108,
+  "uuid": "a4525dbc-3377-4a4a-ad70-d4bd1a544697"
+ },
+ "libero-object-pick-up-the-tomato-sauce-and-place-it-in-the-basket": {
+  "task_id": "libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+  "episode_index": 1664,
+  "length": 134,
+  "uuid": "5f038912-f574-497e-821c-79d06e68831c"
+ },
+ "libero-spatial-pick-up-the-black-bowl-between-the-plate-and-the-ramekin-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate",
+  "episode_index": 1679,
+  "length": 108,
+  "uuid": "13d2c6c4-02ea-4c47-b388-ba6951465c5a"
+ },
+ "libero-spatial-pick-up-the-black-bowl-from-table-center-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+  "episode_index": 1691,
+  "length": 111,
+  "uuid": "0801fa07-0ab1-44bc-be8b-bbbdb87e5c5f"
+ },
+ "libero-spatial-pick-up-the-black-bowl-in-the-top-drawer-of-the-wooden-cabinet-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+  "episode_index": 1718,
+  "length": 162,
+  "uuid": "9623f8b0-5f31-45af-bc5a-7948cb8136f2"
+ },
+ "libero-spatial-pick-up-the-black-bowl-next-to-the-cookie-box-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_next_to_the_cookie_box_and_place_it_on_the_plate",
+  "episode_index": 1729,
+  "length": 120,
+  "uuid": "1d150778-e224-44a2-9b41-d9720e9d8f91"
+ },
+ "libero-spatial-pick-up-the-black-bowl-next-to-the-plate-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_next_to_the_plate_and_place_it_on_the_plate",
+  "episode_index": 1744,
+  "length": 113,
+  "uuid": "02560ef2-c6b0-45e1-bf6f-90a0b58780c1"
+ },
+ "libero-spatial-pick-up-the-black-bowl-next-to-the-ramekin-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate",
+  "episode_index": 1766,
+  "length": 118,
+  "uuid": "68f723b9-e3c2-495b-a8f5-354fdbddf288"
+ },
+ "libero-spatial-pick-up-the-black-bowl-on-the-cookie-box-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_on_the_cookie_box_and_place_it_on_the_plate",
+  "episode_index": 1784,
+  "length": 107,
+  "uuid": "37374a94-7d14-40bc-a8f4-cb252fe56015"
+ },
+ "libero-spatial-pick-up-the-black-bowl-on-the-ramekin-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate",
+  "episode_index": 1802,
+  "length": 123,
+  "uuid": "7a86b00a-7953-417d-a3b9-6b3e135e8519"
+ },
+ "libero-spatial-pick-up-the-black-bowl-on-the-stove-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate",
+  "episode_index": 1824,
+  "length": 127,
+  "uuid": "78452054-a0f3-4e12-9c60-162598a49a19"
+ },
+ "libero-spatial-pick-up-the-black-bowl-on-the-wooden-cabinet-and-place-it-on-the-plate": {
+  "task_id": "libero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate",
+  "episode_index": 1834,
+  "length": 124,
+  "uuid": "143890d0-8351-421e-9196-73bf089053dd"
+ },
+ "__hero__": {
+  "task_id": "libero_90/KITCHEN_SCENE4_put_the_wine_bottle_in_the_bottom_drawer_of_the_cabinet",
+  "episode_index": 590,
+  "length": 79,
+  "uuid": "193351d4-0ee4-454c-b17d-6f9cc4665cf5"
+ }
+}

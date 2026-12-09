@@ -19,9 +19,7 @@ window.I18N_ZH = (function () {
  "Menu": "菜单",
  "Teach robots with your hands.": "用双手，<br>教会机器人。",
  "For robot teams": "面向机器人团队",
- "In the dataset": "在数据集中",
  "wrist cam": "腕部相机",
- "Recorded actions": "录制的动作",
  "gripper": "夹爪",
  "open": "张开",
  "Compare the headset view with the recorded robot data": "对比头显画面和录制的机器人数据",
@@ -29,7 +27,6 @@ window.I18N_ZH = (function () {
  "Play the RoboTrainerXR trailer with sound": "播放 RoboTrainerXR 预告片（有声）",
  "Watch the trailer": "观看预告片",
  "In your headset": "在你的头显里",
- "Left: playing on Quest. Right: how a demonstration is stored — episode 590 of the LIBERO-90 task “put the wine bottle in the bottom drawer”, from our public dataset, with its recorded robot actions. Move across the video to compare.": "左：在 Quest 上游玩。右：示范在数据集中的存储方式——公开数据集中 LIBERO-90 任务“把酒瓶放进底层抽屉”的第 590 条示范，以及录制的机器人动作。在视频上左右移动即可对比。",
  "<b>Why it matters:</b> robots learn practical skills from human demonstrations, and collecting them usually takes special equipment and trained operators. RoboTrainerXR lets anyone with a Quest provide them.": "<b>为什么重要：</b>机器人通过人类示范学习实用技能，而采集示范通常需要专门设备和受过训练的操作员。有了 RoboTrainerXR，任何拥有 Quest 的人都能提供示范。",
  "Key numbers": "关键数字",
  "VR demonstrations released on Hugging Face": "条 VR 示范已在 Hugging Face 发布",
@@ -409,10 +406,14 @@ window.I18N_ZH = (function () {
  "Play": "游玩",
  "Meta Quest test channel": "Meta Quest 测试渠道",
  "Contact": "联系",
- "Investor inquiries": "投资咨询"
+ "Investor inquiries": "投资咨询",
+ "Recorded run": "录制的操作",
+ "Gripper motion": "夹爪运动",
+ "frame": "帧",
+ "Left: playing on Quest. Right: one recorded VR run of the LIBERO-90 task “put the wine bottle in the bottom drawer”, re-rendered from its saved robot and object states, with the gripper’s motion plotted below. It is episode 590 in our public dataset. Move across the video to compare.": "左：在 Quest 上游玩。右：LIBERO-90 任务“把酒瓶放进下层抽屉”的一次 VR 实录，用保存的机器人和物体状态重新渲染，下方曲线是夹爪的运动。它在公开数据集中是第 590 条示范。在视频上左右移动即可对比。",
+ "LIBERO clips show the original VR run behind each public episode, re-rendered at 512 px from its recorded robot and object states (agent-view camera). RoboEval clips come from the dataset’s external camera. Clips have at most 90 frames; longer runs play faster than real time, and each task shows its exact speed. The four SO101 tasks in the game have no released data yet and are not listed.": "LIBERO 片段是每条公开示范背后的原始 VR 实录，用录下的机器人和物体状态以 512 像素重新渲染（主视角相机）。RoboEval 片段来自数据集的外部相机。每段最多 90 帧；较长的操作会快于实际速度播放，每个任务都标注了具体倍速。游戏中的四个 SO101 任务尚未发布数据，未列出。"
 };
   var templates = {
- "episode {n} · frame": "示范 {1} · 帧",
  "Played in VR · {n} s at real speed": "VR 实录 · {1} 秒 · 原速播放",
  "/{n} · {n} Hz": "/{1} · {2} Hz",
  "{n}% recorded data shown": "显示 {1}% 录制数据",
@@ -460,9 +461,7 @@ window.I18N_ZH = (function () {
  "{n} VR demos · {n} s each": "{1} 条 VR 示范 · 每条 {2} 秒",
  "Demo {n} of {n} · click to watch": "第 {1}/{2} 条示范 · 点击观看",
  "{n} s": "{1} 秒",
- "Clip: one successful public demonstration (episode {n}, {n} s), agent-view camera, played in real time. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：一条成功的公开示范（第 {1} 条，{2} 秒），主视角相机，按实际速度播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>",
  "Every robot task in the public RoboTrainerXR datasets, each shown with one successful VR demonstration recorded in the game. Click a task for its numbers and, for LIBERO-{n}, how policies trained on different data perform on it.": "公开 RoboTrainerXR 数据集中的每个机器人任务，各配一条在游戏中录制的成功 VR 示范。点击任务查看数据；LIBERO-{1} 任务还会显示用不同数据训练的策略在该任务上的表现。",
- "Clips come from the public datasets (agent-view camera for LIBERO, external camera for RoboEval), sampled to at most {n} frames; longer episodes play faster than real time, and each task shows its exact speed. The four SO{n} tasks in the game have no released data yet and are not listed.": "片段来自公开数据集（LIBERO 用主视角相机，RoboEval 用外部相机），最多抽取 {1} 帧；较长的示范会快于实际速度播放，每个任务都标注了具体倍速。游戏中的四个 SO{2} 任务尚未发布数据，未列出。",
  "All suites <span class=\"n\">{n}</span>": "全部套件 <span class=\"n\">{1}</span>",
  "LIBERO-{n} <span class=\"n\">{n}</span>": "LIBERO-{1} <span class=\"n\">{2}</span>",
  "LIBERO-Spatial <span class=\"n\">{n}</span>": "LIBERO-Spatial <span class=\"n\">{1}</span>",
@@ -531,8 +530,10 @@ window.I18N_ZH = (function () {
  "VR has about twice as many episodes per task as the {n}% arm, and conversion slows references and pauses the arm during gripper motion, so execution timing also differs.": "VR 组每任务的示范条数约为 {1}% 组的两倍；转换过程会放慢参考轨迹，并在夹爪动作时暂停机械臂，因此执行节奏也不同。",
  "VR demonstrations collected with RoboJackVR are released in LeRobot v{n} format under CC BY-NC {n} by <a href=\"https://huggingface.co/RoboTrainerXR\" target=\"_blank\" rel=\"noopener\">RoboTrainerXR</a> on Hugging Face.": "用 RoboJackVR 采集的 VR 示范由 <a href=\"https://huggingface.co/RoboTrainerXR\" target=\"_blank\" rel=\"noopener\">RoboTrainerXR</a> 以 LeRobot v{1} 格式、CC BY-NC {2} 许可发布在 Hugging Face。",
  "© {n} CosmicFlow Technology": "© {1} CosmicFlow Technology",
- "Clip: one successful public demonstration (episode {n}, {n} s), agent-view camera, played at {n}× speed. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：一条成功的公开示范（第 {1} 条，{2} 秒），主视角相机，以 {3} 倍速播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>",
- "Clip: one successful public demonstration (episode {n}, {n} s), external camera, played at {n}× speed. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：一条成功的公开示范（第 {1} 条，{2} 秒），外部相机，以 {3} 倍速播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>"
+ "Clip: one successful public demonstration (episode {n}, {n} s), external camera, played at {n}× speed. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：一条成功的公开示范（第 {1} 条，{2} 秒），外部相机，以 {3} 倍速播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-roboeval-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>",
+ "/{n} · {n}× speed": "/{1} · {2} 倍速",
+ "Clip: the original VR run behind public episode {n} ({n} s), re-rendered from its recorded states, agent-view camera, played in real time. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：公开示范第 {1} 条背后的原始 VR 实录（{2} 秒），用录下的状态重新渲染，主视角相机，按实际速度播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>",
+ "Clip: the original VR run behind public episode {n} ({n} s), re-rendered from its recorded states, agent-view camera, played at {n}× speed. <a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">Open dataset ↗</a>": "片段：公开示范第 {1} 条背后的原始 VR 实录（{2} 秒），用录下的状态重新渲染，主视角相机，以 {3} 倍速播放。<a href=\"https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr\" target=\"_blank\" rel=\"noopener\">打开数据集 ↗</a>"
 };
   var SCENE = { 'Kitchen': '厨房', 'Living Room': '客厅', 'Study': '书房' };
   function tr(s) { return Object.prototype.hasOwnProperty.call(strings, s) ? strings[s] : s; }

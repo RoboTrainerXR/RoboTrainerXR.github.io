@@ -31,9 +31,9 @@
     layer.innerHTML =
       '<video class="media-fill" muted loop playsinline preload="auto" poster="' + R + 'assets/product/hero-robot.webp" src="' + R + 'assets/product/hero-robot.mp4" aria-hidden="true"></video>' +
       '<div class="hud">' +
-        '<div class="hud-head"><span class="rec">In the dataset</span><span class="hud-meta">episode 590 · frame <b class="hud-f">1</b>/79 · 20 Hz</span></div>' +
+        '<div class="hud-head"><span class="rec">Recorded run</span><span class="hud-meta">frame <b class="hud-f">1</b>/39 · 0.5× speed</span></div>' +
         '<figure class="hud-wrist"><video muted loop playsinline preload="auto" src="' + R + 'assets/product/hero-wrist.mp4" aria-hidden="true"></video><figcaption>wrist cam</figcaption></figure>' +
-        '<div class="hud-plot"><div class="hud-plot-head"><span>Recorded actions</span><span class="grip"><span>gripper</span> <b class="grip-v">open</b></span></div><canvas></canvas>' +
+        '<div class="hud-plot"><div class="hud-plot-head"><span>Gripper motion</span><span class="grip"><span>gripper</span> <b class="grip-v">open</b></span></div><canvas></canvas>' +
         '<div class="hud-keys" data-i18n-skip><i style="--c:#ff7a45">Δx</i><i style="--c:#5aa9ff">Δy</i><i style="--c:#6be3b0">Δz</i></div></div>' +
       '</div>';
     var tagL = document.createElement('span'); tagL.className = 'split-tag'; tagL.textContent = 'In your headset';
@@ -107,7 +107,7 @@
       if (wv.readyState >= 2 && Math.abs(wv.currentTime - rv.currentTime) > 0.12) wv.currentTime = rv.currentTime;
       if (f !== lastF) {
         lastF = f; fEl.textContent = f + 1;
-        var closed = ep.gripper_width[f] < 0.05; gripEl.textContent = closed ? 'closed' : 'open'; gripEl.parentNode.classList.toggle('on', closed);
+        var closed = ep.closed ? ep.closed[f] : ep.gripper_width[f] < 0.05; gripEl.textContent = closed ? 'closed' : 'open'; gripEl.parentNode.classList.toggle('on', closed);
         var w = cv.clientWidth, h = cv.clientHeight; ctx.clearRect(0, 0, w, h);
         ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.stroke();
         ['#ff7a45', '#5aa9ff', '#6be3b0'].forEach(function (c, k) {

@@ -221,7 +221,7 @@
       html += '<div class="kv"><div><b>' + fmt(task.episodes) + '</b><span>VR demonstrations</span></div>' +
         '<div><b>' + fmt(task.frames) + '</b><span>frames at 20 Hz</span></div>' +
         '<div><b>' + task.mean_seconds + ' s</b><span>mean length</span></div></div>' +
-        '<p class="note" style="margin-top:0">Clip: one successful public demonstration (episode ' + task.clip.episode_index + ', ' + task.clip.seconds + ' s), ' + (task.dataset === 'libero' ? 'agent-view' : 'external') + ' camera, ' + (task.clip.speed > 1.05 ? 'played at ' + task.clip.speed + '× speed' : 'played in real time') + '. ' +
+        '<p class="note" style="margin-top:0">' + (task.clip.source === 'vr-rerender' ? 'Clip: the original VR run behind public episode ' + task.clip.episode_index + ' (' + task.clip.seconds + ' s), re-rendered from its recorded states, agent-view camera, ' : 'Clip: one successful public demonstration (episode ' + task.clip.episode_index + ', ' + task.clip.seconds + ' s), ' + (task.dataset === 'libero' ? 'agent-view' : 'external') + ' camera, ') + (task.clip.speed > 1.05 ? 'played at ' + task.clip.speed + '× speed' : 'played in real time') + '. ' +
         '<a href="https://huggingface.co/datasets/' + task.repo + '" target="_blank" rel="noopener">Open dataset ↗</a></p>' +
         '<p class="mono" style="font-size:11.5px;color:var(--ink-3);word-break:break-all;margin:6px 0 0">' + esc(task.task_id) + '</p>';
     }
