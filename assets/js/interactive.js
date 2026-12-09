@@ -377,6 +377,40 @@
       function url(r) {
         return R + 'assets/viser-client/index.html?playbackPath=' + encodeURIComponent('../3d/' + r.file) + r.camera;
       }
+      /* the replay's own clock: the player's timeline slider (same origin) */
+      function clock() {
+        try {
+          var sl = frame && frame.contentDocument && frame.contentDocument.querySelector('[role=slider]');
+          var v = sl && parseFloat(sl.getAttribute('aria-valuenow'));
+          if (v === v && v != null) return v;
+        } catch (e) { /* not ready */ }
+        return 0;
+      }
+      /* the operator in the headset, rebuilt from head + controller tracking */
+      var op = null, opBox = null, opHud = null;
+      function operator() {
+        var r = reps[cur];
+        if (!r.operator) return;
+        if (op) { op.then(function (o) { o && o.load(R + r.operator); }); return; }
+        opBox = document.createElement('div'); opBox.className = 'r3-op';
+        opBox.innerHTML = '<p class="r3-op-tag"><i></i><span>Player in the headset</span></p><div class="r3-op-view"></div>' +
+          '<div class="r3-op-hud"><span class="r3-op-k" data-h="L"><b>L</b><em class="tg"><i></i></em><em class="gp"><i></i></em></span>' +
+          '<span class="r3-op-k" data-h="R"><b>R</b><em class="tg"><i></i></em><em class="gp"><i></i></em></span>' +
+          '<span class="r3-op-key"><em class="tg"><i></i></em>Trigger <em class="gp"><i></i></em>Grip</span></div>' +
+          '<p class="r3-op-note">Rebuilt from headset and controller tracking; body pose estimated</p>' +
+          '<button class="r3-op-x" type="button" aria-label="Hide player view">×</button>';
+        stage.appendChild(opBox);
+        opBox.querySelector('.r3-op-x').addEventListener('click', function () { stage.classList.toggle('op-off'); });
+        var bars = [].slice.call(opBox.querySelectorAll('.r3-op-k em i'));
+        op = import(new URL(R + 'assets/js/operator.js', location.href).href).then(function (m) {
+          var o = m.mount(opBox.querySelector('.r3-op-view'), R + reps[cur].operator, clock);
+          o.onSample(function (s) {
+            /* bars: L trigger, L grip, R trigger, R grip */
+            [22, 23, 24, 25].forEach(function (k, i) { bars[i].style.transform = 'scaleX(' + Math.max(0, Math.min(1, s[k])).toFixed(3) + ')'; });
+          });
+          return o;
+        }).catch(function (e) { console.error(e); opBox.remove(); return null; });
+      }
       function live() {
         if (!frame) {
           frame = document.createElement('iframe');
@@ -386,6 +420,7 @@
           setTimeout(function () { stage.classList.add('touched'); }, 7000);
         }
         frame.src = url(reps[cur]);
+        operator();
       }
       function show(i, load) {
         cur = i;

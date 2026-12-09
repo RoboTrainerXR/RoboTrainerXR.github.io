@@ -389,7 +389,11 @@ window.I18N_ZH = (function () {
  "Each replay is a run a player recorded in the headset. Every object in the scene moves exactly as it did in the recording. Drag to look around while it plays.": "每段回放都是玩家在头显里录下的一次操作，场景中每个物体都按录制时的轨迹移动。播放时可以拖动画面，从任意角度观看。",
  "Load 3D replay": "加载 3D 回放",
  "Drag to orbit · scroll to zoom · right-drag to pan": "拖动旋转 · 滚轮缩放 · 右键拖动平移",
- "Orange line: the path the player moved the gripper along": "橙色线：玩家操控夹爪走过的路径"
+ "Orange line: the path the player moved the gripper along": "橙色线：玩家操控夹爪走过的路径",
+ "Player in the headset": "头显中的玩家",
+ "Trigger": "扳机",
+ "Grip": "握把",
+ "Rebuilt from headset and controller tracking; body pose estimated": "由头显和手柄追踪数据重建；身体姿态为估计"
 };
   var templates = {
  "episode {n} · frame": "示范 {1} · 帧",

@@ -39,6 +39,12 @@ def main() -> None:
     reps = []
     for num, task_id, ep in PICKS:
         slug = tasks[task_id]["id"]
+        if a.only == ["operator"]:  # refresh operator tracks only, keep the replays
+            r0 = dict(old[task_id])
+            subprocess.run([sys.executable, "-I", str(SITE / "scripts/export_operator.py"), str(a.data / "readable" / num / ep), str(SITE / "assets/3d" / f"{slug}.operator.json")], check=True)
+            r0["operator"] = f"assets/3d/{slug}.operator.json"
+            reps.append(r0)
+            continue
         if a.only and num not in a.only:
             if task_id in old:
                 reps.append(old[task_id])
@@ -52,10 +58,17 @@ def main() -> None:
         if r.returncode:
             sys.exit(r.stderr)
         info = json.loads(r.stdout.strip().splitlines()[-1])
+        op = subprocess.run(
+            [sys.executable, "-I", str(SITE / "scripts/export_operator.py"), str(a.data / "readable" / num / ep), str(SITE / "assets/3d" / f"{slug}.operator.json")],
+            capture_output=True, text=True,
+        )
+        if op.returncode:
+            sys.exit(op.stderr)
         print(num, slug, info["bytes"] // 1000, "kB", info["seconds"], "s")
         reps.append({
             "task_id": task_id, "episode": ep, "file": f"{slug}.viser", "camera": info["camera"],
             "seconds": info["seconds"], "poster": f"assets/3d/{slug}.webp",
+            "operator": f"assets/3d/{slug}.operator.json",
         })
     out_json.write_text(json.dumps({"source": "BEN134 VR recordings (body poses per 20 Hz frame)", "replays": reps}, indent=1) + "\n")
 
