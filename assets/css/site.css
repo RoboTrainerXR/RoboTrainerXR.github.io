@@ -753,7 +753,7 @@ body.drawer-open { overflow: hidden; }
 .r3-stage.op-off .r3-op > :not(.r3-op-x):not(.r3-op-tag) { display: none; }
 .r3-stage.op-off .r3-op-tag { position: static; padding: 9px 34px 9px 10px; pointer-events: none; }
 @media (max-width: 900px) {
-  .r3-op { width: 42%; top: 8px; right: 8px; border-radius: 11px; }
+  .r3-op { width: 34%; top: 8px; right: 8px; border-radius: 11px; }
   .r3-op-hud .r3-op-key, .r3-op-note { display: none; }
   .r3-op-hud { gap: 4px 8px; padding: 6px 8px; }
   .r3-op-hud em { width: 22px; }
