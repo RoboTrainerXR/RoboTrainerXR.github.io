@@ -693,4 +693,5 @@ body.drawer-open { overflow: hidden; }
   .lang-toggle { font-size: 12px; }
   .lang-toggle span { padding: 4px 6px; }
   .site-header .logo span, .site-header .logo { font-size: 15px; }
+  .nav-right .btn-sm { display: none; }
 }
