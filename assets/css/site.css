@@ -695,3 +695,6 @@ body.drawer-open { overflow: hidden; }
   .site-header .logo span, .site-header .logo { font-size: 15px; }
   .nav-right .btn-sm { display: none; }
 }
+.media-card .yt-alt { position: absolute; top: 12px; right: 12px; z-index: 3; font: 600 12px var(--font); color: #fff; background: rgba(15,20,26,.6); padding: 5px 10px; border-radius: 999px; text-decoration: none; opacity: 0; transition: opacity .2s; }
+.media-card.playing:hover .yt-alt, .media-card .yt-alt:focus-visible { opacity: 1; }
+.media-card video::cue { font-family: var(--font), "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 18px; background: rgba(0,0,0,.6); }
