@@ -44,6 +44,7 @@
     <div class="hero-media">
       <div class="media-card" id="trailer" data-yt="I6XUdWWr7qo" data-title="RoboTrainerXR trailer">
         <video class="media-fill" autoplay muted loop playsinline poster="assets/product/gameplay-poster.webp" src="assets/product/gameplay-loop.mp4" aria-label="Gameplay: guiding a robot arm with your hands in mixed reality"></video>
+        <button type="button" class="loop-toggle" aria-label="Pause gameplay video" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5.5v13l11-6.5z"/></svg></button>
         <button type="button" class="play" aria-label="Play the RoboTrainerXR trailer with sound"><span class="play-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>Watch the trailer <span class="muted-on-dark">0:45</span></button>
       </div>
     </div>
@@ -54,7 +55,7 @@
 <div class="wrap">
   <div class="note-bar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
-    <p><b>Why it matters:</b> robots learn practical skills from human demonstrations, and they still need far more than anyone has collected. RoboTrainerXR lets anyone with a Quest provide them.</p>
+    <p><b>Why it matters:</b> robots learn practical skills from human demonstrations, and collecting them usually takes special equipment and trained operators. RoboTrainerXR lets anyone with a Quest provide them.</p>
   </div>
   <div class="stats" aria-label="Key numbers">
     <div class="stat"><div class="num">2,795</div><div class="lbl">VR demonstrations released on Hugging Face</div></div>
@@ -71,14 +72,14 @@
   <div class="wrap">
     <div class="head-center">
       <p class="tagline">One platform, two sides</p>
-      <h2>Players supply the skills. Robot teams supply the tasks.</h2>
-      <p class="lede">RoboTrainerXR connects people who own a headset with the companies and labs that need robot demonstrations.</p>
+      <h2>Players record demonstrations. Robot teams train on them.</h2>
+      <p class="lede">RoboTrainerXR is built to connect people who own a headset with the companies and labs that need robot demonstrations. Today the missions come from public robot benchmarks; task posting for robot teams is next.</p>
     </div>
     <div class="aud-grid">
       <article class="aud-card">
         <span class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-3l-2-2h-2l-2 2H6a3 3 0 0 1-3-3z"/></svg></span>
         <h3>For players</h3>
-        <p>Play short robot missions in your own room or in a game world. Learn to control robots, collect rewards and rise through the RoboTrainer ranks.</p>
+        <p>Play short robot missions in your own room or in a game world. Learn to control robots, earn in-game rewards and rise through the RoboTrainer ranks.</p>
         <a href="#game">See the game →</a>
       </article>
       <article class="aud-card">
@@ -90,7 +91,7 @@
       <article class="aud-card">
         <span class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
         <h3>For investors &amp; partners</h3>
-        <p>Consumer XR headsets as a scalable source of robot training data, with a live app, open datasets and measured training results.</p>
+        <p>Consumer XR headsets as a source of robot training data. Live today: the Quest app, open datasets and a published ACT study. The marketplace for robot teams is not open yet.</p>
         <a href="#progress">See our progress →</a>
       </article>
     </div>
@@ -222,8 +223,8 @@
     <div class="card" id="board"></div>
     <div class="findings">
       <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone on the 66 tasks with VR data (69.6% vs 76.6%, held-out states) — about 20 VR episodes per task versus 40 standard demos.</p></div>
-      <div class="finding"><div class="big">+8.4 pts</div><p>from adding VR to 25% of the standard data (58.2% → 66.6% held-out; 54.8% → 69.2% official).</p></div>
-      <div class="finding"><div class="big">Not just steps</div><p>Training the 25% arm for the same 210k updates as the joint arm gives 54.8% / 55.8%, below both VR arms.</p></div>
+      <div class="finding"><div class="big">+8.4 pts</div><p>held-out success from adding VR to 25% of the standard data (58.2% → 66.6%; on official states 54.8% → 69.2%).</p></div>
+      <div class="finding"><div class="big">Not just more updates</div><p>Training the 25% arm for the same 210k updates as the joint arm gives 54.8% / 55.8%, below both VR arms.</p></div>
     </div>
   </div>
 </section>

@@ -34,7 +34,7 @@
         return '<td style="' + cellStyle(v) + ';font-weight:700">' + Math.round(v * 100) + '</td>';
       }).join('') + '</tr>';
       var body = rows.map(function (r) {
-        return '<tr data-name="' + I.esc(r.name) + '"><td class="task" title="' + I.esc(r.instruction) + '"><small>' + I.esc(r.scene || '') + '</small>' + I.esc(r.instruction) + (r.covered ? '' : '<span class="nov">no VR</span>') + '</td>' +
+        return '<tr data-name="' + I.esc(r.name) + '" tabindex="0" aria-label="Open details for ' + I.esc(r.instruction) + '"><td class="task" title="' + I.esc(r.instruction) + '"><small>' + I.esc(r.scene || '') + '</small>' + I.esc(r.instruction) + (r.covered ? '' : '<span class="nov">no VR</span>') + '</td>' +
           res.arms.map(function (a) {
             var v = val(r, a.key);
             return '<td style="' + cellStyle(v) + '" title="' + I.esc(a.label) + ': ' + r[a.key][state.ev].join(' / ') + ' of ' + per() + ' per seed">' + Math.round(v * 100) + '</td>';
@@ -48,13 +48,20 @@
         var k = b.dataset.k;
         if (state.sort === k) state.dir = state.dir === 'desc' ? 'asc' : 'desc';
         else { state.sort = k; state.dir = k === 'task' ? 'asc' : 'desc'; }
-        render(); return;
+        render();
+        var nb = table.querySelector('th button[data-k="' + k + '"]'); if (nb) nb.focus();
+        return;
       }
       var tr = e.target.closest('tbody tr[data-name]');
-      if (tr) {
-        var row = res.tasks.filter(function (t) { return t.name === tr.dataset.name; })[0];
-        I.openTask(row.id ? catalog[row.id] : null, row, res);
-      }
+      if (tr) openRow(tr);
+    });
+    function openRow(tr) {
+      var row = res.tasks.filter(function (t) { return t.name === tr.dataset.name; })[0];
+      I.openTask(row.id ? catalog[row.id] : null, row, res);
+    }
+    table.addEventListener('keydown', function (e) {
+      var tr = e.target.closest && e.target.closest('tbody tr[data-name]');
+      if (tr && e.target === tr && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openRow(tr); }
     });
     ['h-scope', 'h-ev'].forEach(function (id) {
       var seg = document.getElementById(id);

@@ -43,11 +43,15 @@
     });
   });
 
-  /* respect reduced motion for the hero loop */
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var hv = document.querySelector('#trailer video');
-    if (hv) { hv.removeAttribute('autoplay'); hv.pause(); }
+  /* hero loop: pause control; start paused under reduced motion */
+  var hv = document.querySelector('#trailer video'), lt = document.querySelector('#trailer .loop-toggle');
+  function setLoop(play) {
+    if (!hv) return;
+    if (play) { var p = hv.play(); if (p && p.catch) p.catch(function () {}); } else hv.pause();
+    if (lt) { lt.setAttribute('aria-pressed', play ? 'false' : 'true'); lt.setAttribute('aria-label', play ? 'Pause gameplay video' : 'Play gameplay video'); lt.classList.toggle('paused', !play); }
   }
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { if (hv) hv.removeAttribute('autoplay'); setLoop(false); }
+  if (lt) lt.addEventListener('click', function () { setLoop(hv.paused); });
 
   Promise.all([I.load('tasks'), I.load('results')]).then(function (d) {
     var tasks = d[0].tasks, res = d[1];

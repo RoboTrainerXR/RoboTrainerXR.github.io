@@ -35,7 +35,7 @@
     var home = ROOT + './';
     var links = [
       ['how', 'How it works', home + '#how'], ['game', 'Game', home + '#game'], ['labs', 'For teams', home + '#labs'],
-      ['tasks', 'Tasks', ROOT + 'tasks/'], ['results', 'Results', ROOT + 'results/'], ['data', 'Data', ROOT + 'data/']
+      ['tasks', 'Tasks', ROOT + 'tasks/'], ['results', 'Results', ROOT + 'results/'], ['data', 'Data', ROOT + 'data/'], ['research', 'Paper', ROOT + 'research/robojackvr/']
     ];
     el.className = 'site-header';
     el.innerHTML =
