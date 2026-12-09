@@ -65,12 +65,12 @@
     el.innerHTML =
       '<div class="wrap footer-grid">' +
       '<div><a class="logo" href="' + ROOT + './" style="color:var(--ink)"><span class="logo-mark">' + ICON.mark + '</span>RoboTrainerXR</a>' +
-      '<p>A mixed-reality game for Meta Quest that turns your actions into robot demonstration data. Built by Ben Ma and Jixuan Cai, CosmicFlow Technology.</p></div>' +
+      '<p>A mixed-reality game for Meta Quest that turns your actions into robot demonstration data. Made by CosmicFlow Technology.</p></div>' +
       '<div><h4>Product</h4><a href="' + STORE + '" target="_blank" rel="noopener">Get it on Meta Quest</a><a href="' + ROOT + './#how">How it works</a><a href="' + ROOT + './#faq">FAQ</a><a href="' + YT + '" target="_blank" rel="noopener">YouTube</a><a href="https://devpost.com/software/robotrainerxr" target="_blank" rel="noopener">Devpost</a></div>' +
       '<div><h4>For teams</h4><a href="' + ROOT + 'tasks/">Tasks</a><a href="' + ROOT + 'results/">Results</a><a href="' + ROOT + 'data/">Data</a><a href="' + HF + '" target="_blank" rel="noopener">Hugging Face</a></div>' +
       '<div><h4>Research</h4><a href="' + ROOT + 'research/robojackvr/">RoboJackVR paper</a><a href="' + ROOT + 'research/robojackvr/#bibtex">Citation</a></div>' +
       '</div>' +
-      '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc. © 2026 Ben Ma and Jixuan Cai.</div>';
+      '<div class="wrap" style="margin-top:28px;font-size:12.5px">Datasets released under CC BY-NC 4.0. Task definitions come from the <a href="https://libero-project.github.io/" target="_blank" rel="noopener">LIBERO</a> and RoboEval benchmarks; scene names and instructions follow their task identifiers. Meta Quest is a trademark of Meta Platforms, Inc. © 2026 CosmicFlow Technology.</div>';
   }
 
   /* ---------- data ---------- */

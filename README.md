@@ -6,7 +6,7 @@ The homepage follows the section order of AstroWind's product landing page (anno
 
 | Page | Path | Content |
 |---|---|---|
-| Home | `index.html` | Product page: hero with gameplay loop and trailer, audiences, platform flowchart (live vs next), player steps with explainer video, feature tabs, gallery, for-teams block with task-clip wall, stats, leaderboard, datasets, progress timeline, paper, team, FAQ, CTA |
+| Home | `index.html` | Product page: hero with gameplay loop and trailer, audiences, platform flowchart (live vs next), player steps with explainer video, feature tabs, gallery, for-teams block with task-clip wall, stats, leaderboard, datasets, progress timeline, paper, FAQ, CTA (credited to CosmicFlow Technology; no personal team section) |
 | Tasks | `tasks/` | 113 tasks with public VR data; filter, search, sort; task drawer with clip, stats and per-seed results |
 | Results | `results/` | Four-seed ACT leaderboard and task × training-recipe heatmap (LIBERO-90) |
 | Data | `data/` | Hugging Face datasets, quickstart, feature table |
