@@ -10,7 +10,7 @@ they line up with the .viser replay's timeline (frame k = k / 20 s).
 
 Poses are converted from Unity's tracking space (left-handed, y up) to a
 right-handed y-up frame, turned so the player faces -z, and centred on the
-player's starting head position (eye height set to a seated 1.2 m). Only head and hands
+player's starting head position (eye height set to a standing 1.6 m). Only head and hands
 are measured; any body drawn around them is an estimate.
 """
 import json
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-SEATED_EYE = 1.2  # metres; only the vertical placement is normalised, head-hand geometry is kept
+STANDING_EYE = 1.6  # metres (players stand); only the vertical placement is normalised, head-hand geometry is kept
 
 
 def quat_mul(a, b):
@@ -68,8 +68,8 @@ def main():
     qy = np.array([0, np.sin(-yaw / 2), 0, np.cos(-yaw / 2)])
     h0, _ = pose(rows[0], "head")
     origin = Ry @ h0
-    # the Quest floor level differs between sessions; seat every player at the same eye height
-    origin[1] = float(np.median([pose(r, "head")[0][1] for r in rows])) - SEATED_EYE
+    # the Quest floor level differs between sessions; stand every player at the same eye height
+    origin[1] = float(np.median([pose(r, "head")[0][1] for r in rows])) - STANDING_EYE
 
     def P(p):
         return Ry @ p - origin
@@ -91,7 +91,7 @@ def main():
     meta = json.loads((ep / "player_manifest.json").read_text()) if (ep / "player_manifest.json").exists() else {}
     doc = {
         "fields": "t, head xyz+xyzw, left xyz+xyzw, right xyz+xyzw, left trigger, left grip, right trigger, right grip",
-        "frame": "right-handed, y up, metres; player faces -z; eye height normalised to 1.2 m (seated)",
+        "frame": "right-handed, y up, metres; player faces -z; eye height normalised to 1.6 m (standing)",
         "source": "player_inputs.jsonl (Quest head + Touch controllers), timed on the simulation clock",
         "end_reason": meta.get("end_reason"),
         "rows": out_rows,

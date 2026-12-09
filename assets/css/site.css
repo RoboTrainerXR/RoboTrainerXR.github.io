@@ -733,7 +733,7 @@ body.drawer-open { overflow: hidden; }
 }
 /* operator picture-in-picture (rebuilt from headset tracking) */
 .r3-op { position: absolute; top: 12px; right: 12px; width: min(31%, 280px); background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(15,20,26,.14); overflow: hidden; z-index: 2; }
-.r3-op-view { aspect-ratio: 1 / 1; cursor: grab; touch-action: pan-y; background: radial-gradient(120% 90% at 50% 20%, #ffffff, #eef1f5); }
+.r3-op-view { aspect-ratio: 4 / 5; cursor: grab; touch-action: pan-y; background: radial-gradient(120% 90% at 50% 20%, #ffffff, #eef1f5); }
 .r3-op-view canvas { display: block; width: 100% !important; height: 100% !important; }
 .r3-op-tag { position: absolute; top: 9px; left: 10px; margin: 0; display: flex; align-items: center; gap: 7px; font: 600 11px var(--mono); letter-spacing: .03em; text-transform: uppercase; color: var(--ink-2); pointer-events: none; }
 .r3-op-tag i { width: 7px; height: 7px; border-radius: 50%; background: #ff7a45; box-shadow: 0 0 0 3px rgba(255,122,69,.25); }

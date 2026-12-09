@@ -1,6 +1,6 @@
 /* RoboTrainerXR: the headset operator, rebuilt from tracking data.
-   Head and both Touch controllers are measured (player_inputs.jsonl);
-   the torso, arms and seated legs around them are an estimate.
+   Head and both Touch Plus controllers (Quest 3) are measured (player_inputs.jsonl);
+   the standing body around them is an estimate.
    mount(host, url, clock) draws into host and follows clock() (seconds on the
    replay timeline), so it stays in step with the 3D replay beside it. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -36,20 +36,55 @@ function elbow(S, H, l1, l2, pole) {
   return S.clone().addScaledVector(dir, a).addScaledVector(p, h);
 }
 
+/* rounded box via a bevelled extrusion */
+function rbox(w, h, d, r) {
+  const x = w / 2 - r, y = h / 2 - r, sh = new THREE.Shape();
+  sh.moveTo(-x, -h / 2); sh.lineTo(x, -h / 2); sh.quadraticCurveTo(w / 2, -h / 2, w / 2, -y); sh.lineTo(w / 2, y);
+  sh.quadraticCurveTo(w / 2, h / 2, x, h / 2); sh.lineTo(-x, h / 2); sh.quadraticCurveTo(-w / 2, h / 2, -w / 2, y);
+  sh.lineTo(-w / 2, -y); sh.quadraticCurveTo(-w / 2, -h / 2, -x, -h / 2);
+  const bev = Math.min(r, d / 2 - 1e-3);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: d - 2 * bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev * 0.6, bevelSegments: 4, curveSegments: 6 });
+  g.translate(0, 0, -(d - 2 * bev) / 2);
+  return g;
+}
+
+/* Meta Quest Touch Plus: ringless, light grey, trigger glows when pulled */
 function controller(side) {
   const g = new THREE.Group();
-  const shell = mat('#2a3038', { roughness: 0.4 });
-  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.021, 0.11, 18), shell);
-  handle.rotation.x = -0.45; handle.position.set(0, -0.035, 0.03); g.add(handle);
-  const ringMat = mat('#323944', { emissive: BRAND, emissiveIntensity: 0 });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.007, 10, 36), ringMat);
-  ring.rotation.x = 0.35; ring.position.set(side * 0.012, 0.03, -0.015); g.add(ring);
-  const face = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.012, 24), shell);
-  face.position.set(0, 0.012, 0.01); g.add(face);
-  const trig = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.03, 0.012), mat('#11151b', { emissive: BRAND, emissiveIntensity: 0 }));
-  trig.position.set(0, -0.01, -0.03); g.add(trig);
+  const body = mat('#eceef1', { roughness: 0.45, emissive: BRAND, emissiveIntensity: 0 });
+  const black = mat('#15181d', { roughness: 0.3 });
+  const top = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 18), body);
+  top.scale.set(0.034, 0.02, 0.046); top.position.set(-side * 0.004, 0.014, -0.012); g.add(top);
+  const handle = new THREE.Mesh(new THREE.CapsuleGeometry(0.019, 0.075, 6, 18), body);
+  handle.rotation.x = -0.55; handle.position.set(0, -0.038, 0.022); g.add(handle);
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.009, 18), black);
+  stick.position.set(-side * 0.01, 0.034, -0.006); g.add(stick);
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.004, 14), black), b2 = b1.clone();
+  b1.position.set(side * 0.012, 0.031, -0.024); b2.position.set(side * 0.019, 0.029, -0.008); g.add(b1, b2);
+  const trigMat = mat('#2b3038', { emissive: BRAND, emissiveIntensity: 0 });
+  const trig = new THREE.Mesh(new THREE.CapsuleGeometry(0.008, 0.016, 4, 10), trigMat);
+  trig.rotation.x = 0.5; trig.position.set(0, -0.004, -0.05); g.add(trig);
+  const gripMat = mat('#c8ccd3', { roughness: 0.6 });
+  const gripBtn = new THREE.Mesh(new THREE.BoxGeometry(0.006, 0.032, 0.02), gripMat);
+  gripBtn.rotation.x = -0.55; gripBtn.position.set(-side * 0.019, -0.03, 0.012); g.add(gripBtn);
   g.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  g.userData = { ringMat, trigMat: trig.material, handleMat: handle.material };
+  g.userData = { bodyMat: body, trigMat, gripMat };
+  return g;
+}
+
+/* Meta Quest 3: white front with three dark sensor pills, side arms, soft strap */
+function quest3(white, dark) {
+  const g = new THREE.Group();
+  const front = new THREE.Mesh(rbox(0.184, 0.098, 0.062, 0.03), white); front.position.z = -0.066; g.add(front);
+  const face = new THREE.Mesh(rbox(0.17, 0.088, 0.03, 0.022), mat('#3a3f46', { roughness: 0.8 })); face.position.z = -0.026; g.add(face);
+  const pill = (w, h, x) => { const m = new THREE.Mesh(rbox(w, h, 0.008, w / 2 - 1e-3), dark); m.position.set(x, 0, -0.098); g.add(m); };
+  pill(0.024, 0.056, -0.056); pill(0.024, 0.056, 0.056); pill(0.016, 0.034, 0);
+  for (const sx of [-1, 1]) {
+    const arm = new THREE.Mesh(rbox(0.012, 0.03, 0.11, 0.006), white); arm.position.set(sx * 0.094, 0.004, 0.012); g.add(arm);
+  }
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.098, 0.013, 8, 40, Math.PI), mat('#8d939c', { roughness: 0.9 }));
+  strap.rotation.x = Math.PI / 2; strap.position.set(0, 0.0, 0.07); g.add(strap);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
   return g;
 }
 
@@ -65,8 +100,8 @@ export function mount(host, url, clock) {
 
   scene.add(new THREE.HemisphereLight('#ffffff', '#c9ced6', 1.6));
   const sun = new THREE.DirectionalLight('#ffffff', 2.2);
-  sun.position.set(1.2, 3, -1.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
-  Object.assign(sun.shadow.camera, { left: -1.2, right: 1.2, top: 1.2, bottom: -1.2, near: 0.5, far: 6 });
+  sun.position.set(1.2, 3.4, -1.6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -1.3, right: 1.3, top: 2, bottom: -1, near: 0.5, far: 7 });
   scene.add(sun);
 
   const floor = new THREE.Mesh(new THREE.CircleGeometry(1.15, 64), new THREE.ShadowMaterial({ opacity: 0.16 }));
@@ -74,31 +109,26 @@ export function mount(host, url, clock) {
   const rim = new THREE.Mesh(new THREE.RingGeometry(1.12, 1.15, 96), new THREE.MeshBasicMaterial({ color: '#d2d8e0' }));
   rim.rotation.x = -Math.PI / 2; rim.position.y = 0.001; scene.add(rim);
 
-  const skin = mat('#e4e7ec'), cloth = mat('#c9cfd8'), dark = mat('#11151b', { roughness: 0.25 }), white = mat('#f7f8fa', { roughness: 0.35 });
-  /* body (estimated) */
+  const skin = mat('#d6dbe2'), cloth = mat('#8e9aab'), pants = mat('#5d6878'), dark = mat('#101318', { roughness: 0.2 }), white = mat('#f4f5f3', { roughness: 0.35 });
+  /* body (estimated around the measured head and hands); the player stands */
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.092, 32, 20), skin); head.castShadow = true; scene.add(head);
-  const hmd = new THREE.Group(); scene.add(hmd);
-  const shell = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.105, 0.085), white); shell.position.z = -0.065; hmd.add(shell);
-  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.175, 0.085, 0.01), dark); visor.position.z = -0.109; hmd.add(visor);
-  const strap = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 8, 40), dark); strap.rotation.x = Math.PI / 2; strap.position.set(0, 0.0, 0.04); hmd.add(strap);
-  hmd.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  const neck = limb(0.04, skin), torso = limb(0.13, cloth), hips = limb(0.12, cloth);
-  const arms = { L: [limb(0.042, cloth), limb(0.036, skin)], R: [limb(0.042, cloth), limb(0.036, skin)] };
-  const legs = { L: [limb(0.06, cloth), limb(0.05, cloth)], R: [limb(0.06, cloth), limb(0.05, cloth)] };
-  const hands = { L: new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 12), skin), R: new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 12), skin) };
-  [neck, torso, hips, ...arms.L, ...arms.R, ...legs.L, ...legs.R, hands.L, hands.R].forEach(m => { m.castShadow = true; scene.add(m); });
-  const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 32), mat('#aeb6c1')); stool.castShadow = stool.receiveShadow = true; scene.add(stool);
-  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 12), mat('#aeb6c1')); scene.add(post);
+  const hmd = quest3(white, dark); scene.add(hmd);
+  const neck = limb(0.04, skin), torso = limb(0.118, cloth), shoulders = limb(0.065, cloth), hips = limb(0.105, pants);
+  const arms = { L: [limb(0.042, cloth), limb(0.035, skin)], R: [limb(0.042, cloth), limb(0.035, skin)] };
+  const legs = { L: [limb(0.062, pants), limb(0.052, pants)], R: [limb(0.062, pants), limb(0.052, pants)] };
+  const hands = { L: new THREE.Mesh(new THREE.SphereGeometry(0.036, 18, 12), skin), R: new THREE.Mesh(new THREE.SphereGeometry(0.036, 18, 12), skin) };
+  const shoes = { L: new THREE.Mesh(rbox(0.09, 0.06, 0.26, 0.03), dark), R: new THREE.Mesh(rbox(0.09, 0.06, 0.26, 0.03), dark) };
+  [neck, torso, shoulders, hips, ...arms.L, ...arms.R, ...legs.L, ...legs.R, hands.L, hands.R, shoes.L, shoes.R].forEach(m => { m.castShadow = true; scene.add(m); });
   const ctl = { L: controller(-1), R: controller(1) }; scene.add(ctl.L, ctl.R);
   /* faint path of the driving hand */
   const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: BRAND, transparent: true, opacity: 0.55 }));
   scene.add(trail);
 
-  let rows = null, alive = true, yawView = 0.62, drag = null;
-  const target = V(0, 0.78, -0.12);
+  let rows = null, alive = true, yawView = 0.5, drag = null;
+  const target = V(0, 0.98, -0.12);
   function aim() {
-    const r = 2.45;
-    cam.position.set(target.x + r * Math.sin(yawView), 1.32, target.z - r * Math.cos(yawView));
+    const r = 3.6;
+    cam.position.set(target.x + r * Math.sin(yawView), 1.62, target.z - r * Math.cos(yawView));
     cam.lookAt(target);
   }
   host.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: yawView }; host.setPointerCapture(e.pointerId); });
@@ -123,7 +153,7 @@ export function mount(host, url, clock) {
     return out;
   }
 
-  const hq = new THREE.Quaternion(), tmp = V(0, 0, 0);
+  const hq = new THREE.Quaternion();
   function pose(s) {
     const hp = V(s[1], s[2], s[3]); hq.set(s[4], s[5], s[6], s[7]);
     /* eyes → head centre: a little behind and below */
@@ -132,23 +162,28 @@ export function mount(host, url, clock) {
     /* torso follows head yaw only */
     const f = V(0, 0, -1).applyQuaternion(hq); f.y = 0; f.normalize();
     const side = V(-f.z, 0, f.x); /* to the player's right */
-    const neckTop = hc.clone().add(V(0, -0.08, 0)), chest = neckTop.clone().add(V(0, -0.1, 0)).addScaledVector(f, -0.04);
-    const pelvis = V(chest.x, Math.min(chest.y - 0.46, 0.62), chest.z).addScaledVector(f, -0.03);
-    place(neck, hc, chest); place(torso, chest.clone().add(V(0, -0.04, 0)), pelvis.clone().add(V(0, 0.1, 0)));
-    place(hips, pelvis.clone().addScaledVector(side, -0.08), pelvis.clone().addScaledVector(side, 0.08));
-    stool.position.set(pelvis.x, pelvis.y - 0.15, pelvis.z); post.position.set(pelvis.x, (pelvis.y - 0.15) / 2, pelvis.z); post.scale.y = Math.max(pelvis.y - 0.17, 0.05);
+    const neckTop = hc.clone().add(V(0, -0.085, 0)), chest = neckTop.clone().add(V(0, -0.11, 0)).addScaledVector(f, 0.03);
+    const pelvis = chest.clone().add(V(0, -0.5, 0)).addScaledVector(f, -0.02);
+    place(neck, hc, chest); place(torso, chest.clone().add(V(0, -0.05, 0)), pelvis.clone().add(V(0, 0.12, 0)));
+    place(hips, pelvis.clone().addScaledVector(side, -0.05), pelvis.clone().addScaledVector(side, 0.05));
+    place(shoulders, chest.clone().addScaledVector(side, -0.15).add(V(0, 0.01, 0)), chest.clone().addScaledVector(side, 0.15).add(V(0, 0.01, 0)));
     for (const [k, sg, o, ti] of [['L', -1, 8, 22], ['R', 1, 15, 24]]) {
       const cp = V(s[o], s[o + 1], s[o + 2]); const cq = new THREE.Quaternion(s[o + 3], s[o + 4], s[o + 5], s[o + 6]);
       ctl[k].position.copy(cp); ctl[k].quaternion.copy(cq);
-      const hand = cp.clone().add(V(0, -0.03, 0.035).applyQuaternion(cq)); hands[k].position.copy(hand);
-      const sh = chest.clone().addScaledVector(side, sg * 0.19).add(V(0, 0.02, 0));
-      const el = elbow(sh, hand, 0.29, 0.27, V(0, -1, 0).addScaledVector(side, sg * 0.6).addScaledVector(f, -0.3));
+      const hand = cp.clone().add(V(0, -0.035, 0.03).applyQuaternion(cq)); hands[k].position.copy(hand);
+      const sh = chest.clone().addScaledVector(side, sg * 0.19).add(V(0, 0.03, 0));
+      const el = elbow(sh, hand, 0.29, 0.27, V(0, -1, 0).addScaledVector(side, sg * 0.5).addScaledVector(f, -0.35));
       place(arms[k][0], sh, el); place(arms[k][1], el, hand);
-      const hip = pelvis.clone().addScaledVector(side, sg * 0.1), knee = hip.clone().addScaledVector(f, 0.42).add(V(0, 0.02, 0)), foot = V(knee.x, 0.05, knee.z).addScaledVector(f, 0.06);
-      place(legs[k][0], hip, knee); place(legs[k][1], knee, foot);
+      /* straight, slightly apart legs down to the floor */
+      const hip = pelvis.clone().addScaledVector(side, sg * 0.095).add(V(0, -0.03, 0));
+      const ankle = V(hip.x, 0.075, hip.z).addScaledVector(side, sg * 0.04);
+      const knee = hip.clone().lerp(ankle, 0.5).addScaledVector(f, 0.025);
+      place(legs[k][0], hip, knee); place(legs[k][1], knee, ankle);
+      shoes[k].position.copy(ankle).add(V(0, -0.045, 0)).addScaledVector(f, 0.06);
+      shoes[k].quaternion.setFromUnitVectors(V(0, 0, 1), f.clone().negate());
       const trig = s[ti], grip = s[ti + 1], u = ctl[k].userData;
-      u.ringMat.emissiveIntensity = 1.6 * trig; u.trigMat.emissiveIntensity = 2.2 * trig;
-      u.handleMat.color.set(grip > 0.5 ? '#3b4350' : '#2a3038');
+      u.trigMat.emissiveIntensity = 2.4 * trig; u.bodyMat.emissiveIntensity = 0.18 * trig;
+      u.gripMat.color.set(grip > 0.5 ? '#15181d' : '#c8ccd3');
     }
     return s;
   }
