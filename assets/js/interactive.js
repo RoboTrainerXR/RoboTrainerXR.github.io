@@ -135,6 +135,7 @@
     var tasks = d.tasks.slice().sort(function (a, b) { return SUITE[a.suite].i - SUITE[b.suite].i; });
     wheel(tasks);
     field(tasks);
+    replay3d(tasks);
   }).catch(function (e) { console.error(e); });
 
   /* ---------------- 2. mission wheel ---------------- */
@@ -352,5 +353,56 @@
     cv.addEventListener('click', function (e) {
       var h = at(e); if (h && (!filter || h.c.t.suite === filter)) I.openTask(h.c.t, null, null);
     });
+  }
+  /* ---------------- 4. 3D replays of VR demonstrations ---------------- */
+  function replay3d(tasks) {
+    var stage = document.getElementById('r3-stage'), list = document.getElementById('r3-list');
+    if (!stage || !list) return;
+    var R = I.ROOT, poster = document.getElementById('r3-poster'), go = document.getElementById('r3-go');
+    var byId = {}; tasks.forEach(function (t) { byId[t.task_id] = t; });
+    I.load('replays').then(function (d) {
+      var reps = d.replays.filter(function (r) { return byId[r.task_id]; });
+      if (!reps.length) return;
+      var cur = -1, frame = null, wide = window.matchMedia('(min-width: 901px)');
+      var btns = reps.map(function (r, i) {
+        var t = byId[r.task_id], s = SUITE[t.suite];
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', t.instruction);
+        b.title = t.instruction;
+        b.innerHTML = '<img alt="" loading="lazy" src="' + R + r.poster + '"><i style="background:' + s.color + '"></i>';
+        b.addEventListener('click', function () { show(i, true); });
+        list.appendChild(b);
+        return b;
+      });
+      function url(r) {
+        return R + 'assets/viser-client/index.html?playbackPath=' + encodeURIComponent('../3d/' + r.file) + r.camera;
+      }
+      function live() {
+        if (!frame) {
+          frame = document.createElement('iframe');
+          frame.title = '3D replay'; frame.setAttribute('allow', 'fullscreen');
+          stage.insertBefore(frame, stage.firstChild);
+          stage.classList.add('live');
+          setTimeout(function () { stage.classList.add('touched'); }, 7000);
+        }
+        frame.src = url(reps[cur]);
+      }
+      function show(i, load) {
+        cur = i;
+        var r = reps[i], t = byId[r.task_id], s = SUITE[t.suite];
+        btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+        document.getElementById('r3-suite').textContent = s.label;
+        document.getElementById('r3-suite').style.color = s.color;
+        document.getElementById('r3-title').textContent = t.instruction;
+        document.getElementById('r3-meta').textContent = 'Played in VR · ' + r.seconds.toFixed(1) + ' s at real speed';
+        poster.src = R + r.poster;
+        if (load || frame) live();
+      }
+      go.addEventListener('click', live);
+      show(0, false);
+      /* on wide screens the replay starts by itself once the section is in view */
+      var started = false;
+      onVisible(stage, function (on) { if (on && !started && wide.matches) { started = true; live(); } }, { threshold: 0.35 });
+    }).catch(function (e) { console.error(e); });
   }
 })();

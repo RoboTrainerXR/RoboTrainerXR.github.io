@@ -1,0 +1,2 @@
+Static playback client of viser 1.1.1 (https://github.com/nerfstudio-project/viser),
+built unmodified with `viser-build-client`. Licensed under the Apache License 2.0.

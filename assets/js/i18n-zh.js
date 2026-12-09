@@ -383,10 +383,17 @@ window.I18N_ZH = (function () {
  "Turn off the stove": "关掉炉灶",
  "Turn on the stove": "打开炉灶",
  "Turn on the stove and put the frying pan on it": "打开炉灶，再把平底锅放上去",
- "Turn on the stove and put the moka pot on it": "打开炉灶，再把摩卡壶放上去"
+ "Turn on the stove and put the moka pot on it": "打开炉灶，再把摩卡壶放上去",
+ "3D replay": "3D 回放",
+ "Step inside a real VR demonstration": "走进一次真实的 VR 示范",
+ "Each replay is a run a player recorded in the headset. Every object in the scene moves exactly as it did in the recording. Drag to look around while it plays.": "每段回放都是玩家在头显里录下的一次操作，场景中每个物体都按录制时的轨迹移动。播放时可以拖动画面，从任意角度观看。",
+ "Load 3D replay": "加载 3D 回放",
+ "Drag to orbit · scroll to zoom · right-drag to pan": "拖动旋转 · 滚轮缩放 · 右键拖动平移",
+ "Orange line: the path the player moved the gripper along": "橙色线：玩家操控夹爪走过的路径"
 };
   var templates = {
  "episode {n} · frame": "示范 {1} · 帧",
+ "Played in VR · {n} s at real speed": "VR 实录 · {1} 秒 · 原速播放",
  "/{n} · {n} Hz": "/{1} · {2} Hz",
  "{n}% recorded data shown": "显示 {1}% 录制数据",
  "frames at {n} Hz": "帧，{1} Hz 采样",

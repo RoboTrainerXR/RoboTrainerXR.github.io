@@ -1,0 +1,69 @@
+{
+ "source": "BEN134 VR recordings (body poses per 20 Hz frame)",
+ "replays": [
+  {
+   "task_id": "libero_goal/open_the_top_drawer_and_put_the_bowl_inside",
+   "episode": "5ab9c69e-1ac8-412f-88bf-21c1416e5592",
+   "file": "libero-goal-open-the-top-drawer-and-put-the-bowl-inside.viser",
+   "camera": "&initialCameraPosition=0.577,0.459,1.553&initialCameraLookAt=-0.076,0.002,1.035",
+   "seconds": 7.3,
+   "poster": "assets/3d/libero-goal-open-the-top-drawer-and-put-the-bowl-inside.webp"
+  },
+  {
+   "task_id": "libero_10/KITCHEN_SCENE6_put_the_yellow_and_white_mug_in_the_microwave_and_close_it",
+   "episode": "56180a5a-7ae0-4495-8057-6c48e699af66",
+   "file": "libero-10-kitchen-scene6-put-the-yellow-and-white-mug-in-the-microwave-and-close-it.viser",
+   "camera": "&initialCameraPosition=0.465,0.561,1.576&initialCameraLookAt=-0.188,0.104,1.059",
+   "seconds": 6.4,
+   "poster": "assets/3d/libero-10-kitchen-scene6-put-the-yellow-and-white-mug-in-the-microwave-and-close-it.webp"
+  },
+  {
+   "task_id": "libero_10/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket",
+   "episode": "81a7d46d-7bc7-4c11-90bb-234a1c712424",
+   "file": "libero-10-living-room-scene1-put-both-the-alphabet-soup-and-the-cream-cheese-box-in-the-basket.viser",
+   "camera": "&initialCameraPosition=0.613,0.531,1.045&initialCameraLookAt=-0.040,0.074,0.527",
+   "seconds": 5.95,
+   "poster": "assets/3d/libero-10-living-room-scene1-put-both-the-alphabet-soup-and-the-cream-cheese-box-in-the-basket.webp"
+  },
+  {
+   "task_id": "libero_90/STUDY_SCENE3_pick_up_the_book_and_place_it_in_the_front_compartment_of_the_caddy",
+   "episode": "3504dcbf-77b5-4ea3-89ed-26a941bc9c3d",
+   "file": "libero-90-study-scene3-pick-up-the-book-and-place-it-in-the-front-compartment-of-the-caddy.viser",
+   "camera": "&initialCameraPosition=0.345,0.352,1.601&initialCameraLookAt=-0.308,-0.105,1.083",
+   "seconds": 3.1,
+   "poster": "assets/3d/libero-90-study-scene3-pick-up-the-book-and-place-it-in-the-front-compartment-of-the-caddy.webp"
+  },
+  {
+   "task_id": "libero_90/LIVING_ROOM_SCENE4_stack_the_left_bowl_on_the_right_bowl_and_place_them_in_the_tray",
+   "episode": "2d7d9d92-146b-4a2f-9ef8-d661c0430d1f",
+   "file": "libero-90-living-room-scene4-stack-the-left-bowl-on-the-right-bowl-and-place-them-in-the-tray.viser",
+   "camera": "&initialCameraPosition=0.592,0.467,1.065&initialCameraLookAt=-0.061,0.010,0.548",
+   "seconds": 5.2,
+   "poster": "assets/3d/libero-90-living-room-scene4-stack-the-left-bowl-on-the-right-bowl-and-place-them-in-the-tray.webp"
+  },
+  {
+   "task_id": "libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket",
+   "episode": "dd5e033c-e735-4862-8aa7-82974bee4b57",
+   "file": "libero-object-pick-up-the-cream-cheese-and-place-it-in-the-basket.viser",
+   "camera": "&initialCameraPosition=0.604,0.539,0.608&initialCameraLookAt=-0.049,0.082,0.090",
+   "seconds": 3.35,
+   "poster": "assets/3d/libero-object-pick-up-the-cream-cheese-and-place-it-in-the-basket.webp"
+  },
+  {
+   "task_id": "libero_spatial/pick_up_the_black_bowl_from_table_center_and_place_it_on_the_plate",
+   "episode": "633ecadf-0de9-48c2-9fe0-bdad07eeeced",
+   "file": "libero-spatial-pick-up-the-black-bowl-from-table-center-and-place-it-on-the-plate.viser",
+   "camera": "&initialCameraPosition=0.573,0.572,1.523&initialCameraLookAt=-0.080,0.115,1.006",
+   "seconds": 2.6,
+   "poster": "assets/3d/libero-spatial-pick-up-the-black-bowl-from-table-center-and-place-it-on-the-plate.webp"
+  },
+  {
+   "task_id": "libero_goal/put_the_wine_bottle_on_the_rack",
+   "episode": "0c519a9d-f1ec-4dff-ab2d-b79b18a5b68a",
+   "file": "libero-goal-put-the-wine-bottle-on-the-rack.viser",
+   "camera": "&initialCameraPosition=0.390,0.350,1.644&initialCameraLookAt=-0.263,-0.107,1.127",
+   "seconds": 2.9,
+   "poster": "assets/3d/libero-goal-put-the-wine-bottle-on-the-rack.webp"
+  }
+ ]
+}
