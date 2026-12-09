@@ -181,6 +181,19 @@
   </div>
 </section>
 
+<!-- Missions wheel -->
+<section class="section" id="missions">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">Missions</p>
+      <h2>113 robot tasks, ready to play</h2>
+      <p class="lede">Every mission is a task from a robot-learning benchmark. Point at one to watch a demonstration a player recorded in VR, and hold to fast-forward.</p>
+    </div>
+    <div class="wheel" id="wheel"></div>
+    <p class="wheel-more"><a class="btn btn-ghost" href="tasks/">Browse all 113 tasks →</a></p>
+  </div>
+</section>
+
 <!-- For robot teams -->
 <section class="section" id="labs">
   <div class="wrap">
@@ -239,6 +252,14 @@
         <p class="lede">LeRobot v3 datasets on Hugging Face under CC BY-NC 4.0 (non-commercial use). The dataset names start with <code>iamrobot-</code>, an earlier working name of the project.</p>
       </div>
       <a class="more" href="data/">Format &amp; quickstart →</a>
+    </div>
+    <div class="card field-card">
+      <div class="field-head">
+        <div><span class="field-num" id="field-count">0</span><span class="field-lbl">VR demonstrations, one square each</span></div>
+        <div class="field-legend" id="field-legend" role="group" aria-label="Filter by benchmark suite"></div>
+      </div>
+      <div class="field" id="field"></div>
+      <p class="note">Hover a square to see its task; click to watch a demonstration of it.</p>
     </div>
     <div class="data-cards">
       <a class="card data-card" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
@@ -329,5 +350,6 @@ ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</
 <footer id="site-footer"></footer>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/interactive.js"></script>
 </body>
 </html>

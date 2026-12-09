@@ -1,0 +1,359 @@
+/* RoboTrainerXR — interactive homepage modules (original code):
+   1. hero "passthrough lens": the gameplay loop drawn as halftone dots, a lens reveals the camera view
+   2. mission wheel: a ring of task thumbnails; point at one to play its VR demonstration
+   3. demo field: one square per released demonstration, filterable by suite */
+(function () {
+  'use strict';
+  var I = window.IAR;
+  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SUITES = [
+    { key: 'libero_90', label: 'LIBERO-90', note: 'Multi-scene', color: '#1b5fc1' },
+    { key: 'libero_10', label: 'LIBERO-10', note: 'Long-horizon', color: '#d4441a' },
+    { key: 'libero_spatial', label: 'LIBERO-Spatial', note: 'Layouts', color: '#7b4fd6' },
+    { key: 'libero_object', label: 'LIBERO-Object', note: 'Objects', color: '#d99a12' },
+    { key: 'libero_goal', label: 'LIBERO-Goal', note: 'Goals', color: '#0f9d7a' },
+    { key: 'roboeval', label: 'RoboEval', note: 'Two arms', color: '#0f141a' }
+  ];
+  var SUITE = {}; SUITES.forEach(function (s, i) { s.i = i; SUITE[s.key] = s; });
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs) { var e = document.createElementNS(SVGNS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function onVisible(el, cb, opts) {
+    if (!('IntersectionObserver' in window)) { cb(true); return; }
+    new IntersectionObserver(function (en) { en.forEach(function (e) { cb(e.isIntersecting); }); }, opts || { threshold: 0.05 }).observe(el);
+  }
+
+  /* ---------------- 1. hero passthrough lens ---------------- */
+  (function heroLens() {
+    var card = document.getElementById('trailer');
+    var v = card && card.querySelector('video');
+    if (!v || REDUCED || !window.requestAnimationFrame) return;
+    var cv = document.createElement('canvas'); cv.className = 'halftone'; cv.setAttribute('aria-hidden', 'true');
+    v.insertAdjacentElement('afterend', cv);
+    var ctx = cv.getContext('2d');
+    var sm = document.createElement('canvas'), sctx = sm.getContext('2d', { willReadFrequently: true });
+    var poster = new Image(); poster.src = v.getAttribute('poster');
+    var W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cell = 8;
+    var lens = { x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0, user: 0 };
+    var visible = true, mode = 'robot', last = 0, raf = 0;
+
+    var tog = document.createElement('div'); tog.className = 'view-toggle'; tog.setAttribute('role', 'group'); tog.setAttribute('aria-label', 'Hero view');
+    tog.innerHTML = '<button type="button" aria-pressed="true" data-mode="robot">Robot view</button><button type="button" aria-pressed="false" data-mode="camera">Camera view</button>';
+    card.appendChild(tog);
+    var hint = document.createElement('span'); hint.className = 'lens-hint'; hint.textContent = 'Move to look through the headset'; card.appendChild(hint);
+    tog.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      mode = b.dataset.mode;
+      tog.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      card.classList.toggle('camera', mode === 'camera');
+      kick();
+    });
+
+    function size() {
+      var r = card.getBoundingClientRect();
+      if (!r.width) return;
+      dpr = Math.min(2, window.devicePixelRatio || 1); W = r.width; H = r.height;
+      cell = W < 420 ? 6.5 : 8;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      cols = Math.ceil(W / cell); rows = Math.ceil(H / cell); sm.width = cols; sm.height = rows;
+      lens.tr = Math.min(W, H) * 0.24;
+      if (!lens.r) { lens.r = lens.tr; lens.x = lens.tx = W * 0.62; lens.y = lens.ty = H * 0.45; }
+      kick();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(size).observe(card); else window.addEventListener('resize', size);
+    size();
+
+    function local(e) { var r = card.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    card.addEventListener('pointermove', function (e) {
+      var p = local(e); lens.tx = p[0]; lens.ty = p[1]; lens.user = performance.now(); card.classList.add('lens-used'); kick();
+    });
+    card.addEventListener('pointerleave', function () { lens.user = performance.now() - 1500; });
+
+    function draw(t) {
+      if (!cv.isConnected) return;
+      var src = v.readyState >= 2 ? v : (poster.complete && poster.naturalWidth ? poster : null);
+      if (!src || !cols) return;
+      /* lens target: pointer while recently used, otherwise a slow figure-eight */
+      if (t - lens.user > 2500) {
+        lens.tx = W * (0.55 + 0.25 * Math.sin(t * 0.00042));
+        lens.ty = H * (0.48 + 0.2 * Math.sin(t * 0.00084 + 0.6));
+      }
+      var k = Math.min(1, (t - last) / 90 || 0.2);
+      lens.x += (lens.tx - lens.x) * k; lens.y += (lens.ty - lens.y) * k; lens.r += (lens.tr - lens.r) * k;
+      last = t;
+      var sw = src.videoWidth || src.naturalWidth, sh = src.videoHeight || src.naturalHeight;
+      var s = Math.max(cols / sw, rows / sh), dw = sw * s, dh = sh * s;
+      sctx.drawImage(src, (cols - dw) / 2, (rows - dh) / 2, dw, dh);
+      var d = sctx.getImageData(0, 0, cols, rows).data;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#f4f1ec'; ctx.fillRect(0, 0, W, H);
+      var R = lens.r, R2 = R * 2, lx = lens.x, ly = lens.y, max = cell * 0.58;
+      var layers = ['#2a3340', '#d4441a'];
+      for (var L = 0; L < layers.length; L++) {
+        ctx.beginPath();
+        for (var y = 0; y < rows; y++) {
+          for (var x = 0; x < cols; x++) {
+            var o = (y * cols + x) * 4;
+            var r = d[o], g = d[o + 1], b = d[o + 2];
+            var lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            var warm = (r - b) / 255;           /* warm pixels (hands, UI) get the brand colour */
+            if ((L === 1) !== (warm >= 0.2)) continue;
+            var rad = Math.pow(1 - lum, 1.25) * max + 0.3;
+            if (rad < 0.9) continue;
+            var px = (x + 0.5) * cell, py = (y + 0.5) * cell;
+            var dx = px - lx, dy = py - ly, dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < R2) {                    /* dots bulge away from the lens rim */
+              var push = 1 - dist / R2; push = push * push * R * 0.42;
+              px += dx / (dist || 1) * push; py += dy / (dist || 1) * push;
+              rad *= 1 - 0.45 * (1 - dist / R2);
+            }
+            ctx.moveTo(px + rad, py); ctx.arc(px, py, rad, 0, 6.2832);
+          }
+        }
+        ctx.fillStyle = layers[L]; ctx.fill();
+      }
+      /* cut the lens so the camera view underneath shows through */
+      ctx.globalCompositeOperation = 'destination-out';
+      var gr = ctx.createRadialGradient(lx, ly, R * 0.86, lx, ly, R);
+      gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(lx, ly, R, 0, 6.2832); ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(lx, ly, R * 0.93, 0, 6.2832); ctx.stroke();
+    }
+    function frame(t) {
+      raf = 0;
+      if (!visible || mode !== 'robot' || !cv.isConnected) return;
+      if (t - (frame.prev || 0) > 33) { frame.prev = t; draw(t); }
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() { if (!raf && visible && mode === 'robot') raf = requestAnimationFrame(frame); }
+    onVisible(card, function (on) { visible = on; kick(); });
+    document.addEventListener('visibilitychange', function () { visible = !document.hidden; kick(); });
+    v.addEventListener('loadeddata', kick);
+  })();
+
+  /* ---------------- data-driven modules ---------------- */
+  I.load('tasks').then(function (d) {
+    var tasks = d.tasks.slice().sort(function (a, b) { return SUITE[a.suite].i - SUITE[b.suite].i; });
+    wheel(tasks);
+    field(tasks);
+  }).catch(function (e) { console.error(e); });
+
+  /* ---------------- 2. mission wheel ---------------- */
+  function wheel(tasks) {
+    var host = document.getElementById('wheel');
+    if (!host) return;
+    var per = { libero_90: 8, libero_10: 3, libero_spatial: 3, libero_object: 3, libero_goal: 3, roboeval: 4 };
+    var pick = [];
+    SUITES.forEach(function (s) {
+      var list = tasks.filter(function (t) { return t.suite === s.key; });
+      var n = per[s.key], step = list.length / n;
+      for (var i = 0; i < n; i++) pick.push(list[Math.floor(i * step + step / 2)]);
+    });
+    var N = pick.length, C = 500, RO = 455, RI = 300, RA = 478, GAP = 0.012, SGAP = 0.045;
+    var groups = SUITES.length, total = Math.PI * 2 - SGAP * groups, slot = total / N;
+    var s0 = svg('svg', { viewBox: '0 0 1000 1000', class: 'wheel-svg', role: 'group', 'aria-label': 'Sample missions' });
+    var defs = svg('defs', {}); s0.appendChild(defs);
+    function pt(r, a) { return [C + r * Math.sin(a), C - r * Math.cos(a)]; }
+    function sector(a0, a1, ri, ro) {
+      var p1 = pt(ro, a0), p2 = pt(ro, a1), p3 = pt(ri, a1), p4 = pt(ri, a0), lg = a1 - a0 > Math.PI ? 1 : 0;
+      return 'M' + p1 + 'A' + ro + ',' + ro + ' 0 ' + lg + ' 1 ' + p2 + 'L' + p3 + 'A' + ri + ',' + ri + ' 0 ' + lg + ' 0 ' + p4 + 'Z';
+    }
+    var a = -(slot * per.libero_90) / 2; /* LIBERO-90 centred at the top */
+    var wedges = [], arcs = [], idx = 0;
+    SUITES.forEach(function (s) {
+      var n = per[s.key], g0 = a;
+      for (var i = 0; i < n; i++, idx++) {
+        var t = pick[idx], a0 = a + GAP / 2, a1 = a + slot - GAP / 2, mid = (a0 + a1) / 2;
+        var cp = svg('clipPath', { id: 'wc' + idx }); cp.appendChild(svg('path', { d: sector(a0, a1, RI, RO) })); defs.appendChild(cp);
+        var xs = [pt(RI, a0), pt(RI, a1), pt(RO, a0), pt(RO, a1), pt(RO, mid)];
+        var x0 = Math.min.apply(null, xs.map(function (p) { return p[0]; })), x1 = Math.max.apply(null, xs.map(function (p) { return p[0]; }));
+        var y0 = Math.min.apply(null, xs.map(function (p) { return p[1]; })), y1 = Math.max.apply(null, xs.map(function (p) { return p[1]; }));
+        var g = svg('g', { class: 'wedge', tabindex: '0', role: 'button', 'aria-label': t.instruction + ' (' + s.label + ', ' + t.episodes + ' VR demos)' });
+        g.style.setProperty('--dx', (Math.sin(mid) * 14).toFixed(1) + 'px');
+        g.style.setProperty('--dy', (-Math.cos(mid) * 14).toFixed(1) + 'px');
+        var im = svg('image', { href: I.posterUrl(t), x: x0, y: y0, width: x1 - x0, height: y1 - y0, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#wc' + idx + ')' });
+        g.appendChild(im);
+        g.appendChild(svg('path', { d: sector(a0, a1, RI, RO), class: 'wedge-edge', style: '--c:' + s.color }));
+        s0.appendChild(g); wedges.push({ g: g, t: t, s: s });
+        a += slot;
+      }
+      var g1 = a;
+      var arcG = svg('g', { class: 'suite-arc', 'data-suite': s.key });
+      var p0 = pt(RA, g0 + GAP), p1 = pt(RA, g1 - GAP);
+      arcG.appendChild(svg('path', { d: 'M' + p0 + 'A' + RA + ',' + RA + ' 0 0 1 ' + p1, stroke: s.color }));
+      /* label on a path that reads left-to-right at both top and bottom of the ring */
+      var midA = (g0 + g1) / 2, bottom = Math.cos(midA) < -0.2, LR = RA + (bottom ? 26 : 14), id = 'lp' + s.key;
+      var q0 = pt(LR, bottom ? g1 + 0.3 : g0 - 0.3), q1 = pt(LR, bottom ? g0 - 0.3 : g1 + 0.3);
+      defs.appendChild(svg('path', { id: id, d: 'M' + q0 + 'A' + LR + ',' + LR + ' 0 0 ' + (bottom ? 0 : 1) + ' ' + q1 }));
+      var tx = svg('text', { class: 'arc-label', fill: s.color });
+      var tp = svg('textPath', { href: '#' + id, startOffset: '50%', 'text-anchor': 'middle' });
+      var count = tasks.filter(function (t) { return t.suite === s.key; }).length;
+      tp.textContent = s.label + ' · ' + count;
+      tx.appendChild(tp); arcG.appendChild(tx); s0.appendChild(arcG);
+      arcs.push(arcG);
+      a += SGAP;
+    });
+    host.appendChild(s0);
+
+    var center = document.createElement('div'); center.className = 'wheel-center';
+    center.innerHTML = '<video muted loop playsinline preload="none" aria-hidden="true"></video>' +
+      '<div class="wc-idle"><b>113</b><span>robot tasks</span><em>Point at a mission</em></div>' +
+      '<div class="wc-cap"><span class="wc-suite"></span><span class="wc-title"></span><span class="wc-meta"></span></div>' +
+      '<span class="wc-speed" aria-hidden="true">Hold to fast-forward</span>';
+    host.appendChild(center);
+    var vid = center.querySelector('video'), cap = center.querySelector('.wc-cap');
+    var cur = -1, hovering = false, autoT = 0, inView = false;
+
+    function select(i, fromUser) {
+      if (i === cur) return;
+      cur = i;
+      wedges.forEach(function (w, j) { w.g.classList.toggle('on', j === i); });
+      host.classList.add('active');
+      var w = wedges[i];
+      arcs.forEach(function (ag) { ag.classList.toggle('on', ag.dataset.suite === w.s.key); });
+      cap.querySelector('.wc-suite').textContent = w.s.label + (w.t.scene ? ' · ' + w.t.scene : '');
+      cap.querySelector('.wc-suite').style.color = w.s.color === '#0f141a' ? '#fff' : w.s.color;
+      cap.querySelector('.wc-title').textContent = w.t.instruction;
+      cap.querySelector('.wc-meta').textContent = w.t.episodes + ' VR demos · ' + w.t.mean_seconds + ' s each';
+      vid.poster = I.posterUrl(w.t);
+      if (REDUCED) { vid.removeAttribute('src'); }
+      else { vid.src = I.clipUrl(w.t); vid.playbackRate = 1; var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+      if (fromUser) stopAuto();
+    }
+    function startAuto() {
+      if (REDUCED || autoT || hovering || !inView) return;
+      autoT = setInterval(function () { select((cur + 1) % N); }, 4200);
+    }
+    function stopAuto() { clearInterval(autoT); autoT = 0; }
+    wedges.forEach(function (w, i) {
+      w.g.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') select(i, true); });
+      w.g.addEventListener('focus', function () { select(i, true); });
+      w.g.addEventListener('click', function () {
+        if (cur !== i) { select(i, true); return; }
+        I.openTask(w.t, null, null);
+      });
+      w.g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); I.openTask(w.t, null, null); }
+        else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); wedges[(i + 1) % N].g.focus(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); wedges[(i - 1 + N) % N].g.focus(); }
+      });
+    });
+    host.addEventListener('pointerenter', function () { hovering = true; stopAuto(); });
+    host.addEventListener('pointerleave', function () { hovering = false; setSpeed(1); startAuto(); });
+    function setSpeed(r) { vid.playbackRate = r; host.classList.toggle('fast', r > 1); }
+    host.addEventListener('pointerdown', function () { setSpeed(3); });
+    window.addEventListener('pointerup', function () { setSpeed(1); });
+    onVisible(host, function (on) {
+      inView = on;
+      if (on) { if (cur < 0) select(0); startAuto(); if (vid.src && vid.paused && !REDUCED) vid.play().catch(function () {}); }
+      else { stopAuto(); vid.pause(); }
+    }, { threshold: 0.3 });
+  }
+
+  /* ---------------- 3. demo field ---------------- */
+  function field(tasks) {
+    var host = document.getElementById('field');
+    if (!host) return;
+    var legend = document.getElementById('field-legend'), countEl = document.getElementById('field-count'), tip = document.createElement('div');
+    tip.className = 'field-tip'; tip.setAttribute('aria-hidden', 'true'); host.appendChild(tip);
+    var cv = document.createElement('canvas'); cv.setAttribute('role', 'img');
+    cv.setAttribute('aria-label', 'One square per released VR demonstration: 2,795 demonstrations across 113 tasks, grouped by benchmark suite.');
+    host.insertBefore(cv, tip);
+    var ctx = cv.getContext('2d');
+    var cells = [];
+    tasks.forEach(function (t, ti) { for (var e = 0; e < t.episodes; e++) cells.push({ t: t, ti: ti, e: e, s: SUITE[t.suite] }); });
+    var TOTAL = cells.length;
+    var sz = 8, gap = 2, colsN = 0, W = 0, H = 0, dpr = 1;
+    var filter = null, hoverTi = -1, start = -1, alpha = new Float32Array(tasks.length).fill(1), raf = 0;
+
+    legend.innerHTML = '<button type="button" aria-pressed="true" data-k="">All <b>' + I.fmt(TOTAL) + '</b></button>' + SUITES.map(function (s) {
+      var n = cells.filter(function (c) { return c.s === s; }).length;
+      return '<button type="button" aria-pressed="false" data-k="' + s.key + '"><i style="background:' + s.color + '"></i>' + s.label + ' <b>' + I.fmt(n) + '</b></button>';
+    }).join('');
+    legend.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      filter = b.dataset.k || null;
+      legend.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var n = filter ? cells.filter(function (c) { return c.s.key === filter; }).length : TOTAL;
+      countUp(n); kick();
+    });
+
+    function layout() {
+      W = host.clientWidth; if (!W) return;
+      sz = W < 520 ? 5 : W < 900 ? 7 : 8; gap = W < 520 ? 1.5 : 2;
+      colsN = Math.floor((W + gap) / (sz + gap));
+      var rowsN = Math.ceil(TOTAL / colsN);
+      H = rowsN * (sz + gap) - gap;
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+      kick();
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(host); else window.addEventListener('resize', layout);
+    layout();
+
+    function draw(t) {
+      if (start < 0) return false;
+      var el = REDUCED ? 1e9 : t - start, moving = false;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      for (var ti = 0; ti < tasks.length; ti++) {
+        var tgt = (filter && tasks[ti].suite !== filter) ? 0.1 : (hoverTi >= 0 && hoverTi !== ti) ? 0.32 : 1;
+        var nv = alpha[ti] + (tgt - alpha[ti]) * 0.2;
+        if (Math.abs(nv - tgt) < 0.01) nv = tgt; else moving = true;
+        alpha[ti] = nv;
+      }
+      for (var i = 0; i < TOTAL; i++) {
+        var c = cells[i], col = i % colsN, row = (i / colsN) | 0;
+        var appear = Math.min(1, Math.max(0, (el - i * 0.55) / 380));
+        if (appear < 1) moving = true;
+        if (appear <= 0) continue;
+        var e = appear * (2 - appear), s = sz * (0.4 + 0.6 * e);
+        ctx.globalAlpha = alpha[c.ti] * e;
+        ctx.fillStyle = c.s.color;
+        var x = col * (sz + gap) + (sz - s) / 2, y = row * (sz + gap) + (sz - s) / 2;
+        ctx.fillRect(x, y, s, s);
+        if (c.ti === hoverTi) { ctx.globalAlpha = 1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, s - 1, s - 1); }
+      }
+      ctx.globalAlpha = 1;
+      return moving;
+    }
+    function frame(t) { raf = 0; if (draw(t)) raf = requestAnimationFrame(frame); }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    var counted = 0;
+    function countUp(to) {
+      var from = counted, t0 = performance.now();
+      if (REDUCED) { counted = to; countEl.textContent = I.fmt(to); return; }
+      (function step(t) {
+        var k = Math.min(1, (t - t0) / 900); k = 1 - Math.pow(1 - k, 3);
+        counted = Math.round(from + (to - from) * k); countEl.textContent = I.fmt(counted);
+        if (k < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+    onVisible(host, function (on) { if (on && start < 0) { start = performance.now(); countUp(TOTAL); kick(); } }, { threshold: 0.25 });
+
+    function at(e) {
+      var r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      var col = Math.floor(x / (sz + gap)), row = Math.floor(y / (sz + gap));
+      if (col < 0 || col >= colsN || row < 0) return null;
+      var i = row * colsN + col;
+      return i < TOTAL ? { c: cells[i], x: x, y: y } : null;
+    }
+    cv.addEventListener('pointermove', function (e) {
+      var h = at(e);
+      var ti = h && (!filter || h.c.t.suite === filter) ? h.c.ti : -1;
+      if (ti !== hoverTi) { hoverTi = ti; kick(); }
+      if (ti < 0) { tip.classList.remove('on'); cv.style.cursor = ''; return; }
+      cv.style.cursor = 'pointer';
+      tip.innerHTML = '<span style="color:' + (h.c.s.color === '#0f141a' ? '#9aa3af' : h.c.s.color) + '">' + I.esc(h.c.s.label) + (h.c.t.scene ? ' · ' + I.esc(h.c.t.scene) : '') + '</span><b>' + I.esc(h.c.t.instruction) + '</b><em>Demo ' + (h.c.e + 1) + ' of ' + h.c.t.episodes + ' · click to watch</em>';
+      var left = Math.min(Math.max(h.x, 120), W - 120);
+      tip.style.transform = 'translate(' + left + 'px,' + h.y + 'px) translate(-50%, calc(-100% - 14px))';
+      tip.classList.add('on');
+    });
+    cv.addEventListener('pointerleave', function () { hoverTi = -1; tip.classList.remove('on'); kick(); });
+    cv.addEventListener('click', function (e) {
+      var h = at(e); if (h && (!filter || h.c.t.suite === filter)) I.openTask(h.c.t, null, null);
+    });
+  }
+})();
