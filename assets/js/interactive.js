@@ -33,8 +33,8 @@
       '<div class="hud">' +
         '<div class="hud-head"><span class="rec">In the dataset</span><span class="hud-meta">episode 590 · frame <b class="hud-f">1</b>/79 · 20 Hz</span></div>' +
         '<figure class="hud-wrist"><video muted loop playsinline preload="auto" src="' + R + 'assets/product/hero-wrist.mp4" aria-hidden="true"></video><figcaption>wrist cam</figcaption></figure>' +
-        '<div class="hud-plot"><div class="hud-plot-head"><span>Recorded actions</span><span class="grip">gripper <b>open</b></span></div><canvas></canvas>' +
-        '<div class="hud-keys"><i style="--c:#ff7a45">Δx</i><i style="--c:#5aa9ff">Δy</i><i style="--c:#6be3b0">Δz</i></div></div>' +
+        '<div class="hud-plot"><div class="hud-plot-head"><span>Recorded actions</span><span class="grip"><span>gripper</span> <b class="grip-v">open</b></span></div><canvas></canvas>' +
+        '<div class="hud-keys" data-i18n-skip><i style="--c:#ff7a45">Δx</i><i style="--c:#5aa9ff">Δy</i><i style="--c:#6be3b0">Δz</i></div></div>' +
       '</div>';
     var tagL = document.createElement('span'); tagL.className = 'split-tag'; tagL.textContent = 'In your headset';
     var handle = document.createElement('div'); handle.className = 'split-handle'; handle.tabIndex = 0;
@@ -48,7 +48,7 @@
     card.classList.add('split');
 
     var rv = layer.querySelector('.media-fill'), wv = layer.querySelector('.hud-wrist video');
-    var fEl = layer.querySelector('.hud-f'), gripEl = layer.querySelector('.grip b');
+    var fEl = layer.querySelector('.hud-f'), gripEl = layer.querySelector('.grip-v');
     var cv = layer.querySelector('canvas'), ctx = cv.getContext('2d'), ep = null;
     var pos = 50, target = 50, user = false, raf = 0;
 
@@ -265,9 +265,9 @@
     var sz = 8, gap = 2, colsN = 0, W = 0, H = 0, dpr = 1;
     var filter = null, hoverTi = -1, start = -1, alpha = new Float32Array(tasks.length).fill(1), raf = 0;
 
-    legend.innerHTML = '<button type="button" aria-pressed="true" data-k="">All <b>' + I.fmt(TOTAL) + '</b></button>' + SUITES.map(function (s) {
+    legend.innerHTML = '<button type="button" aria-pressed="true" data-k="">All <b class="cnt">' + I.fmt(TOTAL) + '</b></button>' + SUITES.map(function (s) {
       var n = cells.filter(function (c) { return c.s === s; }).length;
-      return '<button type="button" aria-pressed="false" data-k="' + s.key + '"><i style="background:' + s.color + '"></i>' + s.label + ' <b>' + I.fmt(n) + '</b></button>';
+      return '<button type="button" aria-pressed="false" data-k="' + s.key + '"><i class="sw" style="background:' + s.color + '"></i>' + s.label + ' <b class="cnt">' + I.fmt(n) + '</b></button>';
     }).join('');
     legend.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
@@ -343,7 +343,7 @@
       if (ti !== hoverTi) { hoverTi = ti; kick(); }
       if (ti < 0) { tip.classList.remove('on'); cv.style.cursor = ''; return; }
       cv.style.cursor = 'pointer';
-      tip.innerHTML = '<span style="color:' + (h.c.s.color === '#0f141a' ? '#9aa3af' : h.c.s.color) + '">' + I.esc(h.c.s.label) + (h.c.t.scene ? ' · ' + I.esc(h.c.t.scene) : '') + '</span><b>' + I.esc(h.c.t.instruction) + '</b><em>Demo ' + (h.c.e + 1) + ' of ' + h.c.t.episodes + ' · click to watch</em>';
+      tip.innerHTML = '<span class="tip-s" style="color:' + (h.c.s.color === '#0f141a' ? '#9aa3af' : h.c.s.color) + '">' + I.esc(h.c.s.label) + (h.c.t.scene ? ' · ' + I.esc(h.c.t.scene) : '') + '</span><b class="tip-t">' + I.esc(h.c.t.instruction) + '</b><em class="tip-m">Demo ' + (h.c.e + 1) + ' of ' + h.c.t.episodes + ' · click to watch</em>';
       var left = Math.min(Math.max(h.x, 120), W - 120);
       tip.style.transform = 'translate(' + left + 'px,' + h.y + 'px) translate(-50%, calc(-100% - 14px))';
       tip.classList.add('on');

@@ -193,3 +193,10 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .back:hover { color: var(--ink); border-bottom-color: var(--ink); }
 .stat .num { color: var(--ink); }
 .pillars article { border-top-color: var(--ink); }
+
+/* language switch (shared script in /assets/js/i18n.js) */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid #d2d8e0; background: #fff; cursor: pointer; font: 600 12.5px Inter, system-ui, sans-serif; color: #5b6471; }
+.lang-toggle span { padding: 4px 8px; border-radius: 999px; line-height: 1; }
+.lang-toggle span.on { background: #0f141a; color: #fff; }
+.lang-zh body { font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }

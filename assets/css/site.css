@@ -680,3 +680,17 @@ body.drawer-open { overflow: hidden; }
   .hud-meta { display: none; }
   .hud-meta { font-size: 10px; }
 }
+
+/* language switch */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--surface); cursor: pointer; font: 600 12.5px var(--font); color: var(--ink-3); }
+.lang-toggle span { padding: 4px 8px; border-radius: 999px; line-height: 1; }
+.lang-toggle span.on { background: var(--ink); color: #fff; }
+.lang-zh body { font-family: var(--font), "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+.lang-zh h1, .lang-zh h2, .lang-zh h3 { letter-spacing: -.01em; }
+.lang-zh .tagline { letter-spacing: .12em; }
+.nav-right .btn-sm { white-space: nowrap; }
+@media (max-width: 420px) {
+  .lang-toggle { font-size: 12px; }
+  .lang-toggle span { padding: 4px 6px; }
+  .site-header .logo span, .site-header .logo { font-size: 15px; }
+}
