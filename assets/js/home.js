@@ -16,6 +16,7 @@
       card.innerHTML = '';
       card.appendChild(f);
       card.classList.add('playing');
+      f.focus();
     });
   });
 
@@ -59,15 +60,14 @@
     var mosaic = document.getElementById('mosaic');
     mosaic.innerHTML = cols.map(function (c) {
       var tiles = c.slice(0, 6).map(function (t) {
-        return '<div class="tile">' + I.videoTag(t) + '</div>';
+        return '<div class="tile"><img src="' + I.ROOT + 'assets/posters/' + t.id + '.jpg" alt="" loading="lazy" width="256" height="256"></div>';
       }).join('');
       return '<div class="mosaic-col">' + tiles + tiles + '</div>';
     }).join('');
-    mosaic.querySelectorAll('video').forEach(I.lazyVideo);
 
     I.leaderboard(document.getElementById('board'), res);
   }).catch(function (e) {
     console.error(e);
-    document.getElementById('board').innerHTML = '<p class="empty">Results could not be loaded. Serve the site over HTTP (e.g. <code>python3 -m http.server</code>).</p>';
+    document.getElementById('board').innerHTML = '<p class="empty">The results chart could not be loaded. See the <a href="results/">results page</a> or the <a href="https://arxiv.org/abs/2611.33731">preprint</a>.</p>';
   });
 })();

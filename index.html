@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoboTrainerXR</title>
+<title>RoboTrainerXR · Robot missions in mixed reality on Meta Quest</title>
+<link rel="canonical" href="https://robojackvr.github.io/">
 <meta name="description" content="RoboTrainerXR is a mixed-reality game for Meta Quest. Take on missions, guide simulated robots with your hands, and turn every attempt into demonstration data for training robot AI.">
 <meta property="og:title" content="RoboTrainerXR — teach robots with your hands">
 <meta property="og:description" content="A mixed-reality game on Meta Quest that turns your actions into robot demonstration data. 2,795 VR demonstrations already released on Hugging Face.">
-<meta property="og:image" content="assets/product/keyart.webp">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robojackvr.github.io/">
+<meta property="og:image" content="https://robojackvr.github.io/assets/product/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8471c'/%3E%3Crect x='8' y='12' width='16' height='12' rx='3' fill='none' stroke='white' stroke-width='2.6'/%3E%3Cpath d='M16 12V7' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +21,12 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <!-- Announcement -->
 <div class="announce"><div class="wrap"><span class="announce-tag">New</span> 2,795 VR robot demonstrations are now open on Hugging Face. <a href="data/">Get the data →</a></div></div>
 
 <header id="site-header"></header>
+<main id="main">
 
 <!-- Hero -->
 <section class="hero hero-product gridpaper">
@@ -48,6 +55,14 @@
   <div class="note-bar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
     <p><b>Why it matters:</b> robots learn practical skills from human demonstrations, and they still need far more than anyone has collected. RoboTrainerXR lets anyone with a Quest provide them.</p>
+  </div>
+  <div class="stats" aria-label="Key numbers">
+    <div class="stat"><div class="num">2,795</div><div class="lbl">VR demonstrations released on Hugging Face</div></div>
+    <div class="stat"><div class="num">113</div><div class="lbl">robot tasks with public VR data</div></div>
+    <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
+    <div class="stat"><div class="num">~91%</div><div class="lbl">of the full-standard ACT success with VR data only<br><span class="muted">66 LIBERO-90 tasks with VR data</span></div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">PCs or physical robots needed to record</div></div>
   </div>
 </div>
 
@@ -106,7 +121,7 @@
         <g class="fc-node"><rect x="601" y="296" width="190" height="88" rx="12"/><circle cx="621" cy="318" r="11" class="fc-num"/><text x="621" y="322" class="fc-num-t" text-anchor="middle">3</text><text x="639" y="323" class="fc-title">Play &amp; demonstrate</text><text x="615" y="348" class="fc-sub">Guide the robot by hand;</text><text x="615" y="365" class="fc-sub">each attempt is recorded</text><rect x="735" y="287" width="50" height="18" rx="9" class="fc-tag-live"/><text x="760" y="300" class="fc-tag-t fc-tag-live-t" text-anchor="middle">LIVE</text></g>
         <g class="fc-node fc-node-dark"><rect x="819" y="164" width="190" height="88" rx="12"/><circle cx="839" cy="186" r="11" class="fc-num"/><text x="839" y="190" class="fc-num-t" text-anchor="middle">4</text><text x="857" y="191" class="fc-title">Check &amp; package</text><text x="833" y="216" class="fc-sub">Replay and success test;</text><text x="833" y="233" class="fc-sub">export as LeRobot data</text></g>
         <g class="fc-node"><rect x="819" y="296" width="190" height="88" rx="12"/><circle cx="839" cy="318" r="11" class="fc-num"/><text x="839" y="322" class="fc-num-t" text-anchor="middle">5</text><text x="857" y="323" class="fc-title">Earn &amp; rank up</text><text x="833" y="348" class="fc-sub">In-game rewards today;</text><text x="833" y="365" class="fc-sub">paid tasks are next</text></g>
-        <g class="fc-node"><rect x="1037" y="32" width="190" height="88" rx="12"/><circle cx="1057" cy="54" r="11" class="fc-num"/><text x="1057" y="58" class="fc-num-t" text-anchor="middle">6</text><text x="1075" y="59" class="fc-title">Train robots</text><text x="1051" y="84" class="fc-sub">Policies such as ACT and</text><text x="1051" y="101" class="fc-sub">π0.5 learn from the data</text></g>
+        <g class="fc-node"><rect x="1037" y="32" width="190" height="88" rx="12"/><circle cx="1057" cy="54" r="11" class="fc-num"/><text x="1057" y="58" class="fc-num-t" text-anchor="middle">6</text><text x="1075" y="59" class="fc-title">Train robots</text><text x="1051" y="84" class="fc-sub">Imitation-learning policies</text><text x="1051" y="101" class="fc-sub">learn from the data</text></g>
       </svg>
       <ol class="flow-list">
         <li><b>Post a data need</b><span class="who">Robot companies &amp; labs</span><span class="st st-next">Next</span><p>Task, robot, and how many demonstrations it needs.</p></li>
@@ -114,7 +129,7 @@
         <li><b>Play &amp; demonstrate</b><span class="who">Players</span><span class="st st-live">Live</span><p>Guide the robot by hand; each attempt is recorded.</p></li>
         <li><b>Check &amp; package</b><span class="who">Platform</span><p>Replay and success test; export as LeRobot data.</p></li>
         <li><b>Earn &amp; rank up</b><span class="who">Players</span><p>In-game rewards today; paid tasks are next.</p></li>
-        <li><b>Train robots</b><span class="who">Robot companies &amp; labs</span><p>Policies such as ACT and π0.5 learn from the data.</p></li>
+        <li><b>Train robots</b><span class="who">Robot companies &amp; labs</span><p>Imitation-learning policies (e.g. ACT) train on the data.</p></li>
       </ol>
       <figcaption id="flow-cap"><span class="st st-live">Live</span> in the app today · <span class="st st-next">Next</span> in development. Until task posting opens, missions use LIBERO and RoboEval benchmark tasks.</figcaption>
     </figure>
@@ -146,7 +161,7 @@
       <p class="lede">Built with Unity, Meta Quest hand tracking and MuJoCo physics, running entirely on the headset.</p>
     </div>
     <div class="ftabs" id="ftabs">
-      <div class="ftab-list" role="tablist" aria-label="Game features">
+      <div class="ftab-list" role="tablist" aria-label="Game features" aria-orientation="vertical">
         <button role="tab" id="tab-mr" aria-controls="pane-mr" aria-selected="true"><b>Mixed reality</b><span>Robots appear on your own table. Start a session right in your room.</span></button>
         <button role="tab" id="tab-hands" aria-controls="pane-hands" aria-selected="false" tabindex="-1"><b>Your hands are the controller</b><span>Guides show where to move. The robot follows your hand and grip.</span></button>
         <button role="tab" id="tab-missions" aria-controls="pane-missions" aria-selected="false" tabindex="-1"><b>Real robot tasks</b><span>Place a bowl, store a bottle, pack a basket — tasks taken from robot benchmarks.</span></button>
@@ -154,22 +169,14 @@
         <button role="tab" id="tab-rewards" aria-controls="pane-rewards" aria-selected="false" tabindex="-1"><b>Rewards and ranks</b><span>Levels, progress bars and rewards for every submitted demonstration.</span></button>
       </div>
       <div class="ftab-panes">
-        <div role="tabpanel" id="pane-mr" aria-labelledby="tab-mr"><img src="assets/product/welcome.webp" alt="Mixed-reality welcome screen in a living room: 'Welcome Trainer!'" loading="lazy"></div>
-        <div role="tabpanel" id="pane-hands" aria-labelledby="tab-hands" hidden><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm, with blue arrows showing the motion" loading="lazy"></div>
-        <div role="tabpanel" id="pane-missions" aria-labelledby="tab-missions" hidden><img src="assets/product/task-drawer.webp" alt="Robot arm placing a bowl into a drawer on a virtual table" loading="lazy"></div>
-        <div role="tabpanel" id="pane-duck" aria-labelledby="tab-duck" hidden><img src="assets/product/duck-forest.webp" alt="MicroDuck, a small robot character, in a forest world" loading="lazy"></div>
-        <div role="tabpanel" id="pane-rewards" aria-labelledby="tab-rewards" hidden><img src="assets/product/task-basket.webp" alt="Packing a basket with a level and progress bar shown under the hand" loading="lazy"></div>
+        <div role="tabpanel" id="pane-mr" aria-labelledby="tab-mr"><img src="assets/product/welcome.webp" alt="Mixed-reality welcome screen in a living room: 'Welcome Trainer!'" loading="lazy"><p class="pane-cap">Mixed reality</p></div>
+        <div role="tabpanel" id="pane-hands" aria-labelledby="tab-hands" hidden><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm, with blue arrows showing the motion" loading="lazy"><p class="pane-cap">Your hands are the controller</p></div>
+        <div role="tabpanel" id="pane-missions" aria-labelledby="tab-missions" hidden><img src="assets/product/task-drawer.webp" alt="Robot arm placing a bowl into a drawer on a virtual table" loading="lazy"><p class="pane-cap">Real robot tasks</p></div>
+        <div role="tabpanel" id="pane-duck" aria-labelledby="tab-duck" hidden><img src="assets/product/duck-forest.webp" alt="MicroDuck, a small robot character, in a forest world" loading="lazy"><p class="pane-cap">MicroDuck, your guide</p></div>
+        <div role="tabpanel" id="pane-rewards" aria-labelledby="tab-rewards" hidden><img src="assets/product/task-basket.webp" alt="Packing a basket with a level and progress bar shown under the hand" loading="lazy"><p class="pane-cap">Rewards and ranks</p></div>
       </div>
     </div>
 
-    <div class="pgallery" aria-label="Screens from the game">
-      <figure><img src="assets/product/connected.webp" alt="" loading="lazy"><figcaption>Connect to a robot</figcaption></figure>
-      <figure><img src="assets/product/task-bowl.webp" alt="" loading="lazy"><figcaption>Place the bowl</figcaption></figure>
-      <figure><img src="assets/product/world.webp" alt="" loading="lazy"><figcaption>Missions in a game world</figcaption></figure>
-      <figure><img src="assets/product/duck-repair.webp" alt="" loading="lazy"><figcaption>Repair MicroDuck</figcaption></figure>
-      <figure><img src="assets/product/duck-mr.webp" alt="" loading="lazy"><figcaption>MicroDuck in your room</figcaption></figure>
-      <figure><img src="assets/product/rewards.webp" alt="" loading="lazy"><figcaption>Rewards</figcaption></figure>
-    </div>
   </div>
 </section>
 
@@ -183,29 +190,21 @@
         <ul class="checks">
           <li><b>No robot rig per session.</b> Demonstrations are collected on consumer headsets, in simulation.</li>
           <li><b>Benchmark tasks today.</b> 106 LIBERO tasks on a Franka arm and 7 bimanual RoboEval tasks have public data.</li>
-          <li><b>Standard format.</b> LeRobot v3 datasets with images, states and actions.</li>
-          <li><b>Checked for training value.</b> We trained ACT and π0.5 policies on the collected data and compared them with policies trained on the benchmarks' own demonstrations.</li>
+          <li><b>Standard format.</b> LeRobot v3 datasets with images, states and actions, released under CC BY-NC 4.0 (non-commercial).</li>
+          <li><b>Checked for training value.</b> On 66 LIBERO-90 tasks, an ACT policy trained only on VR demonstrations reached about 91% of the success of one trained on the full standard set (four seeds, held-out initial states).</li>
         </ul>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="tasks/">Browse 113 tasks</a>
           <a class="btn btn-ghost" href="data/">Get the data</a>
           <a class="btn btn-ghost" href="results/">See results</a>
         </div>
-        <p class="hero-note">Want your own tasks in the game? Task posting is in development. Contact details are coming soon.</p>
+        <p class="hero-note">Want your own tasks in the game? Task posting for robot teams is planned, not live yet.</p>
       </div>
       <div class="labs-media">
         <div class="mosaic mosaic-card" id="mosaic" aria-hidden="true"></div>
       </div>
     </div>
 
-    <div class="stats" aria-label="Key numbers">
-      <div class="stat"><div class="num">113</div><div class="lbl">robot tasks with public VR data</div></div>
-      <div class="stat"><div class="num">2,795</div><div class="lbl">public demonstrations</div></div>
-      <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
-      <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
-      <div class="stat"><div class="num">~91%</div><div class="lbl">of full-standard success, VR data only (ACT, LIBERO-90)</div></div>
-      <div class="stat"><div class="num">0</div><div class="lbl">PCs or physical robots needed to record</div></div>
-    </div>
   </div>
 </section>
 
@@ -216,15 +215,15 @@
       <div>
         <p class="tagline">Results</p>
         <h2>Does game data train a robot policy?</h2>
-        <p class="lede">On LIBERO-90, an ACT policy trained only on VR demonstrations gets close to one trained on the full standard teleoperation set.</p>
+        <p class="lede">On the 66 LIBERO-90 tasks with VR data, an ACT policy trained only on VR demonstrations gets close to one trained on the full standard teleoperation set. The study used a 1,310-episode training set prepared for the paper, separate from the public release.</p>
       </div>
       <a class="more" href="results/">Per-task results →</a>
     </div>
     <div class="card" id="board"></div>
     <div class="findings">
-      <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone — about 20 VR episodes per task versus 40 standard demos (held-out states).</p></div>
+      <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone on the 66 tasks with VR data (69.6% vs 76.6%, held-out states) — about 20 VR episodes per task versus 40 standard demos.</p></div>
       <div class="finding"><div class="big">+8.4 pts</div><p>from adding VR to 25% of the standard data (58.2% → 66.6% held-out; 54.8% → 69.2% official).</p></div>
-      <div class="finding"><div class="big">Not just steps</div><p>Training the 25% arm for the same 210k updates gives 54.8% / 55.8%, below both VR arms.</p></div>
+      <div class="finding"><div class="big">Not just steps</div><p>Training the 25% arm for the same 210k updates as the joint arm gives 54.8% / 55.8%, below both VR arms.</p></div>
     </div>
   </div>
 </section>
@@ -236,7 +235,7 @@
       <div>
         <p class="tagline">Open data</p>
         <h2>Download the demonstrations</h2>
-        <p class="lede">LeRobot v3 datasets on Hugging Face, CC BY-NC 4.0.</p>
+        <p class="lede">LeRobot v3 datasets on Hugging Face under CC BY-NC 4.0 (non-commercial use). The dataset names start with <code>iamrobot-</code>, an earlier working name of the project.</p>
       </div>
       <a class="more" href="data/">Format &amp; quickstart →</a>
     </div>
@@ -252,7 +251,8 @@
         <p>Bimanual lifting, packing and book-picking tasks from RoboEval. Five cameras at 256×256.</p>
       </a>
     </div>
-    <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="p">&gt;&gt;&gt;</span> LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
+    <div class="code cmd"><button type="button" class="copy" data-target="hero-cmd">Copy</button><pre id="hero-cmd"><span class="k">from</span> lerobot.datasets.lerobot_dataset <span class="k">import</span> LeRobotDataset
+ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</pre></div>
   </div>
 </section>
 
@@ -280,11 +280,11 @@
     <article class="card paper-card">
       <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
       <div class="body">
-        <span class="tag" style="align-self:flex-start">Preprint · 2026</span>
+        <span class="tag" style="align-self:flex-start">arXiv:2611.33731 · 2026</span>
         <h3 style="font-size:22px">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h3>
         <p class="authors">Ben Ma, Jixuan Cai · CosmicFlow Technology</p>
-        <p style="margin:0;color:var(--ink-2);font-size:15px">The research behind the platform: task contracts, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data.</p>
-        <div class="links"><a class="btn btn-primary" href="research/robojackvr/">Read the paper page</a><span class="btn btn-ghost" aria-disabled="true">arXiv (coming soon)</span></div>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">The research behind the platform: task contracts, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data. RoboJackVR is the name used in the paper.</p>
+        <div class="links"><a class="btn btn-primary" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a><a class="btn btn-ghost" href="research/robojackvr/">Project page</a></div>
       </div>
     </article>
 
@@ -297,16 +297,15 @@
     <div>
       <p class="tagline">FAQ</p>
       <h2>Questions</h2>
-      <p class="lede">Can't find your answer? Contact details are coming soon.</p>
-    </div>
+          </div>
     <div class="faq">
       <details open><summary>What do I need to play?</summary><p>A Meta Quest headset. The game runs standalone: robot simulation and recording happen on the headset, so you don't need a PC or a physical robot.</p></details>
       <details><summary>Do I need controllers?</summary><p>No. You guide the robot with Quest hand tracking.</p></details>
       <details><summary>What does a demonstration contain?</summary><p>Our public datasets contain the simulated robot's camera images, joint states and actions for each attempt, in LeRobot v3 format. See the <a href="data/">data page</a> for the full schema.</p></details>
       <details><summary>Do players get paid?</summary><p>Not yet. Today you earn in-game rewards and ranks. Paid tasks are planned once robot teams can post their own data needs.</p></details>
       <details><summary>How can my company or lab get data for our tasks?</summary><p>Task posting is in development. Until then, the open datasets cover 113 LIBERO and RoboEval tasks. Contact details for collaborations are coming soon.</p></details>
-      <details><summary>Is the data useful for training?</summary><p>On LIBERO-90, an ACT policy trained only on VR demonstrations reached about 91% of the success rate of one trained on the full standard set. See <a href="results/">results</a> for every task and seed.</p></details>
-      <details><summary>How is the data licensed?</summary><p>The released datasets are CC BY-NC 4.0 on <a href="https://huggingface.co/RoboTrainerXR" target="_blank" rel="noopener">Hugging Face</a>.</p></details>
+      <details><summary>Is the data useful for training?</summary><p>On the 66 LIBERO-90 tasks with VR data, an ACT policy trained only on VR demonstrations reached about 91% of the success rate of one trained on the full standard set (held-out initial states, four seeds). On tasks nobody played in VR, VR data does not help. See <a href="results/">results</a> for every task and seed.</p></details>
+      <details><summary>How is the data licensed?</summary><p>The released datasets are CC BY-NC 4.0 (non-commercial use) on <a href="https://huggingface.co/RoboTrainerXR" target="_blank" rel="noopener">Hugging Face</a>.</p></details>
     </div>
   </div>
 </section>
@@ -316,15 +315,16 @@
   <div class="wrap">
     <div class="cta">
       <h2>The future starts with you.</h2>
-      <p>Put on your Quest and become a robot trainer.</p>
+      <p>Put on your Quest and become a robot trainer — or explore the demonstrations players have already recorded.</p>
       <div class="hero-ctas" style="justify-content:center">
         <a class="btn btn-light btn-lg" href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Get it on Meta Quest</a>
-        <a class="btn btn-outline-light btn-lg" href="https://www.youtube.com/@BenMaMR" target="_blank" rel="noopener">Watch on YouTube</a>
+        <a class="btn btn-outline-light btn-lg" href="data/">Explore 2,795 demos</a>
       </div>
     </div>
   </div>
 </section>
 
+</main>
 <footer id="site-footer"></footer>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/home.js"></script>

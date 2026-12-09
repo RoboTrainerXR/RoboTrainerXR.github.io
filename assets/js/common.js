@@ -34,29 +34,29 @@
     if (!el) return;
     var home = ROOT + './';
     var links = [
-      ['game', 'Game', home + '#game'], ['how', 'How it works', home + '#how'], ['labs', 'For teams', home + '#labs'],
+      ['how', 'How it works', home + '#how'], ['game', 'Game', home + '#game'], ['labs', 'For teams', home + '#labs'],
       ['tasks', 'Tasks', ROOT + 'tasks/'], ['results', 'Results', ROOT + 'results/'], ['data', 'Data', ROOT + 'data/']
     ];
     el.className = 'site-header';
     el.innerHTML =
       '<div class="wrap nav">' +
       '<a class="logo" href="' + home + '"><span class="logo-mark">' + ICON.mark + '</span>RoboTrainerXR</a>' +
-      '<nav class="nav-links" aria-label="Main">' + links.map(function (l) {
+      '<nav class="nav-links" id="nav-links" aria-label="Main">' + links.map(function (l) {
         return '<a href="' + l[2] + '"' + (PAGE === l[0] ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
       }).join('') + '</nav>' +
       '<div class="nav-right">' +
-      '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Hugging Face" aria-label="Hugging Face">' + ICON.hf + '</a>' +
+      '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Datasets on Hugging Face" aria-label="Datasets on Hugging Face">' + ICON.db + '</a>' +
       '<a class="btn btn-primary btn-sm" href="' + STORE + '" target="_blank" rel="noopener">Get on Quest</a>' +
-      '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">' + ICON.menu + '</button>' +
+      '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">' + ICON.menu + '</button>' +
       '</div></div>';
     var t = el.querySelector('.nav-toggle');
     t.addEventListener('click', function () {
       var open = el.classList.toggle('nav-open');
       t.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    el.querySelectorAll('.nav-links a').forEach(function (a) {
-      a.addEventListener('click', function () { el.classList.remove('nav-open'); t.setAttribute('aria-expanded', 'false'); });
-    });
+    function closeMenu() { el.classList.remove('nav-open'); t.setAttribute('aria-expanded', 'false'); }
+    el.querySelectorAll('.nav-links a').forEach(function (a) { a.addEventListener('click', closeMenu); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.classList.contains('nav-open')) { closeMenu(); t.focus(); } });
   }
   function footer() {
     var el = document.getElementById('site-footer');
@@ -127,7 +127,7 @@
       '<div class="axis" aria-hidden="true"><span></span><span></span><span class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></span><span></span></div>' +
       '<ol class="board"></ol>' +
       '<div class="board-foot">LIBERO-90, same ACT policy trained from scratch on each data recipe; mean of four training seeds (dots). ' +
-      'Held-out: 10 unseen initial states per task; official: 5 LIBERO initial states per task. Rows below the dashed line train for 210k updates.</div>';
+      'Held-out: 10 unseen initial states per task; official: 5 LIBERO initial states per task. Rows below the dashed line are update-matched controls trained for 210k updates, as many as the VR + standard 25% arm.</div>';
     var ol = el.querySelector('.board');
     function render() {
       var main = res.arms.slice(0, 4).map(function (a) { return { a: a, r: armRates(res, a, state.scope, state.ev) }; });
@@ -166,11 +166,26 @@
     drawerEl = document.createElement('aside'); drawerEl.className = 'drawer'; drawerEl.setAttribute('role', 'dialog'); drawerEl.setAttribute('aria-modal', 'true'); drawerEl.setAttribute('aria-label', 'Task details');
     document.body.appendChild(bd); document.body.appendChild(drawerEl);
     bd.addEventListener('click', closeDrawer);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+    document.addEventListener('keydown', function (e) {
+      if (!document.body.classList.contains('drawer-open')) return;
+      if (e.key === 'Escape') { closeDrawer(); return; }
+      if (e.key === 'Tab') {
+        var f = drawerEl.querySelectorAll('a[href], button, video[controls], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!drawerEl.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+    });
     return drawerEl;
   }
+  var lastFocus = null;
   function closeDrawer() {
+    if (!document.body.classList.contains('drawer-open')) return;
     document.body.classList.remove('drawer-open');
+    if (drawerEl) drawerEl.setAttribute('aria-hidden', 'true');
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
     if (drawerEl) { var v = drawerEl.querySelector('video'); if (v) v.pause(); }
     if (location.hash.indexOf('#task=') === 0) history.replaceState(null, '', location.pathname + location.search);
   }
@@ -183,11 +198,13 @@
   /* task: catalog entry (may be null); row: results row (may be null); res: results.json */
   function openTask(task, row, res) {
     var d = ensureDrawer();
+    if (!document.body.classList.contains('drawer-open')) lastFocus = document.activeElement;
     var title = (task && task.instruction) || (row && row.instruction) || '';
     var html = '<div class="drawer-head"><span class="tag">' + esc(task ? task.suite_label : 'LIBERO-90') + (task && task.scene ? ' · ' + esc(task.scene) : (row && row.scene ? ' · ' + esc(row.scene) : '')) + '</span>' +
       '<button class="drawer-close" type="button" aria-label="Close">' + ICON.close + '</button></div><div class="drawer-body">';
     if (task) {
-      html += '<video autoplay muted loop playsinline poster="' + posterUrl(task) + '" src="' + clipUrl(task) + '"></video>';
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      html += '<video ' + (still ? 'controls ' : 'autoplay ') + 'muted loop playsinline poster="' + posterUrl(task) + '" src="' + clipUrl(task) + '"></video>';
     } else {
       html += '<div class="noclip">No VR demonstrations were collected for this task.<br>It is evaluated to show how far each recipe generalises.</div>';
     }
@@ -216,6 +233,8 @@
     d.innerHTML = html;
     d.querySelector('.drawer-close').addEventListener('click', closeDrawer);
     document.body.classList.add('drawer-open');
+    d.removeAttribute('aria-hidden');
+    d.setAttribute('aria-label', 'Task details: ' + title);
     d.scrollTop = 0;
     var id = (task && task.id) || (row && row.name);
     if (id) history.replaceState(null, '', '#task=' + id);
@@ -244,10 +263,10 @@
   function copyButtons(scope) {
     (scope || document).querySelectorAll('.copy[data-target]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var text = document.getElementById(btn.dataset.target).innerText;
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1400);
-        }, function () {});
+        var text = document.getElementById(btn.dataset.target).innerText.replace(/^(>>>|\$) /gm, '');
+        function flash(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { flash('Copied'); }, function () { flash('Select & copy'); });
+        else flash('Select & copy');
       });
     });
   }
