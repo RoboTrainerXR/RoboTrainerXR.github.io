@@ -765,3 +765,60 @@ body.drawer-open { overflow: hidden; }
   .r3-op-hud em { width: 22px; }
 }
 @media (max-width: 900px) { .r3-hint { display: none; } }
+
+/* ---------- global network (home) ---------- */
+.net { margin: 0; padding: 0; overflow: hidden; background: #070b14; border-color: #141b2b; color: #e8edf6; }
+.net-stage { position: relative; background: radial-gradient(120% 90% at 50% 0%, #13203a 0%, #0a1020 45%, #070b14 100%); }
+.net-svg { display: block; width: 100%; height: auto; }
+.net-map { opacity: .42; }
+.net-arc { fill: none; stroke-width: 1; stroke-linecap: round; }
+.net-arc-in { stroke: url(#net-arc-in); }
+.net-arc-out { stroke: url(#net-arc-out); }
+.net-amb { fill: #5ee7ff; opacity: 0; animation: net-twinkle var(--d, 5s) ease-in-out var(--dl, 0s) infinite; }
+@keyframes net-twinkle { 0%, 100% { opacity: 0; } 45%, 60% { opacity: .75; } }
+.net-pin { opacity: 0; transform-box: fill-box; transition: opacity .6s ease; }
+.net-pin.on { opacity: 1; }
+.net-pin .core { fill: #5ee7ff; }
+.net-pin .halo { fill: none; stroke: #5ee7ff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: net-ping 3.2s ease-out var(--dl, 0s) infinite; }
+.net-pin.lab .core { fill: #ff7a45; }
+.net-pin.lab .halo { stroke: #ff7a45; }
+.net-pin.lab .sq { fill: none; stroke: #ff7a45; stroke-width: 1.4; }
+.net-pin.hit .core { animation: net-hit .7s ease-out; }
+@keyframes net-ping { 0% { transform: scale(.6); opacity: .9; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes net-hit { 0% { fill: #fff; } 100% { } }
+.net-hub-core { fill: #0b1426; stroke: #ff7a45; stroke-width: 2; }
+.net-hub-ring { fill: none; stroke: #ff7a45; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: net-ring 3s ease-out infinite; }
+.net-hub-ring-b { animation-delay: 1.5s; }
+.net-hub.flash .net-hub-core { stroke: #fff; }
+@keyframes net-ring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.4); opacity: 0; } }
+.net-packet { filter: url(#net-blur); }
+.net-canvas { position: relative; }
+.net-hub-label { position: absolute; left: 54.2%; top: 11.1%; transform: translateY(-50%); text-align: left; pointer-events: none; white-space: nowrap; padding: 6px 10px; border-radius: 10px; background: rgba(7, 11, 20, .55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.net-hub-label b { display: block; font: 700 15px/1.2 var(--display); letter-spacing: -.01em; color: #fff; }
+.net-hub-label span { font: 500 11px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #93a3bf; }
+.net-legend { position: absolute; left: 18px; bottom: 14px; padding: 7px 12px; border-radius: 999px; background: rgba(7, 11, 20, .6); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); margin: 0; padding: 0; list-style: none; display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #c4cede; }
+.net-legend li { display: flex; align-items: center; gap: 8px; }
+.net-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.net-dot-player { background: #5ee7ff; box-shadow: 0 0 10px #5ee7ff; }
+.net-dot-lab { background: #ff7a45; box-shadow: 0 0 10px #ff7a45; }
+.net-facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #1a2336; }
+.net-facts > div { padding: 20px 24px; }
+.net-facts > div + div { border-left: 1px solid #1a2336; }
+.net-facts b { display: block; font: 700 16px/1.3 var(--display); color: #fff; }
+.net-facts p { margin: 6px 0 0; font-size: 14.5px; color: #a9b4c7; }
+.net figcaption { padding: 0 24px 16px; font-size: 12.5px; color: #7d8aa1; }
+@media (max-width: 760px) {
+  .net-facts { grid-template-columns: 1fr; }
+  .net-facts > div + div { border-left: 0; border-top: 1px solid #1a2336; }
+  .net-facts > div { padding: 16px 18px; }
+  .net-legend { position: static; padding: 10px 18px 14px; gap: 6px 16px; font-size: 12.5px; }
+  .net-legend { border-radius: 0; background: none; }
+  .net-hub-label { left: 55.5%; padding: 3px 6px; }
+  .net-hub-label b { font-size: 12.5px; }
+  .net-hub-label span { display: none; }
+  .net figcaption { padding: 0 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net-amb, .net-pin .halo, .net-hub-ring { animation: none; }
+  .net-amb { opacity: .5; }
+}

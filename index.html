@@ -100,6 +100,55 @@
   </div>
 </section>
 
+<!-- Global network: anyone with a Quest can join -->
+<section class="section" id="network">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">Anyone, anywhere</p>
+      <h2>Every Meta Quest can become a robot training station</h2>
+      <p class="lede">Robot demonstrations used to need a lab, a physical robot and a trained operator. RoboTrainerXR runs on a standalone headset, so people at home all over the world can teach robots, and robot teams get the data without building a rig.</p>
+    </div>
+    <figure class="net card" id="net">
+      <div class="net-stage">
+        <div class="net-canvas">
+        <svg class="net-svg" viewBox="0 -150 1000 522" role="img" aria-label="World map: headsets around the world connect to the RoboTrainerXR platform, which delivers demonstrations to robot companies and labs">
+          <defs>
+            <radialGradient id="net-glow"><stop offset="0" stop-color="#ff7a45" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a45" stop-opacity="0"/></radialGradient>
+            <radialGradient id="net-vign" cx="50%" cy="45%" r="70%"><stop offset=".55" stop-color="#070b14" stop-opacity="0"/><stop offset="1" stop-color="#070b14" stop-opacity=".85"/></radialGradient>
+            <clipPath id="net-hubclip"><circle r="19"/></clipPath>
+            <filter id="net-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          </defs>
+          <image href="assets/figures/world-dots.svg" x="0" y="0" width="1000" height="372.2" class="net-map"/>
+          <g class="net-arcs"></g>
+          <g class="net-ambient"></g>
+          <g class="net-pins"></g>
+          <g class="net-packets"></g>
+          <g class="net-hub" transform="translate(500 -92)">
+            <circle r="64" fill="url(#net-glow)"/>
+            <circle r="30" class="net-hub-ring net-hub-ring-a"/>
+            <circle r="30" class="net-hub-ring net-hub-ring-b"/>
+            <circle r="27" class="net-hub-core"/>
+            <image href="assets/brand/icon-64.png" x="-19" y="-19" width="38" height="38" clip-path="url(#net-hubclip)"/>
+          </g>
+          <rect x="-20" y="-160" width="1040" height="545" fill="url(#net-vign)" pointer-events="none"/>
+        </svg>
+        <div class="net-hub-label"><b>RoboTrainerXR</b><span>missions out · demonstrations in</span></div>
+        </div>
+        <ul class="net-legend">
+          <li><i class="net-dot net-dot-player"></i>Players on Meta Quest</li>
+          <li><i class="net-dot net-dot-lab"></i>Robot companies &amp; labs</li>
+        </ul>
+      </div>
+      <div class="net-facts">
+        <div><b>No PC, no robot, no lab</b><p>The game and its MuJoCo physics run entirely on the headset.</p></div>
+        <div><b>Plays in your own room</b><p>Mixed reality puts the robot on your table, wherever you are.</p></div>
+        <div><b>Ready-to-train data</b><p>Demonstrations are packaged as LeRobot episodes for imitation learning.</p></div>
+      </div>
+      <figcaption>Illustration of how the platform connects people, not live player locations. Today, recording is on in research builds.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- How it works: flowchart + steps -->
 <section class="section" id="how">
   <div class="wrap">
@@ -379,6 +428,7 @@ ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/common.js"></script>
 <script src="assets/js/home.js"></script>
+<script src="assets/js/network.js"></script>
 <script src="assets/js/interactive.js"></script>
 </body>
 </html>
