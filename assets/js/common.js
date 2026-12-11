@@ -40,7 +40,7 @@
     if (!el) return;
     var home = ROOT + './';
     var links = [
-      ['how', 'How it works', home + '#how'], ['game', 'Game', home + '#game'], ['labs', 'For teams', home + '#labs'],
+      ['how', 'How it works', home + '#how'], ['labs', 'For teams', home + '#labs'],
       ['tasks', 'Tasks', ROOT + 'tasks/'], ['data', 'Data', ROOT + 'data/'], ['research', 'Research', ROOT + 'research/']
     ];
     el.className = 'site-header';
