@@ -52,7 +52,7 @@
       }).join('') + '</nav>' +
       '<div class="nav-right">' +
       '<a class="icon-link hide-sm" href="' + HF + '" target="_blank" rel="noopener" title="Datasets on Hugging Face" aria-label="Datasets on Hugging Face">' + ICON.db + '</a>' +
-      '<a class="btn btn-primary btn-sm" href="' + DEMO + '" target="_blank" rel="noopener">Get the demo</a>' +
+      '<a class="btn btn-primary btn-sm" href="' + home + '#contact">Contact us</a>' +
       '<button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">' + ICON.menu + '</button>' +
       '</div></div>';
     if (window.I18N) { var nr = el.querySelector('.nav-right'); nr.insertBefore(window.I18N.button(), nr.querySelector('.btn')); }
