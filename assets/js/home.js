@@ -82,16 +82,16 @@
     var cols = []; for (var c = 0; c < n; c++) cols.push([]);
     pick.forEach(function (t, i) { cols[i % n].push(t); });
     var mosaic = document.getElementById('mosaic');
-    mosaic.innerHTML = cols.map(function (c) {
+    if (mosaic) mosaic.innerHTML = cols.map(function (c) {
       var tiles = c.slice(0, 6).map(function (t) {
         return '<div class="tile"><img src="' + I.ROOT + 'assets/posters/' + t.id + '.jpg" alt="" loading="lazy" width="256" height="256"></div>';
       }).join('');
       return '<div class="mosaic-col">' + tiles + tiles + '</div>';
     }).join('');
 
-    I.leaderboard(document.getElementById('board'), res);
+    if (document.getElementById('board')) I.leaderboard(document.getElementById('board'), res);
   }).catch(function (e) {
     console.error(e);
-    document.getElementById('board').innerHTML = '<p class="empty">The results chart could not be loaded. See the <a href="results/">results page</a> or the <a href="https://arxiv.org/abs/2611.33731">preprint</a>.</p>';
+    var b = document.getElementById('board'); if (b) b.innerHTML = '<p class="empty">The results chart could not be loaded. See the <a href="' + I.ROOT + 'results/">results page</a> or the <a href="https://arxiv.org/abs/2611.33731">preprint</a>.</p>';
   });
 })();

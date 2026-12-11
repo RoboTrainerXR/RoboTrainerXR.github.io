@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RoboTrainerXR · Robot missions in mixed reality on Meta Quest</title>
+<title>RoboTrainerXR · Play in VR, robots learn from it</title>
 <link rel="canonical" href="https://robotrainerxr.github.io/">
 <meta name="description" content="RoboTrainerXR is a mixed-reality game for Meta Quest. Take on missions and guide simulated robots with your hands. Free Quest demo; 2,795 VR demonstrations from 113 robot tasks are open on Hugging Face.">
 <meta property="og:title" content="RoboTrainerXR — teach robots with your hands">
@@ -33,14 +33,14 @@
 <section class="hero hero-product gridpaper">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="pill"><span class="dot"></span>Free demo · tested on Meta Quest 3S</p>
-      <h1>Teach robots with your hands.</h1>
-      <p class="lede">RoboTrainerXR is a mixed-reality game for Meta Quest. Take on missions and guide simulated robots with your hands. Our research builds record each run as demonstration data for training robot AI.</p>
+      <p class="pill"><span class="dot"></span>Free demo on Meta Quest</p>
+      <h1>Play in VR. <span class="h1-hl">Robots learn from it.</span></h1>
+      <p class="lede">RoboTrainerXR is a mixed-reality game that turns robot-learning tasks into missions on Meta Quest. You guide a robot with your hands; each run becomes a demonstration that robot companies and labs use to train robot AI.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary btn-lg" href="https://github.com/FacedancerM/RoboTrainerXR-Downloads/releases/tag/v0.8.111-code151" target="_blank" rel="noopener">Download the Quest demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-        <a class="btn btn-ghost btn-lg" href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Join the Meta Quest test channel</a>
+        <a class="btn btn-ghost btn-lg" href="#labs">For robot teams →</a>
       </div>
-      <p class="hero-note">Gameplay runs standalone on the headset, robot physics (MuJoCo) included. The free demo installs by sideloading: developer mode, a computer and a USB cable. Demonstration recording is off in the demo.</p>
+      <p class="hero-note">Runs standalone on the headset, robot physics included. The free demo installs by sideloading, or join the <a href="https://www.meta.com/s/296noXm9v6" target="_blank" rel="noopener">Meta Quest test channel</a>. Recording is off in the demo; research builds record.</p>
     </div>
     <div class="hero-media">
       <div class="media-card" id="trailer" data-video="assets/video/trailer.mp4" data-poster="assets/video/trailer-poster.webp" data-yt="I6XUdWWr7qo" data-title="RoboTrainerXR trailer">
@@ -53,21 +53,38 @@
   </div>
 </section>
 
-<!-- Note -->
-<div class="wrap">
-  <div class="note-bar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
-    <p><b>Why it matters:</b> robots learn practical skills from human demonstrations, and collecting them usually takes special equipment and trained operators. RoboTrainerXR lets anyone with a Quest provide them.</p>
+<!-- At a glance: what the platform does -->
+<section class="glance" id="glance" aria-labelledby="glance-title">
+  <div class="wrap">
+    <div class="glance-card card">
+      <h2 class="glance-title" id="glance-title">How RoboTrainerXR works, in three steps</h2>
+      <ol class="glance-steps">
+        <li class="glance-step">
+          <div class="glance-media"><img src="assets/product/control.webp" alt="A tracked hand guiding a white robot arm on a virtual table" loading="lazy"></div>
+          <div class="glance-body"><span class="glance-n">1</span><div><h3>You play</h3><p>Pick a robot mission on Meta Quest and guide the robot with your hands, right in your room.</p></div></div>
+        </li>
+        <li class="glance-step">
+          <div class="glance-media"><video src="assets/clips/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.mp4" poster="assets/posters/libero-90-kitchen-scene4-put-the-wine-bottle-on-the-wine-rack.jpg" autoplay muted loop playsinline aria-label="A recorded VR run, re-rendered: the robot puts a wine bottle on the rack"></video><span class="glance-badge">REC · 20 Hz</span></div>
+          <div class="glance-body"><span class="glance-n">2</span><div><h3>Your run becomes data</h3><p>Each run is saved as a robot demonstration: camera views, joint states and actions, in LeRobot format.</p></div></div>
+        </li>
+        <li class="glance-step">
+          <div class="glance-media glance-chart" role="img" aria-label="ACT policy success on 66 LIBERO-90 tasks: 76.6% with standard teleoperation data, 69.6% with VR game data only">
+            <div class="gc-big">~91% <span>of the standard result</span></div>
+            <div class="gc-row"><span class="gc-lbl">Standard teleop data</span><span class="gc-bar"><i style="width:76.6%"></i></span><span class="gc-v">76.6%</span></div>
+            <div class="gc-row gc-vr"><span class="gc-lbl">VR game data only</span><span class="gc-bar"><i style="width:69.6%"></i></span><span class="gc-v">69.6%</span></div>
+          </div>
+          <div class="glance-body"><span class="glance-n">3</span><div><h3>Robots learn</h3><p>Robot teams train AI policies on it. In our study, VR data alone reached about 91% of the standard data's success.</p></div></div>
+        </li>
+      </ol>
+    </div>
+    <div class="stats" aria-label="Key numbers">
+      <div class="stat"><div class="num">2,795</div><div class="lbl">VR demonstrations released on Hugging Face</div></div>
+      <div class="stat"><div class="num">113</div><div class="lbl">robot tasks with public VR data</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
+      <div class="stat"><div class="num">0</div><div class="lbl">PCs or physical robots needed to record</div></div>
+    </div>
   </div>
-  <div class="stats" aria-label="Key numbers">
-    <div class="stat"><div class="num">2,795</div><div class="lbl">VR demonstrations released on Hugging Face</div></div>
-    <div class="stat"><div class="num">113</div><div class="lbl">robot tasks with public VR data</div></div>
-    <div class="stat"><div class="num">336,770</div><div class="lbl">frames at 20 Hz</div></div>
-    <div class="stat"><div class="num">2</div><div class="lbl">robot setups<br><span class="muted">Franka arm · dual-arm</span></div></div>
-    <div class="stat"><div class="num">~91%</div><div class="lbl">of the full-standard ACT success with VR data only<br><span class="muted">66 LIBERO-90 tasks with VR data</span></div></div>
-    <div class="stat"><div class="num">0</div><div class="lbl">PCs or physical robots needed to record</div></div>
-  </div>
-</div>
+</section>
 
 <!-- Audiences -->
 <section class="section" id="platform">
@@ -245,29 +262,6 @@
   </div>
 </section>
 
-<!-- 3D replays of real VR demonstrations -->
-<section class="section" id="replay3d">
-  <div class="wrap">
-    <div class="head-center">
-      <p class="tagline">3D replay</p>
-      <h2>Step inside a real VR demonstration</h2>
-      <p class="lede">Each replay is a run a player recorded in the headset with a research build. Every object in the scene moves exactly as it did in the recording. Drag to look around while it plays.</p>
-    </div>
-    <div class="r3-card card">
-      <div class="r3-stage" id="r3-stage">
-        <img class="r3-poster" alt="" id="r3-poster">
-        <button class="r3-go" type="button" id="r3-go"><span class="r3-go-i" aria-hidden="true">▶</span><span>Load 3D replay</span></button>
-        <p class="r3-hint"><span class="r3-hint-t">Drag to orbit · scroll to zoom · right-drag to pan</span></p>
-      </div>
-      <div class="r3-side">
-        <p class="r3-now"><span class="r3-suite" id="r3-suite"></span><b class="r3-title" id="r3-title"></b><span class="r3-meta" id="r3-meta"></span></p>
-        <div class="r3-list" id="r3-list" role="tablist" aria-label="3D replays"></div>
-        <p class="r3-legend"><i class="r3-trail" aria-hidden="true"></i><span>Orange line: the path the player moved the gripper along</span></p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- For robot teams -->
 <section class="section" id="labs">
   <div class="wrap">
@@ -296,26 +290,6 @@
   </div>
 </section>
 
-<!-- Results -->
-<section class="section" id="results">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="tagline">Results</p>
-        <h2>Does game data train a robot policy?</h2>
-        <p class="lede">On the 66 LIBERO-90 tasks with VR data, an ACT policy trained only on VR demonstrations gets close to one trained on the full standard teleoperation set. The study used a 1,310-episode training set prepared for the paper, separate from the public release.</p>
-      </div>
-      <a class="more" href="results/">Per-task results →</a>
-    </div>
-    <div class="card" id="board"></div>
-    <div class="findings">
-      <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone on the 66 tasks with VR data (69.6% vs 76.6%, held-out states) — about 20 VR episodes per task versus 40 standard demos.</p></div>
-      <div class="finding"><div class="big">+8.4 pts</div><p>held-out success from adding VR to 25% of the standard data (58.2% → 66.6%; on official states 54.8% → 69.2%).</p></div>
-      <div class="finding"><div class="big">Not just more updates</div><p>Training the 25% arm for the same 210k updates as the joint arm gives 54.8% / 55.8%, below both VR arms.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- Open data -->
 <section class="section">
   <div class="wrap">
@@ -326,14 +300,6 @@
         <p class="lede">LeRobot v3 datasets on Hugging Face under CC BY-NC 4.0 (non-commercial use). The dataset names start with <code>iamrobot-</code>, an earlier working name of the project.</p>
       </div>
       <a class="more" href="data/">Format &amp; quickstart →</a>
-    </div>
-    <div class="card field-card">
-      <div class="field-head">
-        <div><span class="field-num" id="field-count">0</span><span class="field-lbl">VR demonstrations, one square each</span></div>
-        <div class="field-legend" id="field-legend" role="group" aria-label="Filter by benchmark suite"></div>
-      </div>
-      <div class="field" id="field"></div>
-      <p class="note">Hover a square to see its task; click to watch a demonstration of it.</p>
     </div>
     <div class="data-cards">
       <a class="card data-card" href="https://huggingface.co/datasets/RoboTrainerXR/iamrobot-libero-vr" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
@@ -352,6 +318,21 @@ ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</
   </div>
 </section>
 
+<!-- Research teaser (details live on research/) -->
+<section class="section" id="research">
+  <div class="wrap">
+    <article class="card paper-card teaser-card">
+      <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
+      <div class="body">
+        <p class="tagline" style="margin:0">Research</p>
+        <h3 style="font-size:24px">Does game data train a robot policy?</h3>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">Our preprint tests it on LIBERO-90 with ACT policies. The research page has the results for every task, 3D replays of real VR runs and the paper.</p>
+        <div class="links"><a class="btn btn-primary" href="research/">See the research →</a><a class="btn btn-ghost" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- Progress / timeline -->
 <section class="section" id="progress">
   <div class="wrap">
@@ -366,24 +347,6 @@ ds = LeRobotDataset(<span class="s">"RoboTrainerXR/iamrobot-libero-vr"</span>)</
       <li class="done"><span class="when">Now</span><div><b>Playable on Meta Quest</b><p>Download the free demo or join the Meta Quest test channel. Robot teams can discuss a data collection pilot with us.</p></div></li>
       <li><span class="when">Next</span><div><b>Task posting for robot teams</b><p>Companies and labs post their own data needs as missions.</p></div></li>
     </ol>
-  </div>
-</section>
-
-<!-- Research -->
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><div><p class="tagline">Research</p><h2>Papers</h2></div></div>
-    <article class="card paper-card">
-      <img src="assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
-      <div class="body">
-        <span class="tag" style="align-self:flex-start">arXiv:2611.33731 · 2026</span>
-        <h3 style="font-size:22px">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h3>
-        <p class="authors">Ben Ma, Jixuan Cai · CosmicFlow Technology</p>
-        <p style="margin:0;color:var(--ink-2);font-size:15px">The research behind the platform: task contracts, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data. RoboJackVR is the name used in the paper.</p>
-        <div class="links"><a class="btn btn-primary" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a><a class="btn btn-ghost" href="research/robojackvr/">Project page</a></div>
-      </div>
-    </article>
-
   </div>
 </section>
 

@@ -1,4 +1,135 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=robojackvr/"><link rel="canonical" href="https://robotrainerxr.github.io/research/robojackvr/"><title>Research · RoboTrainerXR</title><link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
-<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png"></head>
-<body><p><a href="robojackvr/">RoboJackVR paper page</a></p></body></html>
+<html lang="en" data-root="../" data-page="research">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · RoboTrainerXR</title>
+<link rel="canonical" href="https://robotrainerxr.github.io/research/">
+<meta name="description" content="Research behind RoboTrainerXR: does VR game data train robot policies? ACT results on LIBERO-90, 3D replays of real VR demonstrations, every released demonstration, and the RoboJackVR preprint.">
+<meta property="og:title" content="RoboTrainerXR research: does game data train robots?">
+<meta property="og:description" content="ACT results on LIBERO-90, 3D replays of real VR demonstrations and the RoboJackVR preprint.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://robotrainerxr.github.io/research/">
+<meta property="og:image" content="https://robotrainerxr.github.io/assets/product/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<!-- Page head -->
+<section class="page-head gridpaper">
+  <div class="wrap">
+    <p class="tagline">Research</p>
+    <h1>Does VR game data train robots?</h1>
+    <p class="lede">The study behind RoboTrainerXR. We trained ACT robot policies on demonstrations players recorded in VR and compared them with standard teleoperation data on LIBERO-90. Here are the results, 3D replays of real VR runs, every released demonstration and the paper.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a>
+      <a class="btn btn-ghost" href="robojackvr/">Paper project page</a>
+      <a class="btn btn-ghost" href="../results/">Per-task results</a>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#results">Results</a><a href="#replay3d">3D replays</a><a href="#demos">All demonstrations</a><a href="#papers">Papers</a></nav>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section" id="results">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="tagline">Results</p>
+        <h2>Does game data train a robot policy?</h2>
+        <p class="lede">On the 66 LIBERO-90 tasks with VR data, an ACT policy trained only on VR demonstrations gets close to one trained on the full standard teleoperation set. The study used a 1,310-episode training set prepared for the paper, separate from the public release.</p>
+      </div>
+      <a class="more" href="../results/">Per-task results →</a>
+    </div>
+    <div class="card" id="board"></div>
+    <div class="findings">
+      <div class="finding"><div class="big">91%</div><p>of the full-standard success rate with VR data alone on the 66 tasks with VR data (69.6% vs 76.6%, held-out states) — about 20 VR episodes per task versus 40 standard demos.</p></div>
+      <div class="finding"><div class="big">+8.4 pts</div><p>held-out success from adding VR to 25% of the standard data (58.2% → 66.6%; on official states 54.8% → 69.2%).</p></div>
+      <div class="finding"><div class="big">Not just more updates</div><p>Training the 25% arm for the same 210k updates as the joint arm gives 54.8% / 55.8%, below both VR arms.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3D replays of real VR demonstrations -->
+<section class="section" id="replay3d">
+  <div class="wrap">
+    <div class="head-center">
+      <p class="tagline">3D replay</p>
+      <h2>Step inside a real VR demonstration</h2>
+      <p class="lede">Each replay is a run a player recorded in the headset with a research build. Every object in the scene moves exactly as it did in the recording. Drag to look around while it plays.</p>
+    </div>
+    <div class="r3-card card">
+      <div class="r3-stage" id="r3-stage">
+        <img class="r3-poster" alt="" id="r3-poster">
+        <button class="r3-go" type="button" id="r3-go"><span class="r3-go-i" aria-hidden="true">▶</span><span>Load 3D replay</span></button>
+        <p class="r3-hint"><span class="r3-hint-t">Drag to orbit · scroll to zoom · right-drag to pan</span></p>
+      </div>
+      <div class="r3-side">
+        <p class="r3-now"><span class="r3-suite" id="r3-suite"></span><b class="r3-title" id="r3-title"></b><span class="r3-meta" id="r3-meta"></span></p>
+        <div class="r3-list" id="r3-list" role="tablist" aria-label="3D replays"></div>
+        <p class="r3-legend"><i class="r3-trail" aria-hidden="true"></i><span>Orange line: the path the player moved the gripper along</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Every released demonstration -->
+<section class="section" id="demos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="tagline">Open data</p>
+        <h2>Every released demonstration</h2>
+        <p class="lede">The public datasets on Hugging Face, one square per VR demonstration. Pick a suite to filter.</p>
+      </div>
+      <a class="more" href="../data/">Format &amp; quickstart →</a>
+    </div>
+    <div class="card field-card">
+      <div class="field-head">
+        <div><span class="field-num" id="field-count">0</span><span class="field-lbl">VR demonstrations, one square each</span></div>
+        <div class="field-legend" id="field-legend" role="group" aria-label="Filter by benchmark suite"></div>
+      </div>
+      <div class="field" id="field"></div>
+      <p class="note">Hover a square to see its task; click to watch a demonstration of it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Papers -->
+<section class="section" id="papers">
+  <div class="wrap">
+    <div class="section-head"><div><p class="tagline">Papers</p><h2>Publications</h2></div></div>
+    <article class="card paper-card">
+      <img src="../assets/figures/figure1.webp" alt="RoboJackVR overview: robot task libraries enter a shared VR game; each attempt produces game consequences and a demonstration record." loading="lazy">
+      <div class="body">
+        <span class="tag" style="align-self:flex-start">arXiv:2611.33731 · 2026</span>
+        <h3 style="font-size:22px">RoboJackVR: Turning Robot Tasks into VR Games for Scalable Demonstration Collection</h3>
+        <p class="authors">Ben Ma, Jixuan Cai · CosmicFlow Technology</p>
+        <p style="margin:0;color:var(--ink-2);font-size:15px">The research behind the platform: task contracts, on-headset MuJoCo, and a LIBERO-90 study of policies trained on play-collected data. RoboJackVR is the name used in the paper.</p>
+        <div class="links"><a class="btn btn-primary" href="https://arxiv.org/abs/2611.33731" target="_blank" rel="noopener">Read the preprint</a><a class="btn btn-ghost" href="robojackvr/">Project page</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="../assets/js/i18n-zh.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/home.js"></script>
+<script src="../assets/js/interactive.js"></script>
+</body>
+</html>
