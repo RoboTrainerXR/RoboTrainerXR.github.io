@@ -869,3 +869,7 @@ body.drawer-open { overflow: hidden; }
   .gc-big { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { .glance-badge::before { animation: none; } }
+
+/* Home v3: lighter text */
+.explainer-solo { max-width: 860px; margin: 48px auto 0; }
+.ftab-list button b { font-size: 17px; }
