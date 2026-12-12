@@ -888,3 +888,15 @@ body.drawer-open { overflow: hidden; }
 .side-c .side-tag { color: var(--ink-3); }
 .side-c p { color: var(--ink-2); }
 @media (max-width: 560px) { .sides { grid-template-columns: 1fr; } }
+
+/* Mobile: Contact us lives in the menu when the header button is hidden */
+.nav-links .nav-contact { display: none; }
+@media (max-width: 420px) {
+  .nav-links .nav-contact { display: block; margin-top: 6px; background: var(--ink); color: #fff; text-align: center; font-weight: 600; }
+  .nav-links .nav-contact:hover { background: var(--ink); color: #fff; }
+}
+/* Chinese: the flow SVG can't be translated, so show the translated list instead */
+.lang-zh .flow-svg { display: none; }
+.lang-zh .flow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; padding: 8px 4px 0; }
+.lang-zh .flow-list li::after { display: none; }
+@media (max-width: 900px) { .lang-zh .flow-list { grid-template-columns: 1fr; } }
