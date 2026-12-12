@@ -900,3 +900,6 @@ body.drawer-open { overflow: hidden; }
 .lang-zh .flow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 36px; padding: 8px 4px 0; }
 .lang-zh .flow-list li::after { display: none; }
 @media (max-width: 900px) { .lang-zh .flow-list { grid-template-columns: 1fr; } }
+/* Chinese hero title: one clause per line, never split a word */
+.lang-zh .hero-product h1 { font-size: clamp(32px, 3.5vw, 50px); word-break: keep-all; line-height: 1.15; }
+.lang-zh .hero-product h1 .h1-hl { display: block; }
